@@ -1,0 +1,26 @@
+# Configuración de despliegue en Fly.io
+# Cambia "app" si el nombre ya está tomado (debe ser único en todo el mundo).
+
+app = "smash-adivina-quien"
+primary_region = "mia"
+
+[build]
+  dockerfile = "Dockerfile"
+
+# Servicio HTTP público con HTTPS automático.
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Mantener SIEMPRE encendida (no se apaga por falta de uso), como pediste:
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+# Volumen persistente para la base de datos de PocketBase.
+[[mounts]]
+  source = "pb_data"
+  destination = "/pb/pb_data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

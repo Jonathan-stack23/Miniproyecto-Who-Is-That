@@ -1,0 +1,6 @@
+# Evita subir datos locales e innecesarios a la imagen Docker
+pb_data/
+_deploycheck/
+*.exe
+.git/
+*.md

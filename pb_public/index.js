@@ -1,0 +1,1623 @@
+// ---------------- PERSONAJES SUPER SMASH BROS ULTIMATE ----------------
+const characters = [
+    { name: "Mario", franchise: "Mario", genre: "Hombre", humano: true, espada: false, vuela: false, armas: false, color: "Rojo", size: "Mediano", hero: "Héroe", gorra: true, decade: 1981, emoji: "🍄" },
+    { name: "Luigi", franchise: "Mario", genre: "Hombre", humano: true, espada: false, vuela: false, armas: false, color: "Verde", size: "Mediano", hero: "Héroe", gorra: true, decade: 1983, emoji: "👻" },
+    { name: "Peach", franchise: "Mario", genre: "Mujer", humano: true, espada: false, vuela: true, armas: false, color: "Rosa", size: "Mediano", hero: "Héroe", gorra: false, decade: 1985, emoji: "👸" },
+    { name: "Bowser", franchise: "Mario", genre: "Hombre", humano: false, espada: false, vuela: false, armas: false, color: "Verde", size: "Gigante", hero: "Villano", gorra: false, decade: 1985, emoji: "🐢" },
+    { name: "Yoshi", franchise: "Mario", genre: "Hombre", humano: false, espada: false, vuela: false, armas: false, color: "Verde", size: "Mediano", hero: "Héroe", gorra: false, decade: 1990, emoji: "🦕" },
+    { name: "Rosalina & Luma", franchise: "Mario", genre: "Mujer", humano: true, espada: false, vuela: true, armas: false, color: "Azul", size: "Grande", hero: "Héroe", gorra: false, decade: 2007, emoji: "🌟" },
+    { name: "Bowser Jr.", franchise: "Mario", genre: "Hombre", humano: false, espada: false, vuela: false, armas: true, color: "Amarillo", size: "Pequeño", hero: "Villano", gorra: false, decade: 2002, emoji: "🦔" },
+    { name: "Wario", franchise: "Wario", genre: "Hombre", humano: true, espada: false, vuela: false, armas: false, color: "Amarillo", size: "Grande", hero: "Anti-héroe", gorra: true, decade: 1992, emoji: "💰" },
+    { name: "Waluigi", franchise: "Wario", genre: "Hombre", humano: true, espada: false, vuela: false, armas: false, color: "Morado", size: "Grande", hero: "Anti-héroe", gorra: true, decade: 2000, emoji: "🎾" },
+    { name: "Donkey Kong", franchise: "Donkey Kong", genre: "Hombre", humano: false, espada: false, vuela: false, armas: false, color: "Marrón", size: "Grande", hero: "Héroe", gorra: false, decade: 1981, emoji: "🦍" },
+    { name: "Diddy Kong", franchise: "Donkey Kong", genre: "Hombre", humano: false, espada: false, vuela: false, armas: true, color: "Marrón", size: "Pequeño", hero: "Héroe", gorra: true, decade: 1994, emoji: "🐵" },
+    { name: "King K. Rool", franchise: "Donkey Kong", genre: "Hombre", humano: false, espada: false, vuela: false, armas: true, color: "Verde", size: "Gigante", hero: "Villano", gorra: false, decade: 1994, emoji: "👑" },
+    { name: "Link", franchise: "Zelda", genre: "Hombre", humano: true, espada: true, vuela: false, armas: true, color: "Verde", size: "Mediano", hero: "Héroe", gorra: false, decade: 1986, emoji: "⚔️" },
+    { name: "Zelda", franchise: "Zelda", genre: "Mujer", humano: true, espada: false, vuela: false, armas: false, color: "Morado", size: "Mediano", hero: "Héroe", gorra: false, decade: 1986, emoji: "💎" },
+    { name: "Sheik", franchise: "Zelda", genre: "Mujer", humano: true, espada: false, vuela: false, armas: true, color: "Azul", size: "Mediano", hero: "Héroe", gorra: true, decade: 1998, emoji: "🥷" },
+    { name: "Ganondorf", franchise: "Zelda", genre: "Hombre", humano: true, espada: true, vuela: false, armas: true, color: "Verde", size: "Grande", hero: "Villano", gorra: false, decade: 1986, emoji: "👹" },
+    { name: "Toon Link", franchise: "Zelda", genre: "Hombre", humano: true, espada: true, vuela: false, armas: true, color: "Verde", size: "Pequeño", hero: "Héroe", gorra: false, decade: 2002, emoji: "🗡️" },
+    { name: "Young Link", franchise: "Zelda", genre: "Hombre", humano: true, espada: true, vuela: false, armas: true, color: "Verde", size: "Pequeño", hero: "Héroe", gorra: false, decade: 2000, emoji: "🧒" },
+    { name: "Samus", franchise: "Metroid", genre: "Mujer", humano: true, espada: false, vuela: true, armas: true, color: "Naranja", size: "Mediano", hero: "Héroe", gorra: false, decade: 1986, emoji: "🔫" },
+    { name: "Dark Samus", franchise: "Metroid", genre: "Mujer", humano: true, espada: false, vuela: true, armas: true, color: "Azul", size: "Mediano", hero: "Villano", gorra: false, decade: 2002, emoji: "💀" },
+    { name: "Pikachu", franchise: "Pokémon", genre: "Hombre", humano: false, espada: false, vuela: false, armas: false, color: "Amarillo", size: "Pequeño", hero: "Héroe", gorra: false, decade: 1996, emoji: "⚡" },
+    { name: "Charizard", franchise: "Pokémon", genre: "Hombre", humano: false, espada: false, vuela: true, armas: false, color: "Naranja", size: "Grande", hero: "Héroe", gorra: false, decade: 1996, emoji: "🔥" },
+    { name: "Jigglypuff", franchise: "Pokémon", genre: "Mujer", humano: false, espada: false, vuela: false, armas: false, color: "Rosa", size: "Pequeño", hero: "Héroe", gorra: false, decade: 1996, emoji: "🎤" },
+    { name: "Mewtwo", franchise: "Pokémon", genre: "Hombre", humano: false, espada: false, vuela: true, armas: false, color: "Morado", size: "Mediano", hero: "Anti-héroe", gorra: false, decade: 1998, emoji: "🧬" },
+    { name: "Lucario", franchise: "Pokémon", genre: "Hombre", humano: false, espada: false, vuela: false, armas: false, color: "Azul", size: "Mediano", hero: "Héroe", gorra: false, decade: 2006, emoji: "🥊" },
+    { name: "Greninja", franchise: "Pokémon", genre: "Hombre", humano: false, espada: false, vuela: false, armas: true, color: "Azul", size: "Mediano", hero: "Héroe", gorra: false, decade: 2013, emoji: "🐸" },
+    { name: "Incineroar", franchise: "Pokémon", genre: "Hombre", humano: false, espada: false, vuela: false, armas: false, color: "Rojo", size: "Grande", hero: "Héroe", gorra: false, decade: 2016, emoji: "🐯" },
+    { name: "Decidueye", franchise: "Pokémon", genre: "Hombre", humano: false, espada: false, vuela: false, armas: true, color: "Verde", size: "Mediano", hero: "Héroe", gorra: false, decade: 2016, emoji: "🏹" },
+    { name: "Marth", franchise: "Fire Emblem", genre: "Hombre", humano: true, espada: true, vuela: false, armas: false, color: "Azul", size: "Mediano", hero: "Héroe", gorra: false, decade: 1990, emoji: "⚔️" },
+    { name: "Ike", franchise: "Fire Emblem", genre: "Hombre", humano: true, espada: true, vuela: false, armas: false, color: "Rojo", size: "Grande", hero: "Héroe", gorra: false, decade: 2005, emoji: "🗡️" },
+    { name: "Robin", franchise: "Fire Emblem", genre: "Ambos", humano: true, espada: true, vuela: false, armas: true, color: "Blanco", size: "Mediano", hero: "Héroe", gorra: false, decade: 2012, emoji: "📖" },
+    { name: "Lucina", franchise: "Fire Emblem", genre: "Mujer", humano: true, espada: true, vuela: false, armas: false, color: "Azul", size: "Mediano", hero: "Héroe", gorra: false, decade: 2012, emoji: "🛡️" },
+    { name: "Roy", franchise: "Fire Emblem", genre: "Hombre", humano: true, espada: true, vuela: false, armas: false, color: "Rojo", size: "Mediano", hero: "Héroe", gorra: false, decade: 2002, emoji: "🔥" },
+    { name: "Chrom", franchise: "Fire Emblem", genre: "Hombre", humano: true, espada: true, vuela: false, armas: false, color: "Azul", size: "Mediano", hero: "Héroe", gorra: false, decade: 2012, emoji: "⚔️" },
+    { name: "Corrin", franchise: "Fire Emblem", genre: "Ambos", humano: true, espada: true, vuela: false, armas: false, color: "Blanco", size: "Mediano", hero: "Héroe", gorra: false, decade: 2015, emoji: "🐉" },
+    { name: "Byleth", franchise: "Fire Emblem", genre: "Ambos", humano: true, espada: true, vuela: false, armas: true, color: "Azul", size: "Mediano", hero: "Héroe", gorra: false, decade: 2019, emoji: "⚔️" },
+    { name: "Kirby", franchise: "Kirby", genre: "Hombre", humano: false, espada: false, vuela: true, armas: false, color: "Rosa", size: "Pequeño", hero: "Héroe", gorra: false, decade: 1992, emoji: "⭐" },
+    { name: "Meta Knight", franchise: "Kirby", genre: "Hombre", humano: false, espada: true, vuela: true, armas: false, color: "Morado", size: "Pequeño", hero: "Anti-héroe", gorra: true, decade: 1993, emoji: "🦇" },
+    { name: "King Dedede", franchise: "Kirby", genre: "Hombre", humano: false, espada: false, vuela: false, armas: true, color: "Rojo", size: "Gigante", hero: "Anti-héroe", gorra: true, decade: 1992, emoji: "🔨" },
+    { name: "Fox", franchise: "Star Fox", genre: "Hombre", humano: false, espada: false, vuela: false, armas: true, color: "Naranja", size: "Mediano", hero: "Héroe", gorra: false, decade: 1993, emoji: "🦊" },
+    { name: "Falco", franchise: "Star Fox", genre: "Hombre", humano: false, espada: false, vuela: false, armas: true, color: "Azul", size: "Mediano", hero: "Héroe", gorra: false, decade: 1997, emoji: "🦅" },
+    { name: "Wolf", franchise: "Star Fox", genre: "Hombre", humano: false, espada: false, vuela: false, armas: true, color: "Gris", size: "Mediano", hero: "Villano", gorra: false, decade: 2005, emoji: "🐺" },
+    { name: "Pit", franchise: "Kid Icarus", genre: "Hombre", humano: true, espada: false, vuela: true, armas: true, color: "Blanco", size: "Mediano", hero: "Héroe", gorra: false, decade: 1986, emoji: "🏹" },
+    { name: "Dark Pit", franchise: "Kid Icarus", genre: "Hombre", humano: true, espada: false, vuela: true, armas: true, color: "Negro", size: "Mediano", hero: "Anti-héroe", gorra: false, decade: 2012, emoji: "🖤" },
+    { name: "Palutena", franchise: "Kid Icarus", genre: "Mujer", humano: true, espada: false, vuela: true, armas: false, color: "Verde", size: "Mediano", hero: "Héroe", gorra: false, decade: 1986, emoji: "👑" },
+    { name: "Olimar", franchise: "Pikmin", genre: "Hombre", humano: true, espada: false, vuela: false, armas: false, color: "Rojo", size: "Pequeño", hero: "Héroe", gorra: true, decade: 2001, emoji: "🚀" },
+    { name: "R.O.B.", franchise: "Nintendo", genre: "Hombre", humano: false, espada: false, vuela: true, armas: true, color: "Gris", size: "Mediano", hero: "Héroe", gorra: false, decade: 1985, emoji: "🤖" },
+    { name: "Villager", franchise: "Animal Crossing", genre: "Ambos", humano: true, espada: false, vuela: false, armas: false, color: "Rojo", size: "Pequeño", hero: "Héroe", gorra: false, decade: 2001, emoji: "🌳" },
+    { name: "Isabelle", franchise: "Animal Crossing", genre: "Mujer", humano: false, espada: false, vuela: false, armas: false, color: "Amarillo", size: "Pequeño", hero: "Héroe", gorra: false, decade: 2012, emoji: "🐶" },
+    { name: "Shulk", franchise: "Xenoblade", genre: "Hombre", humano: true, espada: true, vuela: false, armas: false, color: "Rojo", size: "Mediano", hero: "Héroe", gorra: false, decade: 2010, emoji: "⚔️" },
+    { name: "Pyra / Mythra", franchise: "Xenoblade", genre: "Mujer", humano: true, espada: true, vuela: false, armas: false, color: "Rojo", size: "Mediano", hero: "Héroe", gorra: false, decade: 2017, emoji: "🔥" },
+    { name: "Duck Hunt", franchise: "Duck Hunt", genre: "Ambos", humano: false, espada: false, vuela: false, armas: true, color: "Marrón", size: "Mediano", hero: "Héroe", gorra: false, decade: 1984, emoji: "🦆" },
+    { name: "Ryu", franchise: "Street Fighter", genre: "Hombre", humano: true, espada: false, vuela: false, armas: false, color: "Blanco", size: "Mediano", hero: "Héroe", gorra: false, decade: 1987, emoji: "🥊" },
+    { name: "Ken", franchise: "Street Fighter", genre: "Hombre", humano: true, espada: false, vuela: false, armas: false, color: "Rojo", size: "Mediano", hero: "Héroe", gorra: false, decade: 1987, emoji: "👊" },
+    { name: "Sonic", franchise: "Sonic", genre: "Hombre", humano: false, espada: false, vuela: false, armas: false, color: "Azul", size: "Pequeño", hero: "Héroe", gorra: false, decade: 1991, emoji: "💨" },
+    { name: "Mega Man", franchise: "Mega Man", genre: "Hombre", humano: true, espada: false, vuela: false, armas: true, color: "Azul", size: "Pequeño", hero: "Héroe", gorra: false, decade: 1987, emoji: "💙" },
+    { name: "Pac-Man", franchise: "Pac-Man", genre: "Hombre", humano: false, espada: false, vuela: false, armas: false, color: "Amarillo", size: "Mediano", hero: "Héroe", gorra: false, decade: 1980, emoji: "🟡" },
+    { name: "Snake", franchise: "Metal Gear", genre: "Hombre", humano: true, espada: false, vuela: false, armas: true, color: "Verde", size: "Mediano", hero: "Héroe", gorra: false, decade: 1998, emoji: "💣" },
+    { name: "Simon", franchise: "Castlevania", genre: "Hombre", humano: true, espada: true, vuela: false, armas: true, color: "Naranja", size: "Mediano", hero: "Héroe", gorra: false, decade: 1986, emoji: "💀" },
+    { name: "Richter", franchise: "Castlevania", genre: "Hombre", humano: true, espada: true, vuela: false, armas: true, color: "Azul", size: "Mediano", hero: "Héroe", gorra: false, decade: 1993, emoji: "💀" },
+    { name: "Bayonetta", franchise: "Bayonetta", genre: "Mujer", humano: true, espada: true, vuela: true, armas: true, color: "Negro", size: "Mediano", hero: "Anti-héroe", gorra: false, decade: 2009, emoji: "🕶️" },
+    { name: "Little Mac", franchise: "Punch Out", genre: "Hombre", humano: true, espada: false, vuela: false, armas: false, color: "Negro", size: "Pequeño", hero: "Héroe", gorra: false, decade: 1984, emoji: "🥊" },
+    { name: "Wii Fit Trainer", franchise: "Wii Fit", genre: "Ambos", humano: true, espada: false, vuela: false, armas: false, color: "Azul", size: "Mediano", hero: "Héroe", gorra: false, decade: 2007, emoji: "🧘" },
+    { name: "Shovel Knight", franchise: "Shovel Knight", genre: "Hombre", humano: true, espada: false, vuela: false, armas: true, color: "Azul", size: "Pequeño", hero: "Héroe", gorra: false, decade: 2014, emoji: "⛏️" },
+    { name: "Banjo & Kazooie", franchise: "Banjo-Kazooie", genre: "Hombre", humano: false, espada: false, vuela: false, armas: false, color: "Marrón", size: "Mediano", hero: "Héroe", gorra: false, decade: 1998, emoji: "🎸" },
+    { name: "Terry", franchise: "Fatal Fury", genre: "Hombre", humano: true, espada: false, vuela: false, armas: false, color: "Rojo", size: "Mediano", hero: "Héroe", gorra: false, decade: 1991, emoji: "👊" },
+    { name: "Cloud", franchise: "Final Fantasy", genre: "Hombre", humano: true, espada: true, vuela: false, armas: false, color: "Azul", size: "Mediano", hero: "Héroe", gorra: false, decade: 1997, emoji: "☁️" },
+    { name: "Sephiroth", franchise: "Final Fantasy", genre: "Hombre", humano: true, espada: true, vuela: true, armas: false, color: "Negro", size: "Mediano", hero: "Villano", gorra: false, decade: 1997, emoji: "👿" },
+    { name: "Hero", franchise: "Dragon Quest", genre: "Hombre", humano: true, espada: true, vuela: false, armas: true, color: "Azul", size: "Mediano", hero: "Héroe", gorra: false, decade: 1986, emoji: "🛡️" },
+    { name: "Joker", franchise: "Persona", genre: "Hombre", humano: true, espada: true, vuela: false, armas: true, color: "Rojo", size: "Mediano", hero: "Anti-héroe", gorra: false, decade: 2016, emoji: "🃏" },
+    { name: "Min Min", franchise: "ARMS", genre: "Mujer", humano: true, espada: false, vuela: false, armas: true, color: "Naranja", size: "Mediano", hero: "Héroe", gorra: false, decade: 2017, emoji: "🍜" },
+    { name: "Steve", franchise: "Minecraft", genre: "Hombre", humano: true, espada: true, vuela: false, armas: true, color: "Azul", size: "Mediano", hero: "Héroe", gorra: false, decade: 2011, emoji: "⛏️" },
+    { name: "Alex", franchise: "Minecraft", genre: "Mujer", humano: true, espada: true, vuela: false, armas: true, color: "Verde", size: "Mediano", hero: "Héroe", gorra: false, decade: 2011, emoji: "🧱" },
+    { name: "Zombie", franchise: "Minecraft", genre: "Hombre", humano: true, espada: false, vuela: false, armas: false, color: "Verde", size: "Mediano", hero: "Villano", gorra: false, decade: 2011, emoji: "🧟" },
+    { name: "Enderman", franchise: "Minecraft", genre: "Hombre", humano: true, espada: false, vuela: false, armas: false, color: "Negro", size: "Grande", hero: "Villano", gorra: false, decade: 2011, emoji: "👾" },
+    { name: "Kratos", franchise: "God of War", genre: "Hombre", humano: true, espada: true, vuela: false, armas: true, color: "Rojo", size: "Grande", hero: "Anti-héroe", gorra: false, decade: 2005, emoji: "⚔️" },
+    { name: "Sora", franchise: "Kingdom Hearts", genre: "Hombre", humano: true, espada: true, vuela: false, armas: false, color: "Rojo", size: "Mediano", hero: "Héroe", gorra: false, decade: 2002, emoji: "🗝️" },
+    { name: "Kazuya", franchise: "Tekken", genre: "Hombre", humano: true, espada: false, vuela: false, armas: false, color: "Morado", size: "Mediano", hero: "Villano", gorra: false, decade: 1994, emoji: "👊" },
+    { name: "Pyra", franchise: "Xenoblade", genre: "Mujer", humano: true, espada: true, vuela: false, armas: false, color: "Rojo", size: "Mediano", hero: "Héroe", gorra: false, decade: 2017, emoji: "🔥" },
+    { name: "Mythra", franchise: "Xenoblade", genre: "Mujer", humano: true, espada: true, vuela: false, armas: false, color: "Amarillo", size: "Mediano", hero: "Héroe", gorra: false, decade: 2017, emoji: "✨" },
+    { name: "Piranha Plant", franchise: "Mario", genre: "Hombre", humano: false, espada: false, vuela: false, armas: false, color: "Verde", size: "Mediano", hero: "Villano", gorra: false, decade: 1985, emoji: "🌱" },
+    { name: "Mii Brawler", franchise: "Nintendo", genre: "Ambos", humano: true, espada: false, vuela: false, armas: false, color: "Negro", size: "Mediano", hero: "Héroe", gorra: true, decade: 2014, emoji: "👊" },
+    { name: "Mii Swordfighter", franchise: "Nintendo", genre: "Ambos", humano: true, espada: true, vuela: false, armas: false, color: "Negro", size: "Mediano", hero: "Héroe", gorra: true, decade: 2014, emoji: "⚔️" },
+    { name: "Mii Gunner", franchise: "Nintendo", genre: "Ambos", humano: true, espada: false, vuela: false, armas: true, color: "Negro", size: "Mediano", hero: "Héroe", gorra: true, decade: 2014, emoji: "🔫" },
+    { name: "Captain Falcon", franchise: "F-Zero", genre: "Hombre", humano: true, espada: false, vuela: false, armas: false, color: "Azul", size: "Mediano", hero: "Héroe", gorra: true, decade: 1990, emoji: "🏎️" },
+    { name: "Ness", franchise: "EarthBound", genre: "Hombre", humano: true, espada: false, vuela: false, armas: false, color: "Rojo", size: "Pequeño", hero: "Héroe", gorra: true, decade: 1994, emoji: "⭐" },
+    { name: "Lucas", franchise: "EarthBound", genre: "Hombre", humano: true, espada: false, vuela: false, armas: false, color: "Amarillo", size: "Pequeño", hero: "Héroe", gorra: false, decade: 2006, emoji: "⚡" },
+    { name: "Ice Climbers", franchise: "Ice Climber", genre: "Ambos", humano: true, espada: false, vuela: false, armas: true, color: "Azul", size: "Pequeño", hero: "Héroe", gorra: false, decade: 1984, emoji: "❄️" },
+    { name: "Mr. Game & Watch", franchise: "Nintendo", genre: "Hombre", humano: false, espada: false, vuela: false, armas: false, color: "Negro", size: "Pequeño", hero: "Héroe", gorra: false, decade: 1980, emoji: "📺" },
+    { name: "Dr. Mario", franchise: "Mario", genre: "Hombre", humano: true, espada: false, vuela: false, armas: false, color: "Blanco", size: "Mediano", hero: "Héroe", gorra: true, decade: 1990, emoji: "💊" }
+];
+
+// ---------------- POCKETBASE (Base de datos en la nube) ----------------
+// El frontend se sirve desde el mismo servidor PocketBase (carpeta pb_public),
+// por eso usamos el mismo origen: evita problemas de CORS con el WebSocket realtime.
+const pb = new PocketBase(window.location.origin);
+
+// Guarda las funciones para cancelar las suscripciones en tiempo real.
+let unsubscribers = [];
+function clearSubscriptions() {
+    unsubscribers.forEach(unsub => { try { unsub(); } catch (e) { } });
+    unsubscribers = [];
+}
+
+// Helpers de acceso a datos de salas
+async function getRoomPlayers(roomId) {
+    return await pb.collection('room_players').getFullList({
+        filter: `room="${roomId}"`,
+        sort: 'slot'
+    }, { requestKey: null });
+}
+async function getRoomByCode(code) {
+    return await pb.collection('rooms').getFirstListItem(`code="${code}"`);
+}
+
+// ---------------- ESTADO GLOBAL ----------------
+const appState = {
+    currentUser: null,
+    gameMode: '1v1',
+    currentRoom: null,
+    slotAssignment: 1,   // mi asiento (slot) dentro de la sala
+    online: false,       // true = partida online por dispositivos
+    myPlayerId: null,    // id de mi registro en room_players
+    isHost: false,
+    endShown: false,
+};
+
+// Estado de la partida en curso (registro de la colección game_states)
+let gameData = null;
+
+// Temporizador para guardar en el servidor mi selección de eliminados y que
+// mi compañero de equipo (2v2) la vea en su pantalla.
+let elimPendingSaveTimer = null;
+
+const gameState = {
+    mode: '1v1',
+    p1Name: "", p2Name: "", p3Name: "", p4Name: "",
+    p1Secret: "", p2Secret: "", p3Secret: "", p4Secret: "",
+    p1Board: [], p2Board: [], p3Board: [], p4Board: [],
+    currentPlayer: 1,
+    round: 1,
+    selectionStep: "setup",
+    passTarget: null,
+    selectedForElimination: [],
+    selectionOrder: [],
+    selectionIndex: 0
+};
+
+// ---------------- UTILIDADES ----------------
+function $(id) { return document.getElementById(id); }
+function getPlayersList() {
+    return gameState.mode === '2v2' ? [1,2,3,4] : [1,2];
+}
+function getNextPlayerOrder() {
+    if (gameState.mode === '2v2') return [1, 3, 2, 4];
+    return [1, 2];
+}
+function getPlayerName(p) {
+    return gameState['p' + p + 'Name'];
+}
+function getPlayerSecret(p) {
+    return gameState['p' + p + 'Secret'];
+}
+function getPlayerBoard(p) {
+    return gameState['p' + p + 'Board'];
+}
+function setPlayerBoard(p, val) {
+    gameState['p' + p + 'Board'] = val;
+}
+function getPlayerTeam(p) {
+    if (gameState.mode !== '2v2') return null;
+    return (p === 1 || p === 2) ? 'blue' : 'red';
+}
+function getRivalTeam() {
+    const cur = gameState.currentPlayer;
+    if (gameState.mode === '2v2') {
+        return (cur === 1 || cur === 2) ? [3, 4] : [1, 2];
+    }
+    return [cur === 1 ? 2 : 1];
+}
+// ---- Equipos 2v2: el equipo COMPARTE tablero y personaje secreto ----
+// Slots que forman mi equipo (en 1v1 soy yo mismo).
+function teamSlotsOf(slot) {
+    if (gameState.mode !== '2v2') return [slot];
+    return slot <= 2 ? [1, 2] : [3, 4];
+}
+// Slot que representa al equipo dentro de "currentPlayer" (capitán).
+function teamCaptainSlot(slot) {
+    if (gameState.mode !== '2v2') return slot;
+    return slot <= 2 ? 1 : 3;
+}
+// Orden de turnos: por equipo en 2v2, por jugador en 1v1.
+function turnOrder() {
+    return gameState.mode === '2v2' ? [1, 3] : [1, 2];
+}
+// Texto bonito del equipo.
+function teamDisplay(team) {
+    return team === 'blue' ? '🔵 EQUIPO AZUL' : '🔴 EQUIPO ROJO';
+}
+// ¿Ya confirmaron los DOS compañeros de mi equipo la eliminación? (2v2)
+function teamAllConfirmed() {
+    return teamSlotsOf(appState.slotAssignment).every(s => gameState['p' + s + 'Confirmed']);
+}
+function getCurrentName() { return getPlayerName(gameState.currentPlayer); }
+function getCurrentBoard() { return getPlayerBoard(gameState.currentPlayer); }
+function getCharByName(name) { return characters.find(c => c.name === name); }
+function generateRoomCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = '';
+    for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+    return code;
+}
+function hideAllScreens() {
+    ["auth-screen", "lobby-screen", "waiting-room-screen", "welcome-screen", "pass-screen", "selection-screen", "game-screen"].forEach(id => {
+        const el = $(id);
+        if (el) el.classList.add("hidden");
+    });
+}
+function hideAllPhases() {
+    ["eliminate-phase", "guess-phase-entry"].forEach(id => {
+        $(id).classList.add("hidden");
+    });
+}
+function hideAllEndChars() {
+    $("end-chars-1v1").classList.add("hidden");
+    $("end-chars-2v2").classList.add("hidden");
+}
+function hideAllScoreboards() {
+    $("scoreboard-1v1").classList.add("hidden");
+    $("scoreboard-2v2").classList.add("hidden");
+}
+function hideAllTeamSections() {
+    $("teams-section-1v1").classList.add("hidden");
+    $("teams-section-2v2").classList.add("hidden");
+}
+function hideAllSetups() {
+    $("setup-1v1").classList.add("hidden");
+    $("setup-2v2").classList.add("hidden");
+}
+
+// ---------------- AUTENTICACIÓN ----------------
+function switchAuthTab(tab) {
+    $("tab-login").classList.toggle("active", tab === 'login');
+    $("tab-register").classList.toggle("active", tab === 'register');
+    $("login-form").classList.toggle("hidden", tab !== 'login');
+    $("register-form").classList.toggle("hidden", tab !== 'register');
+    $("auth-message").classList.add("hidden");
+    $("reg-message").classList.add("hidden");
+}
+
+function showAuthMessage(el, text, type = 'error') {
+    el.textContent = text;
+    el.className = "auth-message " + type;
+    el.classList.remove("hidden");
+}
+
+async function doRegister() {
+    const username = $("reg-username").value.trim();
+    const email = $("reg-email").value.trim();
+    const password = $("reg-password").value;
+    const password2 = $("reg-password2").value;
+    const msg = $("reg-message");
+
+    if (!username || username.length < 3) return showAuthMessage(msg, "❌ El usuario debe tener al menos 3 caracteres");
+    if (!email || !email.includes('@')) return showAuthMessage(msg, "❌ Email inválido");
+    if (!password || password.length < 8) return showAuthMessage(msg, "❌ La contraseña debe tener al menos 8 caracteres");
+    if (password !== password2) return showAuthMessage(msg, "❌ Las contraseñas no coinciden");
+
+    try {
+        await pb.collection('users').create({
+            username, email, password, passwordConfirm: password2,
+            wins: 0, losses: 0, games: 0
+        });
+        showAuthMessage(msg, "✅ ¡Cuenta creada! Redirigiendo...", "success");
+        setTimeout(() => {
+            switchAuthTab('login');
+            $("login-username").value = username;
+        }, 1200);
+    } catch (e) {
+        const data = e?.response?.data || {};
+        if (data.username) return showAuthMessage(msg, "❌ El usuario ya existe");
+        if (data.email) return showAuthMessage(msg, "❌ El email ya está registrado");
+        showAuthMessage(msg, "❌ " + (e?.response?.message || e.message || "No se pudo crear la cuenta"));
+    }
+}
+
+async function doLogin() {
+    const username = $("login-username").value.trim();
+    const password = $("login-password").value;
+    const msg = $("auth-message");
+
+    if (!username || !password) return showAuthMessage(msg, "❌ Rellena todos los campos");
+
+    try {
+        await pb.collection('users').authWithPassword(username, password);
+        appState.currentUser = pb.authStore.record.username || pb.authStore.record.email;
+        await enterLobby();
+    } catch (e) {
+        showAuthMessage(msg, "❌ Usuario o contraseña incorrectos");
+    }
+}
+
+function doLogout() {
+    if (!confirm("¿Seguro que quieres cerrar sesión?")) return;
+    pb.authStore.clear();
+    appState.currentUser = null;
+    appState.currentRoom = null;
+    clearSubscriptions();
+    hideAllScreens();
+    $("auth-screen").classList.remove("hidden");
+    $("login-password").value = "";
+}
+
+async function checkExistingSession() {
+    if (pb.authStore.isValid && pb.authStore.record) {
+        try {
+            await pb.collection('users').authRefresh();
+            appState.currentUser = pb.authStore.record.username || pb.authStore.record.email;
+            await enterLobby();
+        } catch (e) {
+            pb.authStore.clear();
+        }
+    }
+}
+
+// ---------------- LOBBY ----------------
+async function enterLobby() {
+    hideAllScreens();
+    $("lobby-screen").classList.remove("hidden");
+    $("current-user-display").textContent = appState.currentUser;
+    const rec = pb.authStore.record;
+    $("stat-wins").textContent = rec?.wins || 0;
+    $("stat-losses").textContent = rec?.losses || 0;
+    $("stat-games").textContent = rec?.games || 0;
+    await subscribeLobby();
+    await renderRoomsList();
+}
+
+function selectMode(mode) {
+    appState.gameMode = mode;
+    gameState.mode = mode;
+    hideAllScreens();
+    $("welcome-screen").classList.remove("hidden");
+    hideAllSetups();
+    if (mode === '1v1') {
+        $("setup-1v1").classList.remove("hidden");
+        $("current-mode-tag").textContent = "⚔️ MODO 1v1";
+    } else {
+        $("setup-2v2").classList.remove("hidden");
+        $("current-mode-tag").textContent = "🛡️⚔️🛡️ MODO 2v2";
+    }
+    const p1 = mode === '1v1' ? $("setup1v1-p1") : $("setup2v2-p1");
+    if (appState.currentUser && p1) p1.value = appState.currentUser;
+}
+
+function goToLobby() {
+    $("end-modal").classList.add("hidden");
+    // Modo online: cierra la sala en la base de datos antes de volver al lobby.
+    if (appState.online) { onlineGoToLobby(); return; }
+    enterLobby();
+}
+
+// ---------------- SALAS ----------------
+// Escucha cambios en salas/jugadores y refresca la lista del lobby en tiempo real.
+async function subscribeLobby() {
+    clearSubscriptions();
+    try {
+        const unsubRooms = await pb.collection('rooms').subscribe('*', () => renderRoomsList());
+        const unsubPlayers = await pb.collection('room_players').subscribe('*', () => renderRoomsList());
+        unsubscribers.push(unsubRooms, unsubPlayers);
+    } catch (e) { /* sin conexión realtime */ }
+}
+
+async function renderRoomsList() {
+    const list = $("rooms-list");
+    if (!list) return;
+    try {
+        // requestKey: null desactiva la auto-cancelación del SDK (varias recargas
+        // por realtime no deben abortarse entre sí). @rowid = orden de creación.
+        const rooms = await pb.collection('rooms').getFullList({ filter: 'status="waiting"', sort: '-@rowid' }, { requestKey: null });
+        if (rooms.length === 0) {
+            list.innerHTML = '<div class="rooms-empty">No hay salas disponibles. ¡Crea una!</div>';
+            return;
+        }
+        const players = await pb.collection('room_players').getFullList(undefined, { requestKey: null });
+        list.innerHTML = rooms.map(r => {
+            const maxPlayers = r.mode === '1v1' ? 2 : 4;
+            const count = players.filter(p => p.room === r.id).length;
+            return `
+        <div class="room-item">
+            <div class="room-info">
+                <span class="room-lock">${r.password ? '🔒' : '🔓'}</span>
+                <span class="room-name">${r.name}</span>
+                <span class="room-mode-badge mode-${r.mode}">${r.mode.toUpperCase()}</span>
+                <span class="room-host">Creador: ${r.hostName}</span>
+            </div>
+            <div class="room-meta">
+                <span class="room-players">👥 ${count}/${maxPlayers}</span>
+                <button class="btn btn-primary btn-small" onclick="tryJoinRoom('${r.code}')">UNIRSE</button>
+            </div>
+        </div>`;
+        }).join('');
+    } catch (e) {
+        list.innerHTML = '<div class="rooms-empty">Error al cargar salas</div>';
+    }
+}
+
+function openCreateRoomModal() {
+    $("room-name").value = appState.currentUser ? `Sala de ${appState.currentUser}` : '';
+    $("room-mode").value = appState.gameMode || '1v1';
+    $("room-password").value = '';
+    $("create-room-modal").classList.remove("hidden");
+}
+function closeCreateRoomModal() { $("create-room-modal").classList.add("hidden"); }
+
+async function createRoom() {
+    const name = $("room-name").value.trim() || "Sala Sin Nombre";
+    const mode = $("room-mode").value;
+    const password = $("room-password").value;
+
+    try {
+        // Genera un código único (reintenta si ya existe)
+        let code;
+        for (let i = 0; i < 20; i++) {
+            code = generateRoomCode();
+            try {
+                await pb.collection('rooms').getFirstListItem(`code="${code}"`);
+            } catch (e) {
+                break; // el código no existe -> disponible
+            }
+        }
+
+        const user = pb.authStore.record;
+        const room = await pb.collection('rooms').create({
+            code, name, mode, password,
+            hostId: user.id, hostName: user.username, status: 'waiting'
+        });
+        await pb.collection('room_players').create({
+            room: room.id, user: user.id, username: user.username,
+            slot: 1, team: 'blue', isHost: true
+        });
+
+        appState.currentRoom = room.id;
+        appState.slotAssignment = 1;
+        closeCreateRoomModal();
+        await enterWaitingRoom(room);
+    } catch (e) {
+        alert("No se pudo crear la sala: " + (e?.response?.message || e.message));
+    }
+}
+
+async function tryJoinRoom(code) {
+    let room;
+    try { room = await getRoomByCode(code); }
+    catch (e) { return alert("Sala no encontrada"); }
+
+    const players = await getRoomPlayers(room.id);
+    const maxPlayers = room.mode === '1v1' ? 2 : 4;
+    if (players.length >= maxPlayers) return alert("La sala está llena");
+
+    if (room.password) {
+        $("join-room-name").textContent = `Sala: ${room.name}`;
+        $("join-room-password").value = '';
+        $("join-room-message").classList.add("hidden");
+        $("join-room-modal").dataset.code = code;
+        $("join-room-modal").classList.remove("hidden");
+    } else {
+        await joinRoom(code);
+    }
+}
+
+function closeJoinRoomModal() { $("join-room-modal").classList.add("hidden"); }
+
+async function confirmJoinRoom() {
+    const code = $("join-room-modal").dataset.code;
+    const password = $("join-room-password").value;
+    let room;
+    try { room = await getRoomByCode(code); } catch (e) { return; }
+    if (room.password !== password) {
+        return showAuthMessage($("join-room-message"), "❌ Contraseña incorrecta");
+    }
+    closeJoinRoomModal();
+    await joinRoom(code);
+}
+
+async function joinRoom(code) {
+    let room;
+    try { room = await getRoomByCode(code); } catch (e) { return; }
+
+    const players = await getRoomPlayers(room.id);
+    const maxPlayers = room.mode === '1v1' ? 2 : 4;
+    const user = pb.authStore.record;
+
+    let me = players.find(p => p.user === user.id);
+    if (!me) {
+        if (players.length >= maxPlayers) return alert("La sala está llena");
+        const takenSlots = players.map(p => p.slot);
+        let newSlot = 1;
+        for (let i = 1; i <= maxPlayers; i++) {
+            if (!takenSlots.includes(i)) { newSlot = i; break; }
+        }
+        const team = room.mode === '2v2' ? (newSlot <= 2 ? 'blue' : 'red') : (newSlot === 1 ? 'blue' : 'red');
+        me = await pb.collection('room_players').create({
+            room: room.id, user: user.id, username: user.username,
+            slot: newSlot, team, isHost: false
+        });
+    }
+
+    appState.currentRoom = room.id;
+    appState.slotAssignment = me.slot;
+    await enterWaitingRoom(room);
+}
+
+async function enterWaitingRoom(room) {
+    hideAllScreens();
+    $("waiting-room-screen").classList.remove("hidden");
+    hideAllTeamSections();
+    appState.gameMode = room.mode;
+    gameState.mode = room.mode;
+
+    if (room.mode === '1v1') $("teams-section-1v1").classList.remove("hidden");
+    else $("teams-section-2v2").classList.remove("hidden");
+
+    $("waiting-room-title").textContent = `🏰 ${room.name}`;
+    $("room-code-display").textContent = room.code;
+
+    await subscribeWaitingRoom(room.id);
+    await renderWaitingSlots();
+}
+
+// Escucha en tiempo real los cambios de jugadores/sala de la sala actual.
+async function subscribeWaitingRoom(roomId) {
+    clearSubscriptions();
+    try {
+        const unsubPlayers = await pb.collection('room_players').subscribe('*', () => renderWaitingSlots(), { filter: `room="${roomId}"` });
+        const unsubRoom = await pb.collection('rooms').subscribe('*', (e) => {
+            if (e.record.id !== roomId) return;
+            if (e.action === 'delete') {
+                appState.currentRoom = null;
+                alert("La sala fue cerrada");
+                enterLobby();
+            } else if (e.record.status === 'playing') {
+                onRoomStarted(e.record);
+            }
+        }, { filter: `id="${roomId}"` });
+        unsubscribers.push(unsubPlayers, unsubRoom);
+    } catch (e) { /* sin conexión realtime */ }
+}
+
+async function renderWaitingSlots() {
+    const roomId = appState.currentRoom;
+    if (!roomId) return;
+    let room, players;
+    try {
+        room = await pb.collection('rooms').getOne(roomId);
+        players = await getRoomPlayers(roomId);
+    } catch (e) { return; }
+
+    const maxSlots = room.mode === '1v1' ? 2 : 4;
+    const prefix = room.mode === '1v1' ? 'w1v1' : 'w2v2';
+    for (let i = 1; i <= maxSlots; i++) {
+        const slot = $(prefix + "-slot-" + i);
+        if (!slot) continue;
+        const player = players.find(p => p.slot === i);
+        if (player) {
+            slot.className = "player-slot filled" + (player.isHost ? " host" : "");
+            slot.innerHTML = `
+                <span class="slot-player-name">${player.username}</span>
+                ${player.isHost ? '<span class="slot-player-tag">👑 ANFITRIÓN</span>' : ''}
+            `;
+        } else {
+            slot.className = "player-slot empty";
+            slot.innerHTML = '<span class="slot-empty-text">Esperando...</span>';
+        }
+    }
+
+    const total = players.length;
+    $("waiting-players-count").textContent = `Jugadores: ${total} / ${maxSlots}`;
+
+    // Solo el anfitrión puede empezar. La comprobación de que estén todos los
+    // jugadores la hace startRoomGame con datos frescos, para no depender
+    // únicamente del realtime (que puede tardar o fallar en algunos navegadores).
+    const me = players.find(p => p.user === pb.authStore.record?.id);
+    const isHost = !!me?.isHost;
+    const startBtn = $("btn-start-game");
+    startBtn.disabled = !isHost;
+    startBtn.textContent = isHost ? "🚀 EMPEZAR PARTIDA" : "⏳ ESPERANDO AL ANFITRIÓN";
+    $("btn-swap-team").style.display = room.mode === '2v2' ? 'inline-block' : 'none';
+}
+
+function copyRoomCode() {
+    const code = $("room-code-display").textContent;
+    navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector('.btn-copy');
+        const orig = btn.textContent;
+        btn.textContent = '✅';
+        setTimeout(() => btn.textContent = orig, 1500);
+    }).catch(() => alert("Código: " + code));
+}
+
+async function swapTeam() {
+    let room, players;
+    try {
+        room = await pb.collection('rooms').getOne(appState.currentRoom);
+        players = await getRoomPlayers(appState.currentRoom);
+    } catch (e) { return; }
+    if (room.mode !== '2v2') return;
+
+    const me = players.find(p => p.user === pb.authStore.record.id);
+    if (!me) return;
+
+    const map = { 1: 3, 2: 4, 3: 1, 4: 2 };
+    const targetSlot = map[me.slot];
+    const teamFor = (slot) => slot <= 2 ? 'blue' : 'red';
+    const other = players.find(p => p.slot === targetSlot);
+
+    try {
+        if (other) await pb.collection('room_players').update(other.id, { slot: me.slot, team: teamFor(me.slot) });
+        await pb.collection('room_players').update(me.id, { slot: targetSlot, team: teamFor(targetSlot) });
+        appState.slotAssignment = targetSlot;
+    } catch (e) {
+        alert("No se pudo cambiar de equipo");
+    }
+}
+
+async function leaveWaitingRoom() {
+    if (!confirm("¿Seguro que quieres salir de la sala?")) return;
+    const roomId = appState.currentRoom;
+    clearSubscriptions();  // deja de escuchar la sala antes de modificarla
+    try {
+        const players = await getRoomPlayers(roomId);
+        const me = players.find(p => p.user === pb.authStore.record.id);
+        // Si el anfitrión sale, se cierra la sala para todos (cascade elimina
+        // jugadores y estado de partida).
+        if (me && me.isHost) {
+            await pb.collection('rooms').delete(roomId);
+        } else {
+            if (me) await pb.collection('room_players').delete(me.id);
+            const remaining = players.filter(p => p.id !== (me && me.id));
+            if (remaining.length === 0) {
+                await pb.collection('rooms').delete(roomId);
+            } else if (!remaining.some(p => p.isHost)) {
+                await pb.collection('room_players').update(remaining[0].id, { isHost: true });
+            }
+        }
+    } catch (e) { }
+    appState.currentRoom = null;
+    await enterLobby();
+}
+
+async function startRoomGame() {
+    let room, players;
+    try {
+        room = await pb.collection('rooms').getOne(appState.currentRoom);
+        players = await getRoomPlayers(appState.currentRoom);
+    } catch (e) { return; }
+
+    const me = players.find(p => p.user === pb.authStore.record.id);
+    if (!me || !me.isHost) return alert("Solo el anfitrión puede empezar");
+    const maxPlayers = room.mode === '1v1' ? 2 : 4;
+    if (players.length < maxPlayers) return alert("Faltan jugadores");
+
+    // Al cambiar el estado, todos los clientes (incluido el anfitrión) reciben el evento realtime.
+    await pb.collection('rooms').update(room.id, { status: 'playing' });
+}
+
+// ================================================================
+// MOTOR DE JUEGO ONLINE (cada jugador desde su propio dispositivo)
+// ----------------------------------------------------------------
+// Los secretos y tableros de cada jugador se guardan en "room_players".
+// El turno, la ronda y la fase se guardan en "game_states".
+// Todos los cambios se propagan por realtime a los demás dispositivos.
+// ================================================================
+
+// Se ejecuta en CADA dispositivo cuando la sala pasa a "playing".
+async function onRoomStarted(room) {
+    const players = await getRoomPlayers(room.id);
+    const me = players.find(p => p.user === pb.authStore.record.id);
+    if (!me) return alert("No estás en esta sala");
+
+    appState.online = true;
+    appState.myPlayerId = me.id;
+    appState.slotAssignment = me.slot;
+    appState.isHost = me.isHost;
+    appState.endShown = false;
+
+    clearSubscriptions();
+    await subscribeGame(room.id);
+
+    // El anfitrión crea el estado inicial de la partida (una sola vez).
+    if (me.isHost) {
+        const exists = await fetchGameState();
+        if (!exists) {
+            try {
+                await pb.collection('game_states').create({
+                    room: room.id, currentPlayer: 1, round: 1, phase: 'selectSecret', winnerSlot: 0
+                });
+            } catch (e) { }
+        }
+    }
+
+    // Espera/recupera el estado y dibuja la pantalla que corresponda.
+    refreshGameState(15);
+}
+
+// Suscribe a los cambios de la partida (estado + jugadores + sala).
+async function subscribeGame(roomId) {
+    try {
+        const unsubState = await pb.collection('game_states').subscribe('*', (e) => {
+            if (e.record.room !== roomId) return;
+            gameData = e.record;
+            renderGameByState();
+        }, { filter: `room="${roomId}"` });
+        const unsubPlayers = await pb.collection('room_players').subscribe('*', (e) => {
+            if (e.record.room !== roomId) return;
+            renderGameByState();
+        }, { filter: `room="${roomId}"` });
+        // Si el anfitrión cierra la sala, todos los demás vuelven al lobby.
+        const unsubRoom = await pb.collection('rooms').subscribe('*', (e) => {
+            if (e.record.id !== roomId || e.action !== 'delete') return;
+            appState.online = false;
+            appState.currentRoom = null;
+            appState.myPlayerId = null;
+            appState.isHost = false;
+            appState.endShown = false;
+            gameData = null;
+            clearSubscriptions();
+            alert("El anfitrión cerró la sala");
+            enterLobby();
+        }, { filter: `id="${roomId}"` });
+        unsubscribers.push(unsubState, unsubPlayers, unsubRoom);
+    } catch (e) { /* sin conexión realtime */ }
+}
+
+// Trae el estado actual de la partida desde la base de datos.
+async function fetchGameState() {
+    try {
+        const list = await pb.collection('game_states').getFullList({ filter: `room="${appState.currentRoom}"` });
+        if (list.length) { gameData = list[0]; return true; }
+    } catch (e) { }
+    return false;
+}
+
+// Reintenta obtener el estado (por si el anfitrión tarda en crearlo).
+async function refreshGameState(retries) {
+    const ok = await fetchGameState();
+    if (ok) { renderGameByState(); return; }
+    if (retries > 0) setTimeout(() => refreshGameState(retries - 1), 500);
+}
+
+// Copia los datos de los jugadores de la sala al estado local de render.
+function syncPlayers(players) {
+    getPlayersList().forEach(slot => {
+        const p = players.find(x => x.slot === slot);
+        gameState['p' + slot + 'Name'] = p ? p.username : ('Jugador ' + slot);
+        gameState['p' + slot + 'Secret'] = p ? (p.secret || '') : '';
+        gameState['p' + slot + 'Board'] = p ? (p.board || []) : [];
+        // Confirmación de eliminación por jugador (2v2: los dos deben confirmar).
+        gameState['p' + slot + 'Confirmed'] = p ? !!p.elimConfirmed : false;
+        gameState['p' + slot + 'Pending'] = p ? (p.elimPending || []) : [];
+    });
+}
+
+// Pantalla que debe ver MI dispositivo según el estado de la partida.
+async function renderGameByState() {
+    if (!appState.online || !gameData) return;
+    const players = await getRoomPlayers(appState.currentRoom);
+    syncPlayers(players);
+
+    if (gameData.phase !== 'finished') {
+        appState.endShown = false;
+        $("end-modal").classList.add("hidden");
+    }
+
+    if (gameData.phase === 'finished') {
+        showOnlineEnd(gameData);
+        return;
+    }
+
+    gameState.round = gameData.round;
+    // En 2v2 es "mi turno" si es el turno de MI equipo (compartido).
+    const myTurn = teamSlotsOf(appState.slotAssignment).includes(gameData.currentPlayer);
+
+    if (!myTurn) {
+        // Mientras juega el rival: durante la elección de secretos ocultamos el
+        // tablero (privacidad); en el resto de fases ambos ven su propio tablero.
+        if (gameData.phase === 'selectSecret') {
+            showOnlineSecretWaiting(gameData.currentPlayer);
+        } else {
+            showOnlineWaiting(gameData.currentPlayer);
+        }
+        return;
+    }
+
+    // Es MI turno en MI dispositivo
+    gameState.currentPlayer = appState.slotAssignment;
+
+    if (gameData.phase === 'selectSecret') {
+        gameState.selectedForElimination = [];
+        openOnlineSecretSelection();
+    } else if (gameData.phase === 'eliminate') {
+        // Solo reinicio mi selección al empezar un turno de eliminación NUEVO: así,
+        // un evento realtime del compañero no me borra lo que ya marqué.
+        const elimKey = gameData.currentPlayer + '-' + gameData.round;
+        if (appState.elimKey !== elimKey) {
+            appState.elimKey = elimKey;
+            gameState.selectedForElimination = [];
+        }
+        hideResponseMessage();
+        startTurnEliminatePhase();
+        // En 2v2: si ya confirmé pero mi compañero todavía no, muestro el aviso de espera.
+        if (gameState.mode === '2v2' && gameState['p' + appState.slotAssignment + 'Confirmed'] && !teamAllConfirmed()) {
+            showResponseMessage("⏳ Ya confirmaste. Esperando que tu compañero también confirme…");
+        }
+    } else if (gameData.phase === 'guess') {
+        gameState.selectedForElimination = [];
+        hideResponseMessage();
+        startTurnGuessPhase();
+    }
+}
+
+// Pantalla de espera mientras juega otro jugador: mostramos MI tablero en modo
+// solo lectura para poder seguir la partida (sin botones ni clics).
+function showOnlineWaiting(slot) {
+    gameState.currentPlayer = appState.slotAssignment;
+    gameState.selectedForElimination = [];
+
+    hideAllScreens();
+    $("game-screen").classList.remove("hidden");
+    hideAllPhases();                                        // sin acciones interactivas
+    renderHeader();
+    renderCornerCharacter();
+    renderBoardForPlayer(appState.slotAssignment, false);   // sin modo eliminación => sin clics
+
+    // La cabecera indica de quién es el turno real (el rival / su equipo).
+    const team = getPlayerTeam(slot);
+    const who = gameState.mode === '2v2' ? teamDisplay(team) : getPlayerName(slot);
+    $("turn-label").textContent = `TURNO DE ${who}`;
+    $("turn-label").className = "turn-label " + (team || (slot === 1 ? 'team-blue' : 'team-red'));
+
+    showResponseMessage(`⏳ Turno de ${who}. Espera a que juegue…`);
+}
+
+// Pantalla de espera durante la elección de personajes secretos (sin tablero).
+function showOnlineSecretWaiting(slot) {
+    $("pass-avatar").textContent = gameState.mode === '2v2'
+        ? (slot <= 2 ? '🔵' : '🔴')
+        : (slot === 1 ? '🔵' : '🔴');
+    $("pass-title").textContent = `⏳ ${getPlayerName(slot)} elige su personaje secreto`;
+    $("pass-subtitle").textContent = "Espera tu turno…";
+
+    const hint = $("pass-hint");
+    if (hint) { hint.textContent = "🎮 Cada jugador juega desde su propio dispositivo"; hint.classList.remove("hidden"); }
+    const btn = $("pass-continue-btn");
+    if (btn) btn.style.display = "none";
+
+    hideAllScreens();
+    $("pass-screen").classList.remove("hidden");
+}
+
+// Fase de elección de personaje secreto (en mi dispositivo).
+function openOnlineSecretSelection() {
+    const mySlot = appState.slotAssignment;
+    const myPick = gameState['p' + mySlot + 'Secret'] || '';
+
+    if (gameState.mode === '2v2') {
+        // En 2v2 el equipo comparte secreto: los DOS deben elegir el MISMO personaje.
+        const partner = teamSlotsOf(mySlot).find(s => s !== mySlot);
+        const partnerPick = gameState['p' + partner + 'Secret'] || '';
+        $("sel-title").textContent = `🎯 ${teamDisplay(getPlayerTeam(mySlot))} - Elijan juntos su PERSONAJE SECRETO`;
+        let info = `Los dos deben hacer clic en el MISMO personaje. ${getPlayerName(partner)} eligió: ${partnerPick || '— (aún no)'}.`;
+        if (myPick) info += ` Tú elegiste: ${myPick}. Nadie más debe ver tu pantalla 👀`;
+        $("sel-info").textContent = info;
+    } else {
+        $("sel-title").textContent = `🎯 ${getPlayerName(mySlot)} - Elige tu PERSONAJE SECRETO`;
+        $("sel-info").textContent = "Haz clic en TU personaje. Nadie más debe ver tu pantalla 👀";
+    }
+
+    const grid = $("selection-grid");
+    grid.innerHTML = "";
+    $("sel-count").textContent = characters.length;
+    characters.forEach(c => {
+        const card = createCardElement(c, false);
+        card.onclick = () => confirmMySecret(c.name);
+        grid.appendChild(card);
+    });
+
+    hideAllScreens();
+    $("selection-screen").classList.remove("hidden");
+}
+
+async function confirmMySecret(name) {
+    try {
+        const data = { secret: name };
+        // En 1v1 cada quien tiene su propio tablero; en 2v2 el tablero del equipo
+        // se fija cuando los dos coinciden (ver advanceSecretSelection).
+        if (gameState.mode !== '2v2') data.board = characters.map(c => c.name);
+        await pb.collection('room_players').update(appState.myPlayerId, data);
+        await advanceSecretSelection();
+    } catch (e) {
+        alert("No se pudo guardar tu personaje secreto");
+    }
+}
+
+// Pasa la elección al siguiente equipo/jugador; si ya eligieron todos, empieza el juego.
+async function advanceSecretSelection() {
+    const players = await getRoomPlayers(appState.currentRoom);
+
+    if (gameState.mode === '2v2') {
+        const teams = [[1, 2], [3, 4]];
+        // El equipo tiene secreto cuando sus DOS jugadores eligieron lo MISMO.
+        const agreed = (t) => {
+            const a = (players.find(p => p.slot === t[0])?.secret) || '';
+            const b = (players.find(p => p.slot === t[1])?.secret) || '';
+            return (a && b && a === b) ? a : null;
+        };
+        const missing = teams.find(t => !agreed(t));
+        if (missing) {
+            // Algún equipo aún no coincide: mantenemos la fase en ese equipo.
+            await pb.collection('game_states').update(gameData.id, { phase: 'selectSecret', currentPlayer: missing[0] });
+            return;
+        }
+        // Todos coincidieron: fijamos el secreto compartido y el tablero del equipo.
+        const board = characters.map(c => c.name);
+        for (const t of teams) {
+            const secret = agreed(t);
+            await Promise.all(players.filter(p => t.includes(p.slot))
+                .map(p => pb.collection('room_players').update(p.id, { secret, board })));
+        }
+        await pb.collection('game_states').update(gameData.id, { phase: 'eliminate', currentPlayer: 1, round: 1 });
+        return;
+    }
+
+    // 1v1: cada jugador elige su propio secreto.
+    const next = getPlayersList().find(slot => {
+        const p = players.find(x => x.slot === slot);
+        return !p || !p.secret;
+    });
+    if (next) {
+        await pb.collection('game_states').update(gameData.id, { phase: 'selectSecret', currentPlayer: next });
+    } else {
+        await pb.collection('game_states').update(gameData.id, { phase: 'eliminate', currentPlayer: 1, round: 1 });
+    }
+}
+
+// Devuelve los slots del equipo rival.
+function rivalSlots(slot) {
+    if (gameState.mode === '2v2') return slot <= 2 ? [3, 4] : [1, 2];
+    return [slot === 1 ? 2 : 1];
+}
+
+// Termina el turno de mi equipo/jugador y pasa al siguiente.
+async function onlineFinishTurn() {
+    const order = turnOrder();                                 // 2v2: [1,3] | 1v1: [1,2]
+    const myCap = teamCaptainSlot(appState.slotAssignment);
+    const curIdx = order.indexOf(myCap);
+    const next = order[(curIdx + 1) % order.length];
+    let round = gameData.round;
+    if (next === 1) round++;                                   // vuelve a empezar el equipo azul -> nueva ronda
+    await pb.collection('game_states').update(gameData.id, {
+        currentPlayer: next, round, phase: 'eliminate'
+    });
+}
+
+// Intento de adivinanza (online).
+async function onlineMakeGuess(guessedChar) {
+    const players = await getRoomPlayers(appState.currentRoom);
+    const rivals = rivalSlots(appState.slotAssignment);
+    const rivalSecrets = players.filter(p => rivals.includes(p.slot)).map(p => p.secret);
+    const hit = rivalSecrets.includes(guessedChar);
+
+    if (hit) {
+        await pb.collection('game_states').update(gameData.id, {
+            phase: 'finished', winnerSlot: appState.slotAssignment
+        });
+    } else {
+        showResponseMessage(`❌ ¡Fallaste! El personaje del rival NO era ${guessedChar}. Sigue intentando.`);
+        setTimeout(() => { hideResponseMessage(); onlineFinishTurn(); }, 2200);
+    }
+}
+
+// Pantalla final compartida por todos los dispositivos.
+async function showOnlineEnd(gs) {
+    if (appState.endShown) { $("end-modal").classList.remove("hidden"); return; }
+    appState.endShown = true;
+
+    const winnerSlot = gs.winnerSlot;
+    const winnerName = gameState['p' + winnerSlot + 'Name'] || '—';
+    const winTeam = getPlayerTeam(winnerSlot);
+
+    hideAllEndChars();
+    if (gameState.mode === '2v2') {
+        $("end-chars-2v2").classList.remove("hidden");
+        $("end-title").textContent = `🏆 ¡GANADORES: ${winTeam === 'blue' ? '🔵 EQUIPO AZUL' : '🔴 EQUIPO ROJO'}!`;
+        $("end-subtitle").textContent = `${winnerName} adivinó el personaje secreto del equipo rival.`;
+        ["p1", "p2", "p3", "p4"].forEach(pref => {
+            const char = getCharByName(gameState[pref + 'Secret']);
+            if (char) {
+                $("e2v2-" + pref + "-char").innerHTML = createCardHTML(char, false);
+                $("e2v2-" + pref + "-name").textContent = `${gameState[pref + 'Secret']} — ${gameState[pref + 'Name']}`;
+            }
+        });
+    } else {
+        $("end-chars-1v1").classList.remove("hidden");
+        $("end-title").textContent = `🏆 ¡GANADOR: ${winnerName}!`;
+        $("end-subtitle").textContent = `${winnerName} adivinó el personaje secreto del rival.`;
+        const p1Char = getCharByName(gameState.p1Secret);
+        const p2Char = getCharByName(gameState.p2Secret);
+        if (p1Char) $("e1v1-p1-char").innerHTML = createCardHTML(p1Char, false);
+        if (p2Char) $("e1v1-p2-char").innerHTML = createCardHTML(p2Char, false);
+        $("e1v1-p1-name").textContent = `${gameState.p1Secret} — ${gameState.p1Name}`;
+        $("e1v1-p2-name").textContent = `${gameState.p2Secret} — ${gameState.p2Name}`;
+    }
+
+    $("end-icon").textContent = "🏆";
+
+    // Estadísticas del jugador logueado
+    const iWon = gameState.mode === '2v2'
+        ? (getPlayerTeam(appState.slotAssignment) === winTeam)
+        : (appState.slotAssignment === winnerSlot);
+    const rec = pb.authStore.record;
+    if (rec) {
+        const stats = { wins: rec.wins || 0, losses: rec.losses || 0, games: (rec.games || 0) + 1 };
+        if (iWon) stats.wins++; else stats.losses++;
+        try {
+            const updated = await pb.collection('users').update(rec.id, stats);
+            pb.authStore.save(pb.authStore.token, updated);
+        } catch (e) { }
+    }
+
+    let statsHTML = `<div class="stat-row"><span>🌀 Rondas totales:</span><strong>${gs.round}</strong></div>`;
+    getPlayersList().forEach(slot => {
+        const icon = gameState.mode === '2v2' ? (getPlayerTeam(slot) === 'blue' ? '🔵' : '🔴') : (slot === 1 ? '🔵' : '🔴');
+        statsHTML += `<div class="stat-row"><span>${icon} ${gameState['p' + slot + 'Name']} le quedaban:</span><strong>${(gameState['p' + slot + 'Board'] || []).length} personajes</strong></div>`;
+    });
+    $("end-stats").innerHTML = statsHTML;
+
+    $("end-modal").classList.remove("hidden");
+}
+
+// Reinicia la partida online (solo el anfitrión).
+async function onlineRematch() {
+    if (!appState.isHost) return alert("Solo el anfitrión puede iniciar la revancha");
+    try {
+        const players = await getRoomPlayers(appState.currentRoom);
+        await Promise.all(players.map(p =>
+            pb.collection('room_players').update(p.id, { secret: '', board: [] })
+        ));
+        await pb.collection('game_states').update(gameData.id, {
+            currentPlayer: 1, round: 1, phase: 'selectSecret', winnerSlot: 0
+        });
+    } catch (e) { }
+}
+
+// Salir de la partida online y volver al lobby.
+async function onlineGoToLobby() {
+    const roomId = appState.currentRoom;
+    appState.online = false;
+    appState.currentRoom = null;
+    appState.myPlayerId = null;
+    appState.isHost = false;
+    appState.endShown = false;
+    gameData = null;
+    clearSubscriptions();
+    if (roomId) { try { await pb.collection('rooms').delete(roomId); } catch (e) { } }
+    await enterLobby();
+}
+
+// ---------------- INICIO CONFIGURACIÓN ----------------
+function startSetup() {
+    if (gameState.mode === '1v1') {
+        let p1 = $("setup1v1-p1").value.trim() || "Jugador 1";
+        let p2 = $("setup1v1-p2").value.trim() || "Jugador 2";
+        gameState.p1Name = p1;
+        gameState.p2Name = p2;
+    } else {
+        let p1 = $("setup2v2-p1").value.trim() || "Jugador 1";
+        let p2 = $("setup2v2-p2").value.trim() || "Jugador 2";
+        let p3 = $("setup2v2-p3").value.trim() || "Jugador 3";
+        let p4 = $("setup2v2-p4").value.trim() || "Jugador 4";
+        gameState.p1Name = p1;
+        gameState.p2Name = p2;
+        gameState.p3Name = p3;
+        gameState.p4Name = p4;
+    }
+    startSetupCommon();
+}
+
+function startSetupCommon() {
+    const players = getPlayersList();
+    players.forEach(p => {
+        setPlayerBoard(p, characters.map(c => c.name));
+    });
+    gameState.round = 1;
+    gameState.selectionOrder = players;
+    gameState.selectionIndex = 0;
+
+    const first = gameState.selectionOrder[0];
+    openPassScreen(first, { action: "selectSecret", player: first });
+}
+
+// ---------------- PANTALLA DE PRIVACIDAD ----------------
+function openPassScreen(playerNumber, target) {
+    gameState.passTarget = target;
+    const team = getPlayerTeam(playerNumber);
+    let avatar, color;
+    if (gameState.mode === '2v2') {
+        avatar = team === 'blue' ? '🔵' : '🔴';
+        color = team;
+    } else {
+        avatar = playerNumber === 1 ? '🔵' : '🔴';
+        color = playerNumber === 1 ? 'team-blue' : 'team-red';
+    }
+    $("pass-avatar").textContent = avatar;
+    $("pass-title").textContent = `Turno de ${getPlayerName(playerNumber)}`;
+    $("pass-subtitle").textContent = `Pasa la computadora a ${getPlayerName(playerNumber)}`;
+    hideAllScreens();
+    $("pass-screen").classList.remove("hidden");
+}
+
+function dismissPass() {
+    const target = gameState.passTarget;
+    if (!target) return;
+    gameState.passTarget = null;
+
+    switch (target.action) {
+        case "selectSecret":
+            openSelection(target.player, "secret");
+            break;
+        case "startMyTurn":
+            gameState.currentPlayer = target.player;
+            gameState.selectedForElimination = [];
+            startTurnEliminatePhase();
+            break;
+    }
+}
+
+// ---------------- SELECCIÓN DE PERSONAJE SECRETO ----------------
+function openSelection(player, type) {
+    const team = getPlayerTeam(player);
+    const teamStr = gameState.mode === '2v2' ? ` (${team === 'blue' ? '🔵 Equipo Azul' : '🔴 Equipo Rojo'})` : '';
+    gameState.selectionStep = type;
+    $("sel-title").textContent = `🎯 ${getPlayerName(player)}${teamStr} - Elige tu PERSONAJE SECRETO`;
+    $("sel-info").textContent = "Haz clic en TU personaje. Los demás NO deben mirar 👀";
+
+    const grid = $("selection-grid");
+    grid.innerHTML = "";
+    const chars = characters;
+    $("sel-count").textContent = chars.length;
+
+    chars.forEach(c => {
+        const card = createCardElement(c, false);
+        card.onclick = () => selectSecretChar(c.name, card, player);
+        grid.appendChild(card);
+    });
+
+    hideAllScreens();
+    $("selection-screen").classList.remove("hidden");
+}
+
+function selectSecretChar(name, card, player) {
+    gameState['p' + player + 'Secret'] = name;
+
+    gameState.selectionIndex++;
+    if (gameState.selectionIndex < gameState.selectionOrder.length) {
+        const next = gameState.selectionOrder[gameState.selectionIndex];
+        openPassScreen(next, { action: "selectSecret", player: next });
+    } else {
+        const firstTurn = gameState.mode === '2v2' ? 1 : 1;
+        openPassScreen(firstTurn, { action: "startMyTurn", player: firstTurn });
+    }
+}
+
+function cancelAndBack() {
+    if (confirm("¿Seguro que quieres cancelar y volver?")) {
+        if (appState.currentRoom) {
+            pb.collection('rooms').getOne(appState.currentRoom)
+                .then(room => enterWaitingRoom(room))
+                .catch(() => { appState.currentRoom = null; enterLobby(); });
+        } else {
+            goToLobby();
+        }
+    }
+}
+
+// ---------------- FASE: ELIMINAR PERSONAJES ----------------
+function startTurnEliminatePhase() {
+    hideAllScreens();
+    $("game-screen").classList.remove("hidden");
+    hideAllPhases();
+    $("eliminate-phase").classList.remove("hidden");
+    // La leyenda de colores solo aplica en 2v2 online (compañero compartiendo tablero).
+    const legend = $("elim-legend");
+    if (legend) legend.classList.toggle("hidden", !(gameState.mode === '2v2' && appState.online));
+    renderHeader();
+    renderCornerCharacter();
+    renderBoardForPlayer(gameState.currentPlayer, true);
+    updateElimCount();
+}
+
+function renderHeader() {
+    const p = gameState.currentPlayer;
+    const team = getPlayerTeam(p);
+    const name = getPlayerName(p);
+
+    $("turn-label").textContent = (gameState.mode === '2v2' && appState.online)
+        ? `TURNO ${teamDisplay(team)}`
+        : `TURNO DE ${name}`;
+    $("turn-label").className = "turn-label " + (team || (p === 1 ? 'team-blue' : 'team-red'));
+    $("round-label").textContent = `Ronda ${gameState.round}`;
+    $("board-owner").textContent = name;
+
+    hideAllScoreboards();
+    if (gameState.mode === '1v1') {
+        $("scoreboard-1v1").classList.remove("hidden");
+        $("sb1v1-p1-label").textContent = gameState.p1Name.slice(0, 8);
+        $("sb1v1-p2-label").textContent = gameState.p2Name.slice(0, 8);
+        $("sb1v1-p1-remaining").textContent = gameState.p1Board.length;
+        $("sb1v1-p2-remaining").textContent = gameState.p2Board.length;
+    } else {
+        $("scoreboard-2v2").classList.remove("hidden");
+        ["p1","p2","p3","p4"].forEach(pref => {
+            $("sb2v2-" + pref + "-label").textContent = gameState[pref + "Name"].slice(0, 8);
+            $("sb2v2-" + pref + "-remaining").textContent = gameState[pref + "Board"].length;
+        });
+    }
+}
+
+function renderCornerCharacter() {
+    const p = gameState.currentPlayer;
+    const secret = getPlayerSecret(p);
+    const char = getCharByName(secret);
+    const corner = $("secret-char-corner");
+    const cardEl = $("corner-card");
+    const nameEl = $("corner-name");
+
+    if (char) {
+        const colorMap = {
+            "Rojo": "bg-red", "Azul": "bg-blue", "Verde": "bg-green", "Amarillo": "bg-yellow",
+            "Morado": "bg-purple", "Naranja": "bg-orange", "Marrón": "bg-brown", "Rosa": "bg-pink",
+            "Blanco": "bg-white", "Negro": "bg-black", "Gris": "bg-gray"
+        };
+        const bg = colorMap[char.color] || "bg-gray";
+        cardEl.innerHTML = `
+            <div class="card-emoji">${char.emoji}</div>
+            <div class="card-name">${char.name}</div>
+        `;
+        cardEl.className = "corner-card " + bg;
+        nameEl.textContent = char.name;
+    } else {
+        cardEl.innerHTML = '<span class="corner-placeholder">?</span>';
+        cardEl.className = "corner-card";
+        nameEl.textContent = "—";
+    }
+}
+
+function renderBoardForPlayer(playerNum, eliminationMode) {
+    const board = getPlayerBoard(playerNum);
+    const grid = $("cards-grid");
+    grid.innerHTML = "";
+    grid.className = "grid cards-grid" + (eliminationMode ? " elim-mode" : "");
+
+    // En 2v2 mostramos también lo que mi COMPAÑERO quiere eliminar (otros marcados).
+    const partnerSlot = (gameState.mode === '2v2' && eliminationMode)
+        ? teamSlotsOf(appState.slotAssignment).find(s => s !== appState.slotAssignment)
+        : null;
+    const partnerPending = partnerSlot ? (gameState['p' + partnerSlot + 'Pending'] || []) : [];
+
+    characters.forEach(c => {
+        const isAlive = board.includes(c.name);
+        const card = createCardElement(c, !isAlive);
+        if (eliminationMode && isAlive) {
+            card.onclick = () => toggleEliminationSelection(c.name, card);
+            if (gameState.selectedForElimination.includes(c.name)) {
+                card.classList.add("marked-elim");
+            }
+            if (partnerPending.includes(c.name)) {
+                card.classList.add("marked-partner");
+            }
+        }
+        grid.appendChild(card);
+    });
+}
+
+// Guarda (con retardo) mi selección de eliminados en el servidor para que mi
+// compañero de equipo la vea en su pantalla durante el mismo turno.
+function scheduleElimPendingSave() {
+    if (gameState.mode !== '2v2' || !appState.online || !appState.myPlayerId) return;
+    clearTimeout(elimPendingSaveTimer);
+    elimPendingSaveTimer = setTimeout(async () => {
+        try {
+            await pb.collection('room_players').update(appState.myPlayerId, {
+                elimPending: [...gameState.selectedForElimination]
+            });
+        } catch (e) { }
+    }, 350);
+}
+
+function toggleEliminationSelection(charName, cardEl) {
+    const idx = gameState.selectedForElimination.indexOf(charName);
+    if (idx > -1) {
+        gameState.selectedForElimination.splice(idx, 1);
+        cardEl.classList.remove("marked-elim");
+    } else {
+        gameState.selectedForElimination.push(charName);
+        cardEl.classList.add("marked-elim");
+    }
+    updateElimCount();
+    scheduleElimPendingSave();
+}
+
+function updateElimCount() {
+    $("elim-count").textContent = gameState.selectedForElimination.length;
+}
+
+function clearElimSelection() {
+    gameState.selectedForElimination = [];
+    document.querySelectorAll(".card.marked-elim").forEach(c => c.classList.remove("marked-elim"));
+    updateElimCount();
+    scheduleElimPendingSave();
+}
+
+function confirmElimination() {
+    const count = gameState.selectedForElimination.length;
+    if (count === 0) {
+        if (!confirm("No has seleccionado ningún personaje para eliminar. ¿Continuar sin eliminar a nadie?")) return;
+    } else {
+        if (!confirm(`¿Seguro que quieres ELIMINAR ${count} personaje(s) de tu tablero?`)) return;
+    }
+
+    // Modo online: guardar mi tablero en la base de datos y pasar a adivinar.
+    if (appState.online) { confirmOnlineElimination(count); return; }
+
+    const p = gameState.currentPlayer;
+    const board = getPlayerBoard(p);
+    const newBoard = board.filter(n => !gameState.selectedForElimination.includes(n));
+    setPlayerBoard(p, newBoard);
+
+    gameState.selectedForElimination = [];
+    showResponseMessage(`✅ Eliminaste ${count} personaje(s). ${count === 0 ? "" : `Quedan ${getCurrentBoard().length} vivos en tu tablero.`}`);
+
+    setTimeout(() => {
+        hideResponseMessage();
+        startTurnGuessPhase();
+    }, 1800);
+}
+
+// Actualiza el tablero compartido de todo el equipo (2v2) o del jugador (1v1).
+async function updateTeamBoard(slot, board) {
+    const players = await getRoomPlayers(appState.currentRoom);
+    const slots = teamSlotsOf(slot);
+    await Promise.all(players
+        .filter(p => slots.includes(p.slot))
+        .map(p => pb.collection('room_players').update(p.id, { board })));
+}
+
+async function confirmOnlineElimination(count) {
+    const mySlot = appState.slotAssignment;
+    // Cancelo cualquier guardado pendiente para no pisar la confirmación.
+    clearTimeout(elimPendingSaveTimer);
+
+    // 1v1: cada quien tiene su propio tablero -> se aplica directo.
+    if (gameState.mode !== '2v2') {
+        const board = gameState['p' + mySlot + 'Board'] || [];
+        const newBoard = board.filter(n => !gameState.selectedForElimination.includes(n));
+        gameState.selectedForElimination = [];
+        try {
+            await updateTeamBoard(mySlot, newBoard);
+            await pb.collection('game_states').update(gameData.id, { phase: 'guess' });
+        } catch (e) { }
+        return;
+    }
+
+    // 2v2: el equipo comparte tablero. NADIE elimina hasta que los DOS compañeros
+    // hayan pulsado "CONFIRMAR ELIMINADOS".
+    const selected = [...gameState.selectedForElimination];
+    try {
+        // Guardo mi selección pendiente y marco mi confirmación.
+        await pb.collection('room_players').update(appState.myPlayerId, {
+            elimPending: selected,
+            elimConfirmed: true
+        });
+
+        const players = await getRoomPlayers(appState.currentRoom);
+        const mates = players.filter(p => teamSlotsOf(mySlot).includes(p.slot));
+        const allConfirmed = mates.length >= 2 && mates.every(p => p.elimConfirmed);
+
+        if (!allConfirmed) {
+            // Aún falta mi compañero: no se elimina nada todavía.
+            showResponseMessage("⏳ Ya confirmaste tus eliminados. Esperando que tu compañero también confirme…");
+            return;
+        }
+
+        // Ambos confirmaron: unimos lo que marcó cada uno y lo aplicamos al tablero compartido.
+        const toEliminate = new Set();
+        mates.forEach(p => (p.elimPending || []).forEach(n => toEliminate.add(n)));
+        const board = gameState['p' + mySlot + 'Board'] || [];
+        const newBoard = board.filter(n => !toEliminate.has(n));
+
+        await updateTeamBoard(mySlot, newBoard);
+        // Limpio las confirmaciones del equipo para el próximo turno.
+        await Promise.all(mates.map(p => pb.collection('room_players').update(p.id, {
+            elimConfirmed: false, elimPending: []
+        })));
+        gameState.selectedForElimination = [];
+        await pb.collection('game_states').update(gameData.id, { phase: 'guess' });
+    } catch (e) { }
+}
+
+function showResponseMessage(text) {
+    $("response-text").textContent = text;
+    $("response-message").classList.remove("hidden");
+}
+function hideResponseMessage() {
+    $("response-message").classList.add("hidden");
+}
+
+// ---------------- FASE: ADIVINAR O PASAR TURNO ----------------
+function startTurnGuessPhase() {
+    hideAllPhases();
+    $("guess-phase-entry").classList.remove("hidden");
+    renderBoardForPlayer(gameState.currentPlayer, false);
+}
+
+function getNextTurn() {
+    const order = getNextPlayerOrder();
+    const curIdx = order.indexOf(gameState.currentPlayer);
+    return order[(curIdx + 1) % order.length];
+}
+
+function finishMyTurn() {
+    // Modo online: el turno se pasa por la base de datos, no en este dispositivo.
+    if (appState.online) { onlineFinishTurn(); return; }
+
+    const prev = gameState.currentPlayer;
+    const next = getNextTurn();
+    gameState.currentPlayer = next;
+    if (gameState.mode === '2v2') {
+        if (next === 1 || next === 3) gameState.round++;
+    } else {
+        if (next === 1) gameState.round++;
+    }
+    openPassScreen(next, { action: "startMyTurn", player: next });
+}
+
+// ---------------- ADIVINAR PERSONAJE ----------------
+function openGuessModal() {
+    const modal = $("guess-modal");
+    const grid = $("guess-grid");
+    grid.innerHTML = "";
+    const board = getCurrentBoard();
+    const team = getPlayerTeam(gameState.currentPlayer);
+    const rivalStr = gameState.mode === '2v2' ? (team === 'blue' ? 'Equipo Rojo' : 'Equipo Azul') : 'rival';
+    $("guess-modal-hint").textContent = `Haz clic en el personaje del ${rivalStr}. ¡Acierta y gana!`;
+
+    characters.forEach(c => {
+        const isAlive = board.includes(c.name);
+        const card = createCardElement(c, !isAlive);
+        if (isAlive) {
+            card.onclick = () => makeGuess(c.name);
+        }
+        grid.appendChild(card);
+    });
+
+    modal.classList.remove("hidden");
+}
+
+function closeGuessModal() {
+    $("guess-modal").classList.add("hidden");
+}
+
+function makeGuess(guessedChar) {
+    closeGuessModal();
+    // Modo online: la comprobación se hace contra los secretos guardados en la base de datos.
+    if (appState.online) { onlineMakeGuess(guessedChar); return; }
+
+    const rivals = getRivalTeam();
+    const rivalSecrets = rivals.map(r => getPlayerSecret(r));
+    const hit = rivalSecrets.includes(guessedChar);
+
+    if (hit) {
+        endGame(gameState.currentPlayer);
+    } else {
+        showResponseMessage(`❌ ¡Fallaste! El personaje del rival NO era ${guessedChar}. Sigue intentando.`);
+        setTimeout(() => {
+            hideResponseMessage();
+            finishMyTurn();
+        }, 2200);
+    }
+}
+
+// ---------------- FINAL DE JUEGO ----------------
+async function endGame(winnerNum) {
+    const winner = getPlayerName(winnerNum);
+    const team = getPlayerTeam(winnerNum);
+    const rec = pb.authStore.record;
+    const stats = { wins: rec?.wins || 0, losses: rec?.losses || 0, games: rec?.games || 0 };
+    stats.games++;
+
+    hideAllEndChars();
+    if (gameState.mode === '2v2') {
+        $("end-chars-2v2").classList.remove("hidden");
+        const winTeam = team === 'blue' ? '🔵 EQUIPO AZUL' : '🔴 EQUIPO ROJO';
+        $("end-title").textContent = `🏆 ¡GANADORES: ${winTeam}!`;
+        $("end-subtitle").textContent = `${winner} adivinó el personaje secreto del equipo rival.`;
+
+        ["p1","p2","p3","p4"].forEach(pref => {
+            const char = getCharByName(gameState[pref + 'Secret']);
+            if (char) {
+                $("e2v2-" + pref + "-char").innerHTML = createCardHTML(char, false);
+                $("e2v2-" + pref + "-name").textContent = `${gameState[pref + 'Secret']} — ${gameState[pref + 'Name']}`;
+            }
+        });
+
+        const amIWinner = (appState.currentUser === gameState.p1Name || appState.currentUser === gameState.p2Name) ?
+            (team === 'blue') : (team === 'red');
+        if (amIWinner) stats.wins++; else stats.losses++;
+    } else {
+        $("end-chars-1v1").classList.remove("hidden");
+        $("end-title").textContent = `🏆 ¡GANADOR: ${winner}!`;
+        $("end-subtitle").textContent = `${winner} adivinó el personaje secreto del rival.`;
+
+        const p1Char = getCharByName(gameState.p1Secret);
+        const p2Char = getCharByName(gameState.p2Secret);
+        $("e1v1-p1-char").innerHTML = createCardHTML(p1Char, false);
+        $("e1v1-p2-char").innerHTML = createCardHTML(p2Char, false);
+        $("e1v1-p1-name").textContent = `${gameState.p1Secret} — ${gameState.p1Name}`;
+        $("e1v1-p2-name").textContent = `${gameState.p2Secret} — ${gameState.p2Name}`;
+
+        if (appState.currentUser === winner) stats.wins++;
+        else if (appState.currentUser === (winnerNum === 1 ? gameState.p2Name : gameState.p1Name)) stats.losses++;
+    }
+
+    $("end-icon").textContent = "🏆";
+    // Guarda las estadísticas en la base de datos (colección users)
+    if (rec) {
+        try {
+            const updated = await pb.collection('users').update(rec.id, stats);
+            pb.authStore.save(pb.authStore.token, updated);
+        } catch (e) { }
+    }
+
+    const order = getPlayersList();
+    let statsHTML = `<div class="stat-row"><span>🌀 Rondas totales:</span><strong>${gameState.round}</strong></div>`;
+    order.forEach(p => {
+        const teamStr = gameState.mode === '2v2' ?
+            ` (${getPlayerTeam(p) === 'blue' ? '🔵' : '🔴'})` : '';
+        statsHTML += `<div class="stat-row"><span>${getPlayerTeam(p) === 'blue' ? '🔵' : (getPlayerTeam(p) === 'red' ? '🔴' : (p === 1 ? '🔵' : '🔴'))} ${getPlayerName(p)} le quedaban:</span><strong>${getPlayerBoard(p).length} personajes</strong></div>`;
+    });
+    $("end-stats").innerHTML = statsHTML;
+
+    if (appState.currentRoom) {
+        const roomId = appState.currentRoom;
+        appState.currentRoom = null;
+        clearSubscriptions();
+        // La partida terminó: se elimina la sala (y sus jugadores por cascada)
+        pb.collection('rooms').delete(roomId).catch(() => { });
+    }
+
+    $("end-modal").classList.remove("hidden");
+}
+
+function rematch() {
+    $("end-modal").classList.add("hidden");
+    // Modo online: reinicia la partida en la base de datos (solo el anfitrión).
+    if (appState.online) { onlineRematch(); return; }
+
+    hideAllScreens();
+    $("welcome-screen").classList.remove("hidden");
+    hideAllSetups();
+    if (gameState.mode === '1v1') {
+        $("setup-1v1").classList.remove("hidden");
+        $("current-mode-tag").textContent = "⚔️ MODO 1v1";
+        $("setup1v1-p1").value = gameState.p1Name;
+        $("setup1v1-p2").value = gameState.p2Name;
+    } else {
+        $("setup-2v2").classList.remove("hidden");
+        $("current-mode-tag").textContent = "🛡️⚔️🛡️ MODO 2v2";
+        $("setup2v2-p1").value = gameState.p1Name;
+        $("setup2v2-p2").value = gameState.p2Name;
+        $("setup2v2-p3").value = gameState.p3Name;
+        $("setup2v2-p4").value = gameState.p4Name;
+    }
+}
+
+// ---------------- FABRICA DE CARTAS ----------------
+function createCardElement(char, eliminated) {
+    const card = document.createElement("div");
+    card.className = "card" + (eliminated ? " eliminated" : "");
+    card.dataset.name = char.name;
+    card.innerHTML = createCardHTML(char, eliminated);
+    return card;
+}
+
+function createCardHTML(char, eliminated) {
+    const colorMap = {
+        "Rojo": "bg-red", "Azul": "bg-blue", "Verde": "bg-green", "Amarillo": "bg-yellow",
+        "Morado": "bg-purple", "Naranja": "bg-orange", "Marrón": "bg-brown", "Rosa": "bg-pink",
+        "Blanco": "bg-white", "Negro": "bg-black", "Gris": "bg-gray"
+    };
+    const bg = colorMap[char.color] || "bg-gray";
+
+    return `
+        <div class="card-inner">
+            <div class="card-front ${bg}">
+                <div class="card-emoji">${char.emoji}</div>
+                <div class="card-name">${char.name}</div>
+            </div>
+            ${eliminated ? `<div class="elim-badge">✕</div>` : ""}
+        </div>
+    `;
+}
+
+// ---------------- SINCRONIZACIÓN ----------------
+// Ya no se usa polling: el lobby y la sala de espera se actualizan
+// en tiempo real mediante las suscripciones de PocketBase (realtime).
+
+// ---------------- INICIALIZACIÓN ----------------
+document.addEventListener('DOMContentLoaded', () => {
+    checkExistingSession();
+});

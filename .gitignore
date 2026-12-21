@@ -1,0 +1,13 @@
+# Datos locales de PocketBase (cuentas, salas, partidas). Nunca deben ir al repo.
+pb_data/
+
+# Binario del servidor (cada servidor descarga el suyo)
+pocketbase.exe
+
+# Carpetas temporales de verificación
+_deploycheck/
+
+# Archivos de sistema
+*.log
+Thumbs.db
+desktop.ini

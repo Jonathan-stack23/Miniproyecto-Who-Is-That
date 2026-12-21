@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smash Bros - ¿Adivina Quién?</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div id="app">
+
+        <!-- PANTALLA 0: LOGIN / REGISTRO -->
+        <div id="auth-screen" class="screen">
+            <div class="auth-container">
+                <div class="logo-container">
+                    <h1 class="game-title">SMASH BROS</h1>
+                    <h2 class="game-subtitle">¿ADIVINA QUIÉN?</h2>
+                    <div class="smash-ball">⚡</div>
+                </div>
+
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">INICIAR SESIÓN</button>
+                    <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">REGISTRARSE</button>
+                </div>
+
+                <div id="login-form" class="auth-card">
+                    <h3>🔐 Iniciar Sesión</h3>
+                    <div class="config-row">
+                        <label>👤 Usuario</label>
+                        <input type="text" id="login-username" placeholder="Tu usuario" maxlength="20">
+                    </div>
+                    <div class="config-row">
+                        <label>🔒 Contraseña</label>
+                        <input type="password" id="login-password" placeholder="Tu contraseña" maxlength="20">
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="doLogin()">🚀 ENTRAR</button>
+                    <div id="auth-message" class="auth-message hidden"></div>
+                </div>
+
+                <div id="register-form" class="auth-card hidden">
+                    <h3>📝 Crear Cuenta</h3>
+                    <div class="config-row">
+                        <label>👤 Usuario</label>
+                        <input type="text" id="reg-username" placeholder="Elige un usuario" maxlength="20">
+                    </div>
+                    <div class="config-row">
+                        <label>📧 Email</label>
+                        <input type="email" id="reg-email" placeholder="tu@email.com">
+                    </div>
+                    <div class="config-row">
+                        <label>🔒 Contraseña</label>
+                        <input type="password" id="reg-password" placeholder="Mínimo 8 caracteres" maxlength="20">
+                    </div>
+                    <div class="config-row">
+                        <label>🔒 Confirmar Contraseña</label>
+                        <input type="password" id="reg-password2" placeholder="Repite la contraseña" maxlength="20">
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="doRegister()">✅ CREAR CUENTA</button>
+                    <div id="reg-message" class="auth-message hidden"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANTALLA 0.5: LOBBY / SALAS -->
+        <div id="lobby-screen" class="screen hidden">
+            <div class="lobby-container">
+                <div class="lobby-header">
+                    <div class="user-info">
+                        <span class="user-avatar">🎮</span>
+                        <span class="user-name" id="current-user-display">Usuario</span>
+                        <button class="btn btn-secondary btn-small" onclick="doLogout()">🚪 Salir</button>
+                    </div>
+                    <h1 class="game-title lobby-title">SMASH LOBBY</h1>
+                </div>
+
+                <div class="lobby-content">
+                    <div class="lobby-section">
+                        <h3>🎮 Modos de Juego</h3>
+                        <div class="mode-cards">
+                            <div class="mode-card" onclick="selectMode('1v1')">
+                                <div class="mode-icon">⚔️</div>
+                                <h4>MODO 1v1</h4>
+                                <p>Clásico: 2 jugadores cara a cara</p>
+                                <span class="mode-tag-blue">2 JUGADORES</span>
+                            </div>
+                            <div class="mode-card" onclick="selectMode('2v2')">
+                                <div class="mode-icon">🛡️⚔️🛡️</div>
+                                <h4>MODO 2v2</h4>
+                                <p>Por equipos: 2 parejas compitiendo</p>
+                                <span class="mode-tag-red">4 JUGADORES</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lobby-section">
+                        <div class="lobby-section-header">
+                            <h3>🏰 Salas Disponibles</h3>
+                            <button class="btn btn-primary btn-small" onclick="openCreateRoomModal()">➕ CREAR SALA</button>
+                        </div>
+                        <div id="rooms-list" class="rooms-list">
+                            <div class="rooms-empty">No hay salas disponibles. ¡Crea una!</div>
+                        </div>
+                    </div>
+
+                    <div class="lobby-section">
+                        <h3>📊 Mis Estadísticas</h3>
+                        <div class="stats-cards" id="user-stats">
+                            <div class="stat-card">
+                                <div class="stat-num" id="stat-wins">0</div>
+                                <div class="stat-label">🏆 Victorias</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-num" id="stat-losses">0</div>
+                                <div class="stat-label">💀 Derrotas</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-num" id="stat-games">0</div>
+                                <div class="stat-label">🎮 Partidas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: CREAR SALA -->
+        <div id="create-room-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>🏰 Crear Nueva Sala</h3>
+                <div class="config-row">
+                    <label>📝 Nombre de la Sala</label>
+                    <input type="text" id="room-name" placeholder="Sala de Juan" maxlength="25">
+                </div>
+                <div class="config-row">
+                    <label>🎯 Modo de Juego</label>
+                    <select id="room-mode">
+                        <option value="1v1">⚔️ 1 vs 1 (2 jugadores)</option>
+                        <option value="2v2">🛡️ 2 vs 2 (4 jugadores)</option>
+                    </select>
+                </div>
+                <div class="config-row">
+                    <label>🔐 Contraseña (opcional)</label>
+                    <input type="password" id="room-password" placeholder="Dejar vacío para sala pública" maxlength="15">
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn btn-secondary" onclick="closeCreateRoomModal()">Cancelar</button>
+                    <button class="btn btn-primary" onclick="createRoom()">✅ CREAR</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: UNIRSE A SALA CON PASSWORD -->
+        <div id="join-room-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>🔐 Unirse a Sala Privada</h3>
+                <p id="join-room-name" class="modal-subtitle">Sala</p>
+                <div class="config-row">
+                    <label>🔑 Contraseña de la Sala</label>
+                    <input type="password" id="join-room-password" placeholder="Ingresa la contraseña">
+                </div>
+                <div id="join-room-message" class="auth-message hidden"></div>
+                <div class="modal-buttons">
+                    <button class="btn btn-secondary" onclick="closeJoinRoomModal()">Cancelar</button>
+                    <button class="btn btn-primary" onclick="confirmJoinRoom()">✅ UNIRSE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANTALLA: SALA DE ESPERA -->
+        <div id="waiting-room-screen" class="screen hidden">
+            <div class="waiting-container">
+                <div class="waiting-header">
+                    <button class="btn btn-secondary btn-small" onclick="leaveWaitingRoom()">← Volver al Lobby</button>
+                    <h2 id="waiting-room-title">🏰 Sala de Espera</h2>
+                    <div class="room-code">
+                        <span>CÓDIGO:</span>
+                        <strong id="room-code-display">ABCD12</strong>
+                        <button class="btn btn-small btn-copy" onclick="copyRoomCode()">📋</button>
+                    </div>
+                </div>
+
+                <div class="waiting-content">
+                    <div class="teams-section" id="teams-section-1v1">
+                        <div class="team-column team-blue">
+                            <h3>🔵 Jugador 1</h3>
+                            <div id="w1v1-slot-1" class="player-slot empty">
+                                <span class="slot-empty-text">Esperando...</span>
+                            </div>
+                        </div>
+                        <div class="team-vs">VS</div>
+                        <div class="team-column team-red">
+                            <h3>🔴 Jugador 2</h3>
+                            <div id="w1v1-slot-2" class="player-slot empty">
+                                <span class="slot-empty-text">Esperando...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="teams-section teams-2v2 hidden" id="teams-section-2v2">
+                        <div class="team-column team-blue">
+                            <h3>🔵 EQUIPO AZUL</h3>
+                            <div id="w2v2-slot-1" class="player-slot empty">
+                                <span class="slot-empty-text">Esperando...</span>
+                            </div>
+                            <div id="w2v2-slot-2" class="player-slot empty">
+                                <span class="slot-empty-text">Esperando...</span>
+                            </div>
+                        </div>
+                        <div class="team-vs">VS</div>
+                        <div class="team-column team-red">
+                            <h3>🔴 EQUIPO ROJO</h3>
+                            <div id="w2v2-slot-3" class="player-slot empty">
+                                <span class="slot-empty-text">Esperando...</span>
+                            </div>
+                            <div id="w2v2-slot-4" class="player-slot empty">
+                                <span class="slot-empty-text">Esperando...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="waiting-info">
+                        <p>📢 Comparte el código con tus amigos para que se unan</p>
+                        <p id="waiting-players-count">Jugadores: 1 / 2</p>
+                    </div>
+
+                    <div class="waiting-actions">
+                        <button class="btn btn-secondary" id="btn-swap-team" onclick="swapTeam()">🔄 Cambiar Equipo</button>
+                        <button class="btn btn-primary" id="btn-start-game" onclick="startRoomGame()" disabled>🚀 EMPEZAR PARTIDA</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANTALLA 1: INICIO / NOMBRES JUGADORES (LOCAL) -->
+        <div id="welcome-screen" class="screen hidden">
+            <div class="welcome-container">
+                <div class="logo-container">
+                    <h1 class="game-title">SMASH BROS</h1>
+                    <h2 class="game-subtitle">¿ADIVINA QUIÉN?</h2>
+                    <div class="smash-ball">⚡</div>
+                    <p class="mode-tag" id="current-mode-tag">🎮 MODO 2 JUGADORES</p>
+                </div>
+
+                <div class="setup-card" id="setup-1v1">
+                    <h3>⚔️ Configurar Partida 1v1</h3>
+                    <div class="config-row">
+                        <label>👤 Nombre Jugador 1 (🔵 Equipo Azul)</label>
+                        <input type="text" id="setup1v1-p1" placeholder="Jugador 1" maxlength="15" value="Jugador 1">
+                    </div>
+                    <div class="config-row">
+                        <label>👤 Nombre Jugador 2 (🔴 Equipo Rojo)</label>
+                        <input type="text" id="setup1v1-p2" placeholder="Jugador 2" maxlength="15" value="Jugador 2">
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="startSetup()">🚀 EMPEZAR PARTIDA</button>
+                </div>
+
+                <div class="setup-card hidden" id="setup-2v2">
+                    <h3>🛡️⚔️🛡️ Configurar Partida 2v2</h3>
+                    <div class="teams-setup">
+                        <div class="team-setup team-blue-setup">
+                            <h4>🔵 EQUIPO AZUL</h4>
+                            <div class="config-row">
+                                <label>👤 Jugador 1</label>
+                                <input type="text" id="setup2v2-p1" placeholder="Jugador 1" maxlength="15" value="Jugador 1">
+                            </div>
+                            <div class="config-row">
+                                <label>👤 Jugador 2</label>
+                                <input type="text" id="setup2v2-p2" placeholder="Jugador 2" maxlength="15" value="Jugador 2">
+                            </div>
+                        </div>
+                        <div class="team-setup team-red-setup">
+                            <h4>🔴 EQUIPO ROJO</h4>
+                            <div class="config-row">
+                                <label>👤 Jugador 3</label>
+                                <input type="text" id="setup2v2-p3" placeholder="Jugador 3" maxlength="15" value="Jugador 3">
+                            </div>
+                            <div class="config-row">
+                                <label>👤 Jugador 4</label>
+                                <input type="text" id="setup2v2-p4" placeholder="Jugador 4" maxlength="15" value="Jugador 4">
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="startSetup()">🚀 EMPEZAR PARTIDA</button>
+                </div>
+
+                <button class="btn btn-secondary btn-full lobby-btn" onclick="goToLobby()">🏠 VOLVER AL LOBBY</button>
+                <p class="hint-text">💡 Pregúntense presencialmente · Elimina personajes manualmente · ¡Adivina primero y gana!</p>
+            </div>
+        </div>
+
+        <!-- PANTALLA 2: PANTALLA DE PASO (PRIVACIDAD) -->
+        <div id="pass-screen" class="screen hidden">
+            <div class="pass-container">
+                <div class="pass-avatar" id="pass-avatar">🔵</div>
+                <h2 id="pass-title">Turno del Jugador 1</h2>
+                <p id="pass-subtitle">Pasa la computadora al Jugador 1</p>
+                <p class="pass-hint" id="pass-hint">⚠️ El otro jugador NO debe mirar</p>
+                <button class="btn btn-primary btn-full" id="pass-continue-btn" onclick="dismissPass()">✅ SOY YO. CONTINUAR</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 3: SELECCIÓN DE PERSONAJE SECRETO -->
+        <div id="selection-screen" class="screen hidden">
+            <div class="screen-header">
+                <h2 id="sel-title">🎯 Jugador 1 - Elige tu Personaje Secreto</h2>
+                <p id="sel-info">Haz clic en tu personaje. Nadie más debe mirar 👀</p>
+                <div class="sel-counter">
+                    <span class="sel-count-label">Personajes disponibles:</span>
+                    <span id="sel-count" class="sel-count-value">89</span>
+                </div>
+            </div>
+            <div id="selection-grid" class="grid"></div>
+
+            <div class="action-bar">
+                <button class="btn btn-secondary" onclick="cancelAndBack()">← Cancelar</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 4: TABLERO PRINCIPAL DE JUEGO -->
+        <div id="game-screen" class="screen hidden">
+            <div class="game-header">
+                <div class="turn-indicator">
+                    <span id="turn-label">TURNO JUGADOR 1</span>
+                    <span id="round-label">Ronda 1</span>
+                </div>
+                <div class="score-board" id="scoreboard-1v1">
+                    <div class="score-box p1-score">
+                        <span class="score-label" id="sb1v1-p1-label">J1</span>
+                        <span id="sb1v1-p1-remaining" class="score-value">89</span>
+                    </div>
+                    <span class="vs-text">VS</span>
+                    <div class="score-box p2-score">
+                        <span class="score-label" id="sb1v1-p2-label">J2</span>
+                        <span id="sb1v1-p2-remaining" class="score-value">89</span>
+                    </div>
+                </div>
+                <div class="score-board scoreboard-2v2 hidden" id="scoreboard-2v2">
+                    <div class="team-score team-blue-score">
+                        <div class="score-box p1-score">
+                            <span class="score-label" id="sb2v2-p1-label">J1</span>
+                            <span id="sb2v2-p1-remaining" class="score-value">89</span>
+                        </div>
+                        <div class="score-box p2-score-blue">
+                            <span class="score-label" id="sb2v2-p2-label">J2</span>
+                            <span id="sb2v2-p2-remaining" class="score-value">89</span>
+                        </div>
+                    </div>
+                    <span class="vs-text">VS</span>
+                    <div class="team-score team-red-score">
+                        <div class="score-box p3-score">
+                            <span class="score-label" id="sb2v2-p3-label">J3</span>
+                            <span id="sb2v2-p3-remaining" class="score-value">89</span>
+                        </div>
+                        <div class="score-box p4-score">
+                            <span class="score-label" id="sb2v2-p4-label">J4</span>
+                            <span id="sb2v2-p4-remaining" class="score-value">89</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="secret-char-corner" id="secret-char-corner">
+                <div class="corner-label">TU PERSONAJE</div>
+                <div id="corner-card" class="corner-card">
+                    <span class="corner-placeholder">?</span>
+                </div>
+                <div id="corner-name" class="corner-name">—</div>
+            </div>
+
+            <!-- FASE: ELIMINAR PERSONAJES MANUALMENTE -->
+            <div id="eliminate-phase" class="phase-panel">
+                <h3>🎯 Tu turno - Elimina personajes de tu tablero</h3>
+                <p id="elim-hint" class="phase-hint">Basado en la pregunta/respuesta que hicieron presencialmente, haz CLIC en los personajes que QUIERES QUITAR de tu tablero. Cuando termines pulsa "Confirmar".</p>
+                <p id="elim-legend" class="phase-hint hidden">
+                    <span style="color:#e63946;font-weight:bold;">⛔ Tú quieres eliminar</span>
+                    &nbsp;·&nbsp;
+                    <span style="color:#ffb020;font-weight:bold;">👥 Tu compañero quiere eliminar</span>
+                </p>
+                <div class="elim-controls">
+                    <div class="elim-info">
+                        <span class="elim-label">Seleccionados para eliminar:</span>
+                        <span id="elim-count" class="elim-count-value">0</span>
+                    </div>
+                    <div class="elim-buttons-group">
+                        <button class="btn btn-secondary" onclick="clearElimSelection()">↺ Limpiar selección</button>
+                        <button class="btn btn-primary" onclick="confirmElimination()">✔️ CONFIRMAR ELIMINADOS</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FASE: ADIVINAR PERSONAJE / PASAR TURNO -->
+            <div id="guess-phase-entry" class="phase-panel hidden">
+                <h3>🎯 ¿Sabes quién es el personaje del rival?</h3>
+                <p class="phase-hint">Si ya lo sabes, adivínalo y gana. Si no, pasa el turno al otro jugador.</p>
+                <div class="elim-buttons-group">
+                    <button class="btn btn-secondary" onclick="finishMyTurn()">→ PASAR TURNO</button>
+                    <button class="btn btn-guess" onclick="openGuessModal()">🎯 ¡QUIERO ADIVINAR!</button>
+                </div>
+            </div>
+
+            <!-- Mensaje informativo -->
+            <div id="response-message" class="response-message hidden">
+                <span id="response-text"></span>
+            </div>
+
+            <!-- MODAL ADIVINANZA -->
+            <div id="guess-modal" class="modal hidden">
+                <div class="modal-content guess-modal-content">
+                    <h3>🎯 ¿Quién crees que es el personaje del rival?</h3>
+                    <p id="guess-modal-hint">Haz clic en el personaje. ¡Acierta y ganas!</p>
+                    <div id="guess-grid" class="grid guess-grid"></div>
+                    <button class="btn btn-secondary" onclick="closeGuessModal()">Cancelar</button>
+                </div>
+            </div>
+
+            <!-- TABLERO -->
+            <div class="board-section">
+                <h3 class="board-title">🎮 Tablero de <span id="board-owner">Jugador 1</span></h3>
+                <div id="cards-grid" class="grid cards-grid"></div>
+            </div>
+        </div>
+
+        <!-- MODAL VICTORIA -->
+        <div id="end-modal" class="modal hidden">
+            <div class="modal-content end-modal-content">
+                <div id="end-icon" class="end-icon">🏆</div>
+                <h1 id="end-title">¡GANASTE!</h1>
+                <p id="end-subtitle"></p>
+                <div class="end-chars" id="end-chars-1v1">
+                    <div class="end-char">
+                        <p class="end-char-label">Personaje de J1</p>
+                        <div id="e1v1-p1-char" class="end-char-card"></div>
+                        <p id="e1v1-p1-name" class="end-char-owner"></p>
+                    </div>
+                    <div class="end-char">
+                        <p class="end-char-label">Personaje de J2</p>
+                        <div id="e1v1-p2-char" class="end-char-card"></div>
+                        <p id="e1v1-p2-name" class="end-char-owner"></p>
+                    </div>
+                </div>
+                <div class="end-chars end-chars-2v2 hidden" id="end-chars-2v2">
+                    <div class="end-team end-team-blue">
+                        <h4>🔵 EQUIPO AZUL</h4>
+                        <div class="end-chars-row">
+                            <div class="end-char">
+                                <div id="e2v2-p1-char" class="end-char-card"></div>
+                                <p id="e2v2-p1-name" class="end-char-owner"></p>
+                            </div>
+                            <div class="end-char">
+                                <div id="e2v2-p2-char" class="end-char-card"></div>
+                                <p id="e2v2-p2-name" class="end-char-owner"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="end-team end-team-red">
+                        <h4>🔴 EQUIPO ROJO</h4>
+                        <div class="end-chars-row">
+                            <div class="end-char">
+                                <div id="e2v2-p3-char" class="end-char-card"></div>
+                                <p id="e2v2-p3-name" class="end-char-owner"></p>
+                            </div>
+                            <div class="end-char">
+                                <div id="e2v2-p4-char" class="end-char-card"></div>
+                                <p id="e2v2-p4-name" class="end-char-owner"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="end-stats" id="end-stats"></div>
+                <div class="end-buttons">
+                    <button class="btn btn-secondary" onclick="goToLobby()">🏠 VOLVER AL LOBBY</button>
+                    <button class="btn btn-primary" onclick="rematch()">🔄 REVANCHA</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="lib/pocketbase.umd.js"></script>
+    <script src="index.js?v=20261221g"></script>
+</body>
+</html>
