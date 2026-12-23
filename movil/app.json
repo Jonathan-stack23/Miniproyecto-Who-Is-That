@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "Adivina Quien Smash",
+    "slug": "adivina-quien-smash",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0f1020",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.jonathan.smashadivina"
+    },
+    "android": {
+      "package": "com.jonathan.smashadivina",
+      "adaptiveIcon": {
+        "backgroundColor": "#0f1020",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

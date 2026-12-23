@@ -26,8 +26,8 @@
                 <div id="login-form" class="auth-card">
                     <h3>🔐 Iniciar Sesión</h3>
                     <div class="config-row">
-                        <label>👤 Usuario</label>
-                        <input type="text" id="login-username" placeholder="Tu usuario" maxlength="20">
+                        <label>📧 Email</label>
+                        <input type="email" id="login-username" placeholder="tu@email.com">
                     </div>
                     <div class="config-row">
                         <label>🔒 Contraseña</label>
@@ -223,6 +223,12 @@
                         <p id="waiting-players-count">Jugadores: 1 / 2</p>
                     </div>
 
+                    <div class="category-section" id="category-section-room">
+                        <h3>🎲 Categoría del tablero</h3>
+                        <p class="category-hint" id="category-room-hint">El anfitrión elige la categoría para todos.</p>
+                        <div id="category-picker-room" class="category-picker"></div>
+                    </div>
+
                     <div class="waiting-actions">
                         <button class="btn btn-secondary" id="btn-swap-team" onclick="swapTeam()">🔄 Cambiar Equipo</button>
                         <button class="btn btn-primary" id="btn-start-game" onclick="startRoomGame()" disabled>🚀 EMPEZAR PARTIDA</button>
@@ -239,6 +245,12 @@
                     <h2 class="game-subtitle">¿ADIVINA QUIÉN?</h2>
                     <div class="smash-ball">⚡</div>
                     <p class="mode-tag" id="current-mode-tag">🎮 MODO 2 JUGADORES</p>
+                </div>
+
+                <div class="category-section">
+                    <h3>🎲 Categoría del tablero</h3>
+                    <p class="category-hint">Elige la temática de los personajes antes de empezar.</p>
+                    <div id="category-picker-local" class="category-picker"></div>
                 </div>
 
                 <div class="setup-card" id="setup-1v1">
@@ -476,7 +488,12 @@
 
     </div>
 
-    <script src="lib/pocketbase.umd.js"></script>
-    <script src="index.js?v=20261221g"></script>
+    <!-- SDK de Supabase (backend: base de datos + auth + tiempo real) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <!-- Adaptador que traduce la antigua API de PocketBase a Supabase -->
+    <script src="lib/supabase-adapter.js?v=20261223"></script>
+    <!-- Categorías de personajes (Anime, Películas, Animales, Comidas, Profesiones, Lugares, Vehículos) -->
+    <script src="categories.js?v=20261223"></script>
+    <script src="index.js?v=20261223"></script>
 </body>
 </html>

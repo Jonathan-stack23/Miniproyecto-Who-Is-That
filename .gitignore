@@ -7,6 +7,12 @@ pocketbase.exe
 # Carpetas temporales de verificación
 _deploycheck/
 
+# Herramientas de build locales (JDK, CMake) - no forman parte del código fuente
+.tools/
+
+# Artefacto de compilación de Android (se distribuye aparte, no en el repo)
+*.apk
+
 # Archivos de sistema
 *.log
 Thumbs.db

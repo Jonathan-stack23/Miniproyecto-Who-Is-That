@@ -1,5 +1,5 @@
 // ---------------- PERSONAJES SUPER SMASH BROS ULTIMATE ----------------
-const characters = [
+const smashCharacters = [
     { name: "Mario", franchise: "Mario", genre: "Hombre", humano: true, espada: false, vuela: false, armas: false, color: "Rojo", size: "Mediano", hero: "Héroe", gorra: true, decade: 1981, emoji: "🍄" },
     { name: "Luigi", franchise: "Mario", genre: "Hombre", humano: true, espada: false, vuela: false, armas: false, color: "Verde", size: "Mediano", hero: "Héroe", gorra: true, decade: 1983, emoji: "👻" },
     { name: "Peach", franchise: "Mario", genre: "Mujer", humano: true, espada: false, vuela: true, armas: false, color: "Rosa", size: "Mediano", hero: "Héroe", gorra: false, decade: 1985, emoji: "👸" },
@@ -92,9 +92,78 @@ const characters = [
     { name: "Dr. Mario", franchise: "Mario", genre: "Hombre", humano: true, espada: false, vuela: false, armas: false, color: "Blanco", size: "Mediano", hero: "Héroe", gorra: true, decade: 1990, emoji: "💊" }
 ];
 
-// ---------------- POCKETBASE (Base de datos en la nube) ----------------
-// El frontend se sirve desde el mismo servidor PocketBase (carpeta pb_public),
-// por eso usamos el mismo origen: evita problemas de CORS con el WebSocket realtime.
+// ---------------- CATEGORÍAS DE PERSONAJES ----------------
+// La web comparte los mismos personajes que la app móvil. La lista "smash" es
+// la de arriba; las demás (Anime, Películas, Animales, Comidas, Profesiones,
+// Lugares y Vehículos) llegan desde "categories.js" en window.EXTRA_CATEGORIES.
+// "characters" es la lista ACTIVA que usa todo el motor del juego: se cambia con
+// setCategory() justo antes de empezar la partida (local o sala online).
+const CATEGORIES = [
+    { id: 'smash', name: 'Videojuegos', emoji: '🎮', desc: 'Smash Bros Ultimate', characters: smashCharacters },
+    ...(window.EXTRA_CATEGORIES || []),
+];
+
+let currentCategoryId = 'smash';
+let characters = smashCharacters;
+
+function categoryById(id) {
+    return CATEGORIES.find(c => c.id === id) || CATEGORIES[0];
+}
+
+// Cambia la categoría activa (y por tanto la lista de personajes del tablero).
+function setCategory(id) {
+    const cat = categoryById(id);
+    currentCategoryId = cat.id;
+    characters = cat.characters;
+    return cat;
+}
+
+// Pinta los chips de categoría dentro del contenedor indicado.
+//   containerId -> id del div contenedor
+//   canSelect   -> true si este usuario puede cambiar la categoría
+//   onPick      -> callback(id) que se ejecuta al pulsar un chip
+function renderCategoryPicker(containerId, canSelect, onPick) {
+    const box = $(containerId);
+    if (!box) return;
+    box.innerHTML = "";
+    CATEGORIES.forEach(cat => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "category-chip cat-" + cat.id
+            + (cat.id === currentCategoryId ? " active" : "")
+            + (canSelect ? "" : " locked");
+        chip.innerHTML = `<span class="cat-emoji">${cat.emoji}</span>`
+            + `<span class="cat-name">${cat.name}</span>`;
+        if (canSelect) {
+            chip.onclick = () => onPick && onPick(cat.id);
+        } else {
+            chip.disabled = true;
+        }
+        box.appendChild(chip);
+    });
+}
+
+// Elección de categoría en partida LOCAL (siempre disponible).
+function pickCategoryLocal(id) {
+    setCategory(id);
+    renderCategoryPicker("category-picker-local", true, pickCategoryLocal);
+}
+
+// Elección de categoría en la SALA ONLINE (solo el anfitrión). Se guarda en la
+// sala para que el resto de jugadores la reciba por tiempo real.
+function pickCategoryRoom(id) {
+    setCategory(id);
+    renderCategoryPicker("category-picker-room", true, pickCategoryRoom);
+    if (appState.currentRoom) {
+        pb.collection('rooms').update(appState.currentRoom, { category: id }).catch(() => { });
+    }
+}
+
+// ---------------- BACKEND EN LA NUBE (Supabase) ----------------
+// Toda la comunicación con la base de datos, la autenticación y el tiempo real
+// pasa por el adaptador "lib/supabase-adapter.js", que expone la misma API que
+// usaba PocketBase. Aquí solo creamos el cliente; el adaptador ya conoce la
+// URL y la clave del proyecto.
 const pb = new PocketBase(window.location.origin);
 
 // Guarda las funciones para cancelar las suscripciones en tiempo real.
@@ -276,7 +345,7 @@ async function doRegister() {
         showAuthMessage(msg, "✅ ¡Cuenta creada! Redirigiendo...", "success");
         setTimeout(() => {
             switchAuthTab('login');
-            $("login-username").value = username;
+            $("login-username").value = email;
         }, 1200);
     } catch (e) {
         const data = e?.response?.data || {};
@@ -287,18 +356,18 @@ async function doRegister() {
 }
 
 async function doLogin() {
-    const username = $("login-username").value.trim();
+    const email = $("login-username").value.trim();
     const password = $("login-password").value;
     const msg = $("auth-message");
 
-    if (!username || !password) return showAuthMessage(msg, "❌ Rellena todos los campos");
+    if (!email || !password) return showAuthMessage(msg, "❌ Rellena todos los campos");
 
     try {
-        await pb.collection('users').authWithPassword(username, password);
+        await pb.collection('users').authWithPassword(email, password);
         appState.currentUser = pb.authStore.record.username || pb.authStore.record.email;
         await enterLobby();
     } catch (e) {
-        showAuthMessage(msg, "❌ Usuario o contraseña incorrectos");
+        showAuthMessage(msg, "❌ Email o contraseña incorrectos");
     }
 }
 
@@ -353,6 +422,8 @@ function selectMode(mode) {
     }
     const p1 = mode === '1v1' ? $("setup1v1-p1") : $("setup2v2-p1");
     if (appState.currentUser && p1) p1.value = appState.currentUser;
+    // Selector de categoría (temática del tablero) para la partida local.
+    renderCategoryPicker("category-picker-local", true, pickCategoryLocal);
 }
 
 function goToLobby() {
@@ -435,7 +506,8 @@ async function createRoom() {
         const user = pb.authStore.record;
         const room = await pb.collection('rooms').create({
             code, name, mode, password,
-            hostId: user.id, hostName: user.username, status: 'waiting'
+            hostId: user.id, hostName: user.username, status: 'waiting',
+            category: currentCategoryId
         });
         await pb.collection('room_players').create({
             room: room.id, user: user.id, username: user.username,
@@ -519,6 +591,8 @@ async function enterWaitingRoom(room) {
     hideAllTeamSections();
     appState.gameMode = room.mode;
     gameState.mode = room.mode;
+    // La categoría viene de la sala (la fija el anfitrión y la comparten todos).
+    setCategory(room.category || 'smash');
 
     if (room.mode === '1v1') $("teams-section-1v1").classList.remove("hidden");
     else $("teams-section-2v2").classList.remove("hidden");
@@ -543,6 +617,10 @@ async function subscribeWaitingRoom(roomId) {
                 enterLobby();
             } else if (e.record.status === 'playing') {
                 onRoomStarted(e.record);
+            } else if (e.record.category && e.record.category !== currentCategoryId) {
+                // El anfitrión cambió la categoría: la aplicamos y repintamos.
+                setCategory(e.record.category);
+                renderWaitingSlots();
             }
         }, { filter: `id="${roomId}"` });
         unsubscribers.push(unsubPlayers, unsubRoom);
@@ -588,6 +666,13 @@ async function renderWaitingSlots() {
     startBtn.disabled = !isHost;
     startBtn.textContent = isHost ? "🚀 EMPEZAR PARTIDA" : "⏳ ESPERANDO AL ANFITRIÓN";
     $("btn-swap-team").style.display = room.mode === '2v2' ? 'inline-block' : 'none';
+
+    // Categoría de la sala: la fija el anfitrión y el resto la ve bloqueada.
+    if (room.category && room.category !== currentCategoryId) setCategory(room.category);
+    renderCategoryPicker("category-picker-room", isHost, pickCategoryRoom);
+    $("category-room-hint").textContent = isHost
+        ? "🎲 Eres el anfitrión: eliges la categoría para todos los jugadores."
+        : "🎲 El anfitrión define la categoría. Se sincroniza automáticamente.";
 }
 
 function copyRoomCode() {
@@ -685,6 +770,9 @@ async function onRoomStarted(room) {
     appState.slotAssignment = me.slot;
     appState.isHost = me.isHost;
     appState.endShown = false;
+
+    // La categoría elegida en la sala se aplica antes de dibujar el tablero.
+    setCategory(room.category || 'smash');
 
     clearSubscriptions();
     await subscribeGame(room.id);
@@ -1583,6 +1671,8 @@ function rematch() {
         $("setup2v2-p3").value = gameState.p3Name;
         $("setup2v2-p4").value = gameState.p4Name;
     }
+    // Permite cambiar de categoría para la revancha.
+    renderCategoryPicker("category-picker-local", true, pickCategoryLocal);
 }
 
 // ---------------- FABRICA DE CARTAS ----------------
@@ -1618,6 +1708,7 @@ function createCardHTML(char, eliminated) {
 // en tiempo real mediante las suscripciones de PocketBase (realtime).
 
 // ---------------- INICIALIZACIÓN ----------------
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+    await pb.ready;          // espera a recuperar la sesión guardada (Supabase)
     checkExistingSession();
 });
