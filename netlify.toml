@@ -1,0 +1,7 @@
+# Configuración de despliegue en Netlify.
+# La web estática (HTML/CSS/JS) vive en la carpeta pb_public/, no en la raíz del
+# repositorio. Sin esta carpeta, Netlify busca un index.html en la raíz y muestra
+# "Página no encontrada" (404).
+
+[build]
+  publish = "pb_public"
