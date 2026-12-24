@@ -21,7 +21,7 @@
 //
 // DESPLIEGUE:
 //   supabase secrets set EMAILJS_SERVICE_ID=... EMAILJS_TEMPLATE_ID=... \
-//     EMAILJS_PUBLIC_KEY=... EMAILJS_PRIVATE_KEY=... SITE_URL=https://who-is-that.netlify.app
+//     EMAILJS_PUBLIC_KEY=... EMAILJS_PRIVATE_KEY=... SITE_URL=https://who-isthat.netlify.app
 //   supabase functions deploy password-reset --no-verify-jwt
 // =============================================================================
 
@@ -57,7 +57,7 @@ Deno.serve(async (req) => {
         });
 
         // Página a la que irá el usuario tras verificar el enlace (por defecto: la web).
-        const siteUrl = redirectTo || Deno.env.get('SITE_URL') || 'https://who-is-that.netlify.app';
+        const siteUrl = redirectTo || Deno.env.get('SITE_URL') || 'https://who-isthat.netlify.app';
 
         // 1) Generamos el enlace de recuperación.
         const { data, error } = await admin.auth.admin.generateLink({
