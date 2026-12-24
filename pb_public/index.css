@@ -1454,6 +1454,7 @@ body {
 
 .pass-avatar img {
     display: block;
+    margin: 0 auto;
     width: 110px;
     height: 110px;
     border-radius: 50%;
