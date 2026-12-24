@@ -5,7 +5,7 @@ import { Screen, Logo, Btn, Card, FadeSlideIn, PopIn } from '../components/UI';
 import Navbar from '../components/Navbar';
 import { colors } from '../theme';
 import { useStore } from '../useStore';
-import { showHome, showLobby, openEditProfile, doLogout } from '../store';
+import { showHome, showLobby, openImpostor, openEditProfile, doLogout } from '../store';
 import { CATEGORY_META } from '../categories';
 
 const STEPS = [
@@ -80,6 +80,16 @@ export default function HomeScreen() {
                         <Text style={styles.bullet}>🎲 <Text style={styles.b}>8 categorías</Text>: videojuegos, anime, películas, animales, comidas, profesiones, lugares y vehículos.</Text>
                         <Text style={styles.bullet}>📊 <Text style={styles.b}>Estadísticas</Text>: guarda tus victorias, derrotas y partidas.</Text>
                         <Text style={styles.bullet}>🖼️ <Text style={styles.b}>Perfil personalizable</Text>: cambia tu nombre, contraseña y foto.</Text>
+                    </Card>
+                </FadeSlideIn>
+
+                {/* El Impostor (juego local) */}
+                <FadeSlideIn delay={180}>
+                    <Text style={styles.sectionTitle}>🕵️ También puedes jugar a El Impostor</Text>
+                    <Card style={styles.card}>
+                        <Text style={styles.cardTitle}>🃏 Un mismo dispositivo para todos</Text>
+                        <Text style={styles.text}>Reúnanse de 2 a 14 personas y pasen el celular. A uno le toca ser el impostor y no conocerá la palabra. Recorran la pantalla en privado, den pistas y voten para descubrirlo.</Text>
+                        <Btn title="🕵️ JUGAR AL IMPOSTOR" style={{ marginTop: 14 }} onPress={openImpostor} />
                     </Card>
                 </FadeSlideIn>
 

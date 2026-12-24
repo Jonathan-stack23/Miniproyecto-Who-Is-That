@@ -282,7 +282,7 @@ function generateRoomCode() {
     return code;
 }
 function hideAllScreens() {
-    ["auth-screen", "home-screen", "lobby-screen", "waiting-room-screen", "welcome-screen", "pass-screen", "selection-screen", "game-screen"].forEach(id => {
+    ["auth-screen", "home-screen", "lobby-screen", "waiting-room-screen", "welcome-screen", "pass-screen", "selection-screen", "game-screen", "impostor-screen"].forEach(id => {
         const el = $(id);
         if (el) el.classList.add("hidden");
     });
@@ -487,9 +487,10 @@ async function doUpdatePassword() {
 function showNav(active) {
     const nav = $("app-nav");
     if (nav) nav.classList.remove("hidden");
-    const home = $("nav-home"), play = $("nav-play");
+    const home = $("nav-home"), play = $("nav-play"), imp = $("nav-impostor");
     if (home) home.classList.toggle("active", active === "home");
     if (play) play.classList.toggle("active", active === "play");
+    if (imp) imp.classList.toggle("active", active === "impostor");
 }
 function showHome() {
     hideAllScreens();
@@ -1631,6 +1632,204 @@ function selectSecretChar(name, card, player) {
         const firstTurn = gameState.mode === '2v2' ? 1 : 1;
         openPassScreen(firstTurn, { action: "startMyTurn", player: firstTurn });
     }
+}
+
+// ============ EL IMPOSTOR (LOCAL / PASAR EL DISPOSITIVO) ============
+// Juego local para 2 a 14 personas en un mismo dispositivo. A cada uno se le
+// muestra en privado una carta: la mayoría ve la palabra secreta (un personaje
+// de la categoría elegida) y los impostores no la conocen. Después se dan
+// pistas por turnos, se vota y se revela el resultado.
+const impState = {
+    players: 4,
+    impostors: 1,
+    index: 0,         // índice de reparto actual (0-based)
+    word: "",         // palabra secreta (personaje)
+    impostorSet: [],  // índices de los impostores
+    votes: {},        // voterIndex -> targetIndex
+    voterIndex: 0,    // votante actual
+};
+
+let impCategoryId = 'smash';
+
+// Máximo de impostores permitido (siempre debe quedar al menos 1 con la palabra).
+function impMaxImpostors() {
+    return Math.max(1, impState.players - 1);
+}
+
+function impShowPanel(name) {
+    ["setup", "pass", "card", "clues", "vote", "result"].forEach(p => {
+        const el = $("imp-panel-" + p);
+        if (el) el.classList.add("hidden");
+    });
+    const el = $("imp-panel-" + name);
+    if (el) el.classList.remove("hidden");
+}
+
+function renderImpCategoryPicker() {
+    const box = $("category-picker-impostor");
+    if (!box) return;
+    box.innerHTML = "";
+    CATEGORIES.forEach(cat => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "category-chip cat-" + cat.id + (cat.id === impCategoryId ? " active" : "");
+        chip.innerHTML = `<span class="cat-emoji">${cat.emoji}</span><span class="cat-name">${cat.name}</span>`;
+        chip.onclick = () => { impCategoryId = cat.id; renderImpCategoryPicker(); };
+        box.appendChild(chip);
+    });
+}
+
+function updateImpSetupHint() {
+    const max = impMaxImpostors();
+    if (impState.impostors > max) impState.impostors = max;
+    $("imp-players-count").textContent = impState.players;
+    $("imp-impostors-count").textContent = impState.impostors;
+    $("imp-setup-hint").textContent = `Máximo de impostores: ${max}`;
+}
+
+function impChangePlayers(delta) {
+    impState.players = Math.min(14, Math.max(2, impState.players + delta));
+    updateImpSetupHint();
+}
+
+function impChangeImpostors(delta) {
+    impState.impostors = Math.min(impMaxImpostors(), Math.max(1, impState.impostors + delta));
+    updateImpSetupHint();
+}
+
+function openImpostor() {
+    hideAllScreens();
+    closeProfileMenu();
+    showNav("impostor");
+    impState.players = 4;
+    impState.impostors = 1;
+    updateImpSetupHint();
+    renderImpCategoryPicker();
+    impShowPanel("setup");
+    $("impostor-screen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+}
+
+function impStart() {
+    const cat = categoryById(impCategoryId);
+    const pool = cat.characters || [];
+    if (!pool.length) { alert("Esa categoría no tiene palabras disponibles."); return; }
+
+    impState.word = pool[Math.floor(Math.random() * pool.length)].name;
+
+    // Asigna los impostores al azar.
+    const idx = [...Array(impState.players).keys()];
+    for (let i = idx.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [idx[i], idx[j]] = [idx[j], idx[i]];
+    }
+    impState.impostorSet = idx.slice(0, impState.impostors);
+    impState.votes = {};
+    impState.voterIndex = 0;
+    impState.index = 0;
+    renderImpPass();
+}
+
+function renderImpPass() {
+    $("imp-pass-title").textContent = `Pásale el dispositivo al Jugador ${impState.index + 1}`;
+    $("imp-pass-subtitle").textContent = "Mira tu carta en privado, sin que los demás vean.";
+    impShowPanel("pass");
+}
+
+function impReveal() {
+    const isImp = impState.impostorSet.includes(impState.index);
+    $("imp-card-owner").textContent = `Jugador ${impState.index + 1}`;
+    if (isImp) {
+        $("imp-card-icon").textContent = "🕵️";
+        $("imp-card-word").textContent = "IMPOSTOR";
+        $("imp-card-msg").textContent = "No conoces la palabra. Escucha las pistas y disimula. 😏";
+        $("imp-card").classList.add("is-impostor");
+    } else {
+        $("imp-card-icon").textContent = "🗝️";
+        $("imp-card-word").textContent = impState.word;
+        $("imp-card-msg").textContent = "Tu palabra secreta. Da pistas sin decirla.";
+        $("imp-card").classList.remove("is-impostor");
+    }
+    impShowPanel("card");
+}
+
+function impNext() {
+    impState.index++;
+    if (impState.index < impState.players) {
+        renderImpPass();
+    } else {
+        renderImpClues();
+    }
+}
+
+function renderImpClues() {
+    const box = $("imp-order");
+    box.innerHTML = "";
+    for (let i = 0; i < impState.players; i++) {
+        const row = document.createElement("div");
+        row.className = "imp-order-row";
+        row.innerHTML = `<span class="imp-order-num">${i + 1}</span> Jugador ${i + 1}`;
+        box.appendChild(row);
+    }
+    impShowPanel("clues");
+}
+
+function impGoVote() {
+    impState.voterIndex = 0;
+    renderImpVote();
+}
+
+function renderImpVote() {
+    const v = impState.voterIndex;
+    $("imp-vote-title").textContent = `Vota: Jugador ${v + 1}`;
+    $("imp-vote-subtitle").textContent = "¿Quién crees que es el impostor?";
+    const list = $("imp-vote-list");
+    list.innerHTML = "";
+    for (let i = 0; i < impState.players; i++) {
+        if (i === v) continue;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn btn-secondary btn-full";
+        b.textContent = `Jugador ${i + 1}`;
+        b.onclick = () => impCastVote(v, i);
+        list.appendChild(b);
+    }
+    impShowPanel("vote");
+}
+
+function impCastVote(voter, target) {
+    impState.votes[voter] = target;
+    impState.voterIndex++;
+    if (impState.voterIndex < impState.players) {
+        renderImpVote();
+    } else {
+        impShowResult();
+    }
+}
+
+function impShowResult() {
+    const tally = {};
+    Object.values(impState.votes).forEach(t => { tally[t] = (tally[t] || 0) + 1; });
+    let maxV = -1, accused = -1, tie = false;
+    Object.keys(tally).forEach(k => {
+        const c = tally[k];
+        if (c > maxV) { maxV = c; accused = Number(k); tie = false; }
+        else if (c === maxV) { tie = true; }
+    });
+    const caught = !tie && impState.impostorSet.includes(accused);
+
+    const impNames = impState.impostorSet.map(i => `Jugador ${i + 1}`).join(", ");
+    $("imp-result-icon").textContent = caught ? "🏆" : "🕵️";
+    $("imp-result-title").textContent = caught
+        ? "¡Atrapaste al impostor!"
+        : (tie ? "¡Empate! Nadie fue expulsado" : "El impostor escapó…");
+    $("imp-result-sub").textContent = caught
+        ? `La mayoría votó por el Jugador ${accused + 1}. ¡Gana el grupo! 🎉`
+        : "El grupo no dio con el impostor. ¡Victoria del impostor! 😈";
+    $("imp-result-impostors").innerHTML =
+        `<div>🕵️ Impostor${impState.impostorSet.length > 1 ? "es" : ""}: ${impNames}</div>`
+        + `<div>🗝️ La palabra era: <strong>${impState.word}</strong></div>`;
+    impShowPanel("result");
 }
 
 function cancelAndBack() {

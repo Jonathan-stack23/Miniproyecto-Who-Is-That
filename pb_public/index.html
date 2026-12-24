@@ -18,6 +18,7 @@
             <div class="nav-links">
                 <button class="nav-link" id="nav-home" onclick="showHome()">🏠 Inicio</button>
                 <button class="nav-link" id="nav-play" onclick="showLobby()">🎮 Adivinar</button>
+                <button class="nav-link" id="nav-impostor" onclick="openImpostor()">🕵️ Impostor</button>
             </div>
             <div class="nav-profile">
                 <button class="profile-btn" onclick="toggleProfileMenu(event)">
@@ -167,6 +168,15 @@
                             <li>📊 <strong>Estadísticas</strong>: guarda tus victorias, derrotas y partidas.</li>
                             <li>🖼️ <strong>Perfil personalizable</strong>: cambia tu nombre, contraseña y foto.</li>
                         </ul>
+                    </div>
+                </div>
+
+                <div class="home-section">
+                    <h3 class="home-section-title">🕵️ También puedes jugar a El Impostor</h3>
+                    <div class="home-card imp-home-card">
+                        <h3>🃏 Un mismo dispositivo para todos</h3>
+                        <p>Reúnanse de 2 a 14 personas y pasen el PC o el celular. A uno le toca ser el impostor y no conocerá la palabra. Recorran la pantalla en privado, den pistas y voten para descubrirlo.</p>
+                        <button class="btn btn-primary imp-home-btn" onclick="openImpostor()">🕵️ JUGAR AL IMPOSTOR</button>
                     </div>
                 </div>
 
@@ -619,6 +629,106 @@
             <div class="board-section">
                 <h3 class="board-title">🎮 Tablero de <span id="board-owner">Jugador 1</span></h3>
                 <div id="cards-grid" class="grid cards-grid"></div>
+            </div>
+        </div>
+
+        <!-- PANTALLA 5: EL IMPOSTOR (LOCAL / PASAR EL DISPOSITIVO) -->
+        <div id="impostor-screen" class="screen hidden">
+            <div class="imp-container">
+
+                <!-- CONFIGURACIÓN -->
+                <div id="imp-panel-setup" class="imp-panel">
+                    <div class="imp-header">
+                        <h1 class="game-title">EL IMPOSTOR</h1>
+                        <p class="imp-tagline">Un dispositivo para todos. A uno le toca el impostor y no conoce la palabra…</p>
+                    </div>
+
+                    <div class="category-section">
+                        <h3>🎲 Categoría de las palabras</h3>
+                        <p class="category-hint">Las palabras serán los personajes de esta categoría.</p>
+                        <div id="category-picker-impostor" class="category-picker"></div>
+                    </div>
+
+                    <div class="setup-card">
+                        <div class="config-row">
+                            <label>👥 Número de jugadores (2 a 14)</label>
+                            <div class="imp-stepper">
+                                <button type="button" class="btn btn-secondary btn-small" onclick="impChangePlayers(-1)">−</button>
+                                <span id="imp-players-count" class="imp-count">4</span>
+                                <button type="button" class="btn btn-secondary btn-small" onclick="impChangePlayers(1)">+</button>
+                            </div>
+                        </div>
+                        <div class="config-row">
+                            <label>🕵️ Número de impostores</label>
+                            <div class="imp-stepper">
+                                <button type="button" class="btn btn-secondary btn-small" onclick="impChangeImpostors(-1)">−</button>
+                                <span id="imp-impostors-count" class="imp-count">1</span>
+                                <button type="button" class="btn btn-secondary btn-small" onclick="impChangeImpostors(1)">+</button>
+                            </div>
+                        </div>
+                        <p class="imp-hint" id="imp-setup-hint">Máximo de impostores: 1</p>
+                        <button class="btn btn-primary btn-full" onclick="impStart()">🃏 REPARTIR LA PALABRA</button>
+                    </div>
+
+                    <button class="btn btn-secondary btn-full" onclick="showHome()">← Volver al inicio</button>
+                </div>
+
+                <!-- PASAR EL DISPOSITIVO -->
+                <div id="imp-panel-pass" class="imp-panel hidden">
+                    <div class="pass-container">
+                        <div class="pass-avatar">🃏</div>
+                        <h2 id="imp-pass-title">Pásale el dispositivo a Jugador 1</h2>
+                        <p id="imp-pass-subtitle">Mira tu carta en privado.</p>
+                        <p class="pass-hint">⚠️ Los demás NO deben mirar</p>
+                        <button class="btn btn-primary btn-full" onclick="impReveal()">👀 VER MI CARTA</button>
+                    </div>
+                </div>
+
+                <!-- CARTA (PALABRA O IMPOSTOR) -->
+                <div id="imp-panel-card" class="imp-panel hidden">
+                    <div class="imp-card" id="imp-card">
+                        <p class="imp-card-owner" id="imp-card-owner">Jugador 1</p>
+                        <div class="imp-card-icon" id="imp-card-icon">🃏</div>
+                        <h2 class="imp-card-word" id="imp-card-word">Palabra</h2>
+                        <p class="imp-card-msg" id="imp-card-msg"></p>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="impNext()">✅ LISTO, OCULTAR</button>
+                </div>
+
+                <!-- RONDA DE PISTAS -->
+                <div id="imp-panel-clues" class="imp-panel hidden">
+                    <div class="imp-header">
+                        <h2>🗣️ Ronda de pistas</h2>
+                        <p class="imp-tagline">Por turnos, cada uno dice una pista sobre su personaje sin decir la palabra. ¡El impostor debe disimular!</p>
+                    </div>
+                    <div class="imp-order" id="imp-order"></div>
+                    <button class="btn btn-primary btn-full" onclick="impGoVote()">🗳️ IR A VOTAR</button>
+                </div>
+
+                <!-- VOTACIÓN -->
+                <div id="imp-panel-vote" class="imp-panel hidden">
+                    <div class="pass-container">
+                        <div class="pass-avatar">🗳️</div>
+                        <h2 id="imp-vote-title">Vota: Jugador 1</h2>
+                        <p id="imp-vote-subtitle">¿Quién crees que es el impostor?</p>
+                    </div>
+                    <div class="imp-vote-list" id="imp-vote-list"></div>
+                </div>
+
+                <!-- RESULTADO -->
+                <div id="imp-panel-result" class="imp-panel hidden">
+                    <div class="imp-result">
+                        <div class="imp-result-icon" id="imp-result-icon">🏆</div>
+                        <h1 id="imp-result-title">¡Atrapaste al impostor!</h1>
+                        <p id="imp-result-sub"></p>
+                        <div id="imp-result-impostors"></div>
+                    </div>
+                    <div class="action-bar">
+                        <button class="btn btn-secondary" onclick="showHome()">🏠 Salir</button>
+                        <button class="btn btn-primary" onclick="impStart()">🔁 Otra ronda</button>
+                    </div>
+                </div>
+
             </div>
         </div>
 

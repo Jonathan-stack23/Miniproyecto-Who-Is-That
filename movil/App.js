@@ -16,6 +16,7 @@ import WelcomeScreen from './src/screens/WelcomeScreen';
 import PassScreen from './src/screens/PassScreen';
 import SelectionScreen from './src/screens/SelectionScreen';
 import GameScreen from './src/screens/GameScreen';
+import ImpostorScreen from './src/screens/ImpostorScreen';
 import EditProfileModal from './src/components/EditProfileModal';
 
 function CurrentScreen({ screen }) {
@@ -28,6 +29,7 @@ function CurrentScreen({ screen }) {
         case 'pass': return <PassScreen />;
         case 'selection': return <SelectionScreen />;
         case 'game': return <GameScreen />;
+        case 'impostor': return <ImpostorScreen />;
         default: return <AuthScreen />;
     }
 }

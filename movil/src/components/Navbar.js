@@ -4,7 +4,7 @@ import { View, Text, StyleSheet, Pressable, Modal, StatusBar, Image } from 'reac
 import { LinearGradient } from 'expo-linear-gradient';
 import { colors, gradients, shadow } from '../theme';
 import { useStore } from '../useStore';
-import { showHome, showLobby, openEditProfile, doLogout, avatarUri } from '../store';
+import { showHome, showLobby, openImpostor, openEditProfile, doLogout, avatarUri } from '../store';
 
 // Avatar del navbar: muestra la foto si existe o un emoji de respaldo.
 function NavAvatar({ uri }) {
@@ -42,6 +42,9 @@ export default function Navbar() {
                     </Pressable>
                     <Pressable style={[styles.link, active === 'lobby' && styles.linkActive]} onPress={() => pick(showLobby)}>
                         <Text style={[styles.linkText, active === 'lobby' && styles.linkTextActive]}>🎮 Adivinar</Text>
+                    </Pressable>
+                    <Pressable style={[styles.link, active === 'impostor' && styles.linkActive]} onPress={() => pick(openImpostor)}>
+                        <Text style={[styles.linkText, active === 'impostor' && styles.linkTextActive]}>🕵️ Impostor</Text>
                     </Pressable>
                 </View>
             </LinearGradient>
