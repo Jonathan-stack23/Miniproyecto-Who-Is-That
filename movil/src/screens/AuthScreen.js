@@ -47,7 +47,7 @@ export default function AuthScreen() {
                     <Card>
                         <Text style={styles.cardTitle}>🔐 Iniciar Sesión</Text>
                         <Input label="📧 Email" value={loginEmail} onChangeText={setLoginEmail} placeholder="tu@email.com" keyboardType="email-address" />
-                        <Input label="🔒 Contraseña" value={loginPass} onChangeText={setLoginPass} placeholder="Tu contraseña" secureTextEntry maxLength={20} />
+                        <Input label="🔒 Contraseña" value={loginPass} onChangeText={setLoginPass} placeholder="Tu contraseña" secureTextEntry toggle maxLength={20} />
                         <Btn title={s.busy ? '...' : '🚀 ENTRAR'} disabled={s.busy} onPress={() => doLogin(loginEmail, loginPass)} />
                         <Btn title="¿Olvidaste tu contraseña?" variant="secondary" onPress={openRecover} small style={styles.back} />
                         {s.authMessage ? <Text style={[styles.msg, s.authMessage.type === 'error' ? styles.err : styles.ok]}>{s.authMessage.text}</Text> : null}
@@ -57,7 +57,7 @@ export default function AuthScreen() {
                         <Text style={styles.cardTitle}>📝 Crear Cuenta</Text>
                         <Input label="👤 Usuario" value={regUser} onChangeText={setRegUser} placeholder="Elige un usuario" autoCapitalize="none" maxLength={20} />
                         <Input label="📧 Email" value={regEmail} onChangeText={setRegEmail} placeholder="tu@email.com" keyboardType="email-address" />
-                        <Input label="🔒 Contraseña" value={regPass} onChangeText={setRegPass} placeholder="Mínimo 8 caracteres" secureTextEntry maxLength={20} />
+                        <Input label="🔒 Contraseña" value={regPass} onChangeText={setRegPass} placeholder="Mínimo 8 caracteres" secureTextEntry toggle maxLength={20} />
                         <Input label="🔒 Confirmar Contraseña" value={regPass2} onChangeText={setRegPass2} placeholder="Repite la contraseña" secureTextEntry maxLength={20} />
                         <Btn title={s.busy ? '...' : '✅ CREAR CUENTA'} disabled={s.busy} onPress={() => doRegister(regUser, regEmail, regPass, regPass2)} />
                         {s.regMessage ? <Text style={[styles.msg, s.regMessage.type === 'error' ? styles.err : styles.ok]}>{s.regMessage.text}</Text> : null}

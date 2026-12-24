@@ -310,6 +310,16 @@ function hideAllSetups() {
 }
 
 // ---------------- AUTENTICACIÓN ----------------
+// Muestra/oculta el contenido de un campo de contraseña (el "ojito").
+function togglePass(inputId, btn) {
+    const input = $(inputId);
+    if (!input) return;
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    btn.textContent = show ? '🙈' : '👁️';
+    btn.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
+}
+
 function switchAuthTab(tab) {
     document.querySelector(".auth-tabs").classList.remove("hidden");
     $("recover-form").classList.add("hidden");

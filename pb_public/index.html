@@ -31,7 +31,10 @@
                     </div>
                     <div class="config-row">
                         <label>🔒 Contraseña</label>
-                        <input type="password" id="login-password" placeholder="Tu contraseña" maxlength="20">
+                        <div class="pass-field">
+                            <input type="password" id="login-password" placeholder="Tu contraseña" maxlength="20">
+                            <button type="button" class="toggle-pass" onclick="togglePass('login-password', this)" aria-label="Mostrar contraseña">👁️</button>
+                        </div>
                     </div>
                     <button class="btn btn-primary btn-full" onclick="doLogin()">🚀 ENTRAR</button>
                     <button class="link-btn" onclick="openRecover()">¿Olvidaste tu contraseña?</button>
@@ -50,7 +53,10 @@
                     </div>
                     <div class="config-row">
                         <label>🔒 Contraseña</label>
-                        <input type="password" id="reg-password" placeholder="Mínimo 8 caracteres" maxlength="20">
+                        <div class="pass-field">
+                            <input type="password" id="reg-password" placeholder="Mínimo 8 caracteres" maxlength="20">
+                            <button type="button" class="toggle-pass" onclick="togglePass('reg-password', this)" aria-label="Mostrar contraseña">👁️</button>
+                        </div>
                     </div>
                     <div class="config-row">
                         <label>🔒 Confirmar Contraseña</label>
@@ -77,11 +83,17 @@
                     <p class="auth-hint">Elige una nueva contraseña para tu cuenta.</p>
                     <div class="config-row">
                         <label>🔒 Nueva Contraseña</label>
-                        <input type="password" id="reset-password" placeholder="Mínimo 8 caracteres" maxlength="20">
+                        <div class="pass-field">
+                            <input type="password" id="reset-password" placeholder="Mínimo 8 caracteres" maxlength="20">
+                            <button type="button" class="toggle-pass" onclick="togglePass('reset-password', this)" aria-label="Mostrar contraseña">👁️</button>
+                        </div>
                     </div>
                     <div class="config-row">
                         <label>🔒 Confirmar Contraseña</label>
-                        <input type="password" id="reset-password2" placeholder="Repite la contraseña" maxlength="20">
+                        <div class="pass-field">
+                            <input type="password" id="reset-password2" placeholder="Repite la contraseña" maxlength="20">
+                            <button type="button" class="toggle-pass" onclick="togglePass('reset-password2', this)" aria-label="Mostrar contraseña">👁️</button>
+                        </div>
                     </div>
                     <button class="btn btn-primary btn-full" onclick="doUpdatePassword()">💾 GUARDAR CONTRASEÑA</button>
                     <div id="reset-message" class="auth-message hidden"></div>

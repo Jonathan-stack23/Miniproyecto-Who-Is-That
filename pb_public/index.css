@@ -616,6 +616,46 @@ body {
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
+/* Campo de contraseña con botón "ojito" para mostrar/ocultar */
+.pass-field {
+    position: relative;
+    width: 100%;
+}
+
+.pass-field input {
+    width: 100%;
+    padding-right: 48px;
+}
+
+.toggle-pass {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 8px;
+    color: #94a3b8;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.toggle-pass:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+.toggle-pass:active {
+    transform: translateY(-50%) scale(0.9);
+}
+
 .hint-text {
     margin-top: 20px;
     color: #64748b;

@@ -168,24 +168,32 @@ export function Btn({ title, onPress, variant = 'primary', disabled, style, smal
     );
 }
 
-export function Input({ label, value, onChangeText, placeholder, secureTextEntry, keyboardType, autoCapitalize, maxLength }) {
+export function Input({ label, value, onChangeText, placeholder, secureTextEntry, keyboardType, autoCapitalize, maxLength, toggle }) {
     const [focused, setFocused] = useState(false);
+    const [hidden, setHidden] = useState(!!secureTextEntry);
     return (
         <View style={styles.field}>
             {label ? <Text style={styles.label}>{label}</Text> : null}
-            <TextInput
-                style={[styles.input, focused && styles.inputFocused]}
-                value={value}
-                onChangeText={onChangeText}
-                onFocus={() => setFocused(true)}
-                onBlur={() => setFocused(false)}
-                placeholder={placeholder}
-                placeholderTextColor={colors.textDim}
-                secureTextEntry={secureTextEntry}
-                keyboardType={keyboardType}
-                autoCapitalize={autoCapitalize || 'none'}
-                maxLength={maxLength}
-            />
+            <View style={styles.inputWrap}>
+                <TextInput
+                    style={[styles.input, focused && styles.inputFocused, toggle && styles.inputWithToggle]}
+                    value={value}
+                    onChangeText={onChangeText}
+                    onFocus={() => setFocused(true)}
+                    onBlur={() => setFocused(false)}
+                    placeholder={placeholder}
+                    placeholderTextColor={colors.textDim}
+                    secureTextEntry={toggle ? hidden : secureTextEntry}
+                    keyboardType={keyboardType}
+                    autoCapitalize={autoCapitalize || 'none'}
+                    maxLength={maxLength}
+                />
+                {toggle ? (
+                    <Pressable style={styles.toggleWrap} onPress={() => setHidden((h) => !h)} hitSlop={8}>
+                        <Text style={styles.toggleIcon}>{hidden ? '👁️' : '🙈'}</Text>
+                    </Pressable>
+                ) : null}
+            </View>
         </View>
     );
 }
@@ -233,6 +241,7 @@ const styles = StyleSheet.create({
     btnText: { color: '#fff', fontWeight: '900', fontSize: 14, letterSpacing: 0.4 },
     field: { marginBottom: 12 },
     label: { color: colors.textDim, fontSize: 12, fontWeight: '800', marginBottom: 6, letterSpacing: 0.3 },
+    inputWrap: { position: 'relative', justifyContent: 'center' },
     input: {
         backgroundColor: colors.bg,
         borderWidth: 1.5,
@@ -244,6 +253,16 @@ const styles = StyleSheet.create({
         fontSize: 15,
     },
     inputFocused: { borderColor: colors.accent, backgroundColor: colors.panel },
+    inputWithToggle: { paddingRight: 46 },
+    toggleWrap: {
+        position: 'absolute',
+        right: 6,
+        top: 0,
+        bottom: 0,
+        justifyContent: 'center',
+        paddingHorizontal: 8,
+    },
+    toggleIcon: { fontSize: 18 },
     card: {
         backgroundColor: colors.panel,
         borderRadius: 18,
