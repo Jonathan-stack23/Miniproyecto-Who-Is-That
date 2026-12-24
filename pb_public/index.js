@@ -1638,15 +1638,16 @@ function selectSecretChar(name, card, player) {
 // Juego local para 2 a 14 personas en un mismo dispositivo. A cada uno se le
 // muestra en privado una carta: la mayoría ve la palabra secreta (un personaje
 // de la categoría elegida) y los impostores no la conocen. Después se dan
-// pistas por turnos, se vota y se revela el resultado.
+// pistas por turnos, se hace UNA votación (se expulsa a un jugador) y se repite
+// el bucle hasta que caiga un impostor o solo queden 2 jugadores (impostor escapa).
 const impState = {
     players: 4,
     impostors: 1,
     index: 0,         // índice de reparto actual (0-based)
     word: "",         // palabra secreta (personaje)
     impostorSet: [],  // índices de los impostores
-    votes: {},        // voterIndex -> targetIndex
-    voterIndex: 0,    // votante actual
+    alive: [],        // índices de los jugadores que siguen en juego
+    lastElim: null,   // { idx, wasImpostor, endReason } última expulsión
 };
 
 let impCategoryId = 'smash';
@@ -1657,7 +1658,7 @@ function impMaxImpostors() {
 }
 
 function impShowPanel(name) {
-    ["setup", "pass", "card", "clues", "vote", "result"].forEach(p => {
+    ["setup", "pass", "card", "clues", "vote", "voteresult", "result"].forEach(p => {
         const el = $("imp-panel-" + p);
         if (el) el.classList.add("hidden");
     });
@@ -1724,8 +1725,8 @@ function impStart() {
         [idx[i], idx[j]] = [idx[j], idx[i]];
     }
     impState.impostorSet = idx.slice(0, impState.impostors);
-    impState.votes = {};
-    impState.voterIndex = 0;
+    impState.alive = [...Array(impState.players).keys()];
+    impState.lastElim = null;
     impState.index = 0;
     renderImpPass();
 }
@@ -1765,67 +1766,81 @@ function impNext() {
 function renderImpClues() {
     const box = $("imp-order");
     box.innerHTML = "";
-    for (let i = 0; i < impState.players; i++) {
+    impState.alive.forEach((idx, i) => {
         const row = document.createElement("div");
         row.className = "imp-order-row";
-        row.innerHTML = `<span class="imp-order-num">${i + 1}</span> Jugador ${i + 1}`;
+        row.innerHTML = `<span class="imp-order-num">${i + 1}</span> Jugador ${idx + 1}`;
         box.appendChild(row);
-    }
+    });
     impShowPanel("clues");
 }
 
 function impGoVote() {
-    impState.voterIndex = 0;
     renderImpVote();
 }
 
+// Una sola votación: el grupo expulsa al jugador elegido.
 function renderImpVote() {
-    const v = impState.voterIndex;
-    $("imp-vote-title").textContent = `Vota: Jugador ${v + 1}`;
-    $("imp-vote-subtitle").textContent = "¿Quién crees que es el impostor?";
+    $("imp-vote-title").textContent = "Votación";
+    $("imp-vote-subtitle").textContent = `Quedan ${impState.alive.length} jugadores. Elijan a quién expulsar.`;
     const list = $("imp-vote-list");
     list.innerHTML = "";
-    for (let i = 0; i < impState.players; i++) {
-        if (i === v) continue;
+    impState.alive.forEach(idx => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "btn btn-secondary btn-full";
-        b.textContent = `Jugador ${i + 1}`;
-        b.onclick = () => impCastVote(v, i);
+        b.textContent = `Jugador ${idx + 1}`;
+        b.onclick = () => impCastVote(idx);
         list.appendChild(b);
-    }
+    });
     impShowPanel("vote");
 }
 
-function impCastVote(voter, target) {
-    impState.votes[voter] = target;
-    impState.voterIndex++;
-    if (impState.voterIndex < impState.players) {
-        renderImpVote();
-    } else {
-        impShowResult();
-    }
+function impCastVote(target) {
+    impState.alive = impState.alive.filter(i => i !== target);
+    const wasImpostor = impState.impostorSet.includes(target);
+    const impostorsLeft = impState.impostorSet.filter(i => impState.alive.includes(i));
+    let endReason = null;
+    if (wasImpostor && impostorsLeft.length === 0) endReason = "caught";
+    else if (!wasImpostor && impState.alive.length <= 2) endReason = "escaped";
+    impState.lastElim = { idx: target, wasImpostor, endReason };
+    renderImpVoteResult();
 }
 
-function impShowResult() {
-    const tally = {};
-    Object.values(impState.votes).forEach(t => { tally[t] = (tally[t] || 0) + 1; });
-    let maxV = -1, accused = -1, tie = false;
-    Object.keys(tally).forEach(k => {
-        const c = tally[k];
-        if (c > maxV) { maxV = c; accused = Number(k); tie = false; }
-        else if (c === maxV) { tie = true; }
-    });
-    const caught = !tie && impState.impostorSet.includes(accused);
+// Resumen breve tras la votación: si era o no impostor y qué sigue.
+function renderImpVoteResult() {
+    const e = impState.lastElim;
+    $("imp-vr-owner").textContent = `Jugador ${e.idx + 1} fue expulsado`;
+    $("imp-vr-icon").textContent = e.wasImpostor ? "🕵️" : "😇";
+    $("imp-vr-title").textContent = e.wasImpostor ? "¡Era un impostor!" : "No era el impostor…";
+    if (e.wasImpostor) {
+        $("imp-vr-msg").textContent = e.endReason === "caught"
+            ? "¡Cayó el último impostor! El grupo ganó. 🎉"
+            : "Todavía quedan impostores entre ustedes. 😏";
+    } else {
+        $("imp-vr-msg").textContent = e.endReason === "escaped"
+            ? "Solo quedan 2 jugadores… ya no se puede descubrir al impostor."
+            : "El impostor sigue camuflado. ¡Sigan dando pistas y discutan!";
+    }
+    const btn = $("imp-vr-btn");
+    if (e.endReason) {
+        btn.textContent = "👀 VER RESULTADO";
+        btn.onclick = () => renderImpResult();
+    } else {
+        btn.textContent = "🗣️ SEGUIR JUGANDO";
+        btn.onclick = () => renderImpClues();
+    }
+    impShowPanel("voteresult");
+}
 
+function renderImpResult() {
+    const caught = impState.lastElim && impState.lastElim.endReason === "caught";
     const impNames = impState.impostorSet.map(i => `Jugador ${i + 1}`).join(", ");
     $("imp-result-icon").textContent = caught ? "🏆" : "🕵️";
-    $("imp-result-title").textContent = caught
-        ? "¡Atrapaste al impostor!"
-        : (tie ? "¡Empate! Nadie fue expulsado" : "El impostor escapó…");
+    $("imp-result-title").textContent = caught ? "¡Atrapaste al impostor!" : "El impostor escapó…";
     $("imp-result-sub").textContent = caught
-        ? `La mayoría votó por el Jugador ${accused + 1}. ¡Gana el grupo! 🎉`
-        : "El grupo no dio con el impostor. ¡Victoria del impostor! 😈";
+        ? "El grupo descubrió a todos los impostores. ¡Gana el grupo! 🎉"
+        : "Solo quedaron 2 jugadores y el impostor nunca fue descubierto. ¡Victoria del impostor! 😈";
     $("imp-result-impostors").innerHTML =
         `<div>🕵️ Impostor${impState.impostorSet.length > 1 ? "es" : ""}: ${impNames}</div>`
         + `<div>🗝️ La palabra era: <strong>${impState.word}</strong></div>`;

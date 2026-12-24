@@ -126,7 +126,7 @@ const ui = {
 
     // EL IMPOSTOR (juego local: pasar el dispositivo)
     imp: {
-        phase: 'setup',   // setup | pass | card | clues | vote | result
+        phase: 'setup',   // setup | pass | card | clues | vote | voteresult | result
         players: 4,
         impostors: 1,
         category: 'smash',
@@ -134,8 +134,8 @@ const ui = {
         word: '',
         impostorSet: [],
         isImpostor: false,
-        votes: {},
-        voterIndex: 0,
+        alive: [],        // jugadores que siguen en juego
+        lastElim: null,   // { idx, wasImpostor, endReason }
         result: null,
     },
 };
@@ -372,11 +372,12 @@ export async function enterLobby(target = 'home') {
 export function showHome() { set({ screen: 'home' }); }
 export function showLobby() { set({ screen: 'lobby' }); }
 
-// ---------------- EL IMPOSTOR (LOCAL / PASAR EL DISPOSITIVO) ----------------
+// ============ EL IMPOSTOR (LOCAL / PASAR EL DISPOSITIVO) ============
 // Juego local para 2 a 14 personas en un mismo dispositivo. A cada uno se le
 // muestra en privado una carta: la mayoría ve la palabra secreta (un personaje
 // de la categoría elegida) y los impostores no la conocen. Después se dan
-// pistas por turnos, se vota y se revela el resultado.
+// pistas por turnos, se hace UNA votación (se expulsa a un jugador) y se repite
+// el bucle hasta que caiga un impostor o solo queden 2 jugadores (impostor escapa).
 export function openImpostor() {
     set({ screen: 'impostor', imp: { ...ui.imp, phase: 'setup', players: 4, impostors: 1 } });
 }
@@ -408,7 +409,8 @@ export function impStart() {
         [idx[i], idx[j]] = [idx[j], idx[i]];
     }
     const impostorSet = idx.slice(0, ui.imp.impostors);
-    set({ imp: { ...ui.imp, phase: 'pass', index: 0, word, impostorSet, isImpostor: false, votes: {}, voterIndex: 0, result: null } });
+    const alive = [...Array(ui.imp.players).keys()];
+    set({ imp: { ...ui.imp, phase: 'pass', index: 0, word, impostorSet, isImpostor: false, alive, lastElim: null, result: null } });
 }
 
 export function impReveal() {
@@ -426,33 +428,38 @@ export function impNext() {
 }
 
 export function impGoVote() {
-    set({ imp: { ...ui.imp, phase: 'vote', voterIndex: 0, votes: {} } });
+    set({ imp: { ...ui.imp, phase: 'vote' } });
 }
 
-function computeImpResult(votes) {
-    const tally = {};
-    Object.values(votes).forEach((t) => { tally[t] = (tally[t] || 0) + 1; });
-    let maxV = -1, accused = -1, tie = false;
-    Object.keys(tally).forEach((k) => {
-        const c = tally[k];
-        if (c > maxV) { maxV = c; accused = Number(k); tie = false; }
-        else if (c === maxV) { tie = true; }
-    });
-    const caught = !tie && ui.imp.impostorSet.includes(accused);
-    return {
-        caught, tie, accused,
-        impostorNames: ui.imp.impostorSet.map((i) => `Jugador ${i + 1}`),
-        word: ui.imp.word,
-    };
-}
-
+// Una sola votación: el grupo expulsa al jugador elegido. Decide si el juego
+// termina (atrapado / escapado) o si se vuelve a la fase de pistas.
 export function impCastVote(target) {
-    const votes = { ...ui.imp.votes, [ui.imp.voterIndex]: target };
-    const nextVoter = ui.imp.voterIndex + 1;
-    if (nextVoter < ui.imp.players) {
-        set({ imp: { ...ui.imp, votes, voterIndex: nextVoter } });
+    const alive = ui.imp.alive.filter((i) => i !== target);
+    const wasImpostor = ui.imp.impostorSet.includes(target);
+    const impostorsLeft = ui.imp.impostorSet.filter((i) => alive.includes(i));
+    let endReason = null;
+    if (wasImpostor && impostorsLeft.length === 0) endReason = 'caught';
+    else if (!wasImpostor && alive.length <= 2) endReason = 'escaped';
+    set({ imp: { ...ui.imp, alive, lastElim: { idx: target, wasImpostor, endReason }, phase: 'voteresult' } });
+}
+
+// Continúa tras el resumen de la votación: resultado final o vuelta a pistas.
+export function impVoteContinue() {
+    const e = ui.imp.lastElim;
+    if (e && e.endReason) {
+        const caught = e.endReason === 'caught';
+        set({
+            imp: {
+                ...ui.imp, phase: 'result',
+                result: {
+                    caught,
+                    impostorNames: ui.imp.impostorSet.map((i) => `Jugador ${i + 1}`),
+                    word: ui.imp.word,
+                },
+            },
+        });
     } else {
-        set({ imp: { ...ui.imp, votes, phase: 'result', result: computeImpResult(votes) } });
+        set({ imp: { ...ui.imp, phase: 'clues' } });
     }
 }
 

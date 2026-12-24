@@ -9,7 +9,7 @@ import { colors } from '../theme';
 import { useStore } from '../useStore';
 import {
     showHome, impChangePlayers, impChangeImpostors,
-    impSetCategory, impStart, impReveal, impNext, impGoVote, impCastVote,
+    impSetCategory, impStart, impReveal, impNext, impGoVote, impCastVote, impVoteContinue,
 } from '../store';
 
 export default function ImpostorScreen() {
@@ -19,6 +19,7 @@ export default function ImpostorScreen() {
         case 'card': return <CardPhase />;
         case 'clues': return <CluesPhase />;
         case 'vote': return <VotePhase />;
+        case 'voteresult': return <VoteResultPhase />;
         case 'result': return <ResultPhase />;
         default: return <SetupPhase />;
     }
@@ -131,7 +132,7 @@ function CardPhase() {
 // ------------------------------ RONDA DE PISTAS ------------------------------
 function CluesPhase() {
     const s = useStore();
-    const order = [...Array(s.imp.players).keys()];
+    const order = s.imp.alive;
     return (
         <Screen>
             <ScrollView contentContainerStyle={styles.wrap} showsVerticalScrollIndicator={false}>
@@ -140,10 +141,10 @@ function CluesPhase() {
                     <Text style={styles.tagline}>Por turnos, cada uno dice una pista sobre su personaje sin decir la palabra. ¡El impostor debe disimular!</Text>
                 </PopIn>
                 <FadeSlideIn delay={60} style={{ marginTop: 18 }}>
-                    {order.map((i) => (
-                        <View key={i} style={styles.orderRow}>
+                    {order.map((idx, i) => (
+                        <View key={idx} style={styles.orderRow}>
                             <View style={styles.orderNum}><Text style={styles.orderNumText}>{i + 1}</Text></View>
-                            <Text style={styles.orderText}>Jugador {i + 1}</Text>
+                            <Text style={styles.orderText}>Jugador {idx + 1}</Text>
                         </View>
                     ))}
                 </FadeSlideIn>
@@ -156,25 +157,56 @@ function CluesPhase() {
 // --------------------------------- VOTACIÓN ---------------------------------
 function VotePhase() {
     const s = useStore();
-    const v = s.imp.voterIndex;
-    const options = [...Array(s.imp.players).keys()].filter((i) => i !== v);
+    const options = s.imp.alive;
     return (
         <Screen>
             <ScrollView contentContainerStyle={styles.center} showsVerticalScrollIndicator={false}>
                 <View style={styles.bigCircle}><Text style={styles.bigEmoji}>🗳️</Text></View>
-                <Text style={styles.centerTitle}>Vota: Jugador {v + 1}</Text>
-                <Text style={styles.centerSub}>¿Quién crees que es el impostor?</Text>
+                <Text style={styles.centerTitle}>Votación</Text>
+                <Text style={styles.centerSub}>Quedan {options.length} jugadores. Elijan a quién expulsar.</Text>
                 <View style={styles.voteGrid}>
-                    {options.map((i) => (
+                    {options.map((idx) => (
                         <Btn
-                            key={i}
-                            title={`Jugador ${i + 1}`}
+                            key={idx}
+                            title={`Jugador ${idx + 1}`}
                             variant="secondary"
                             style={styles.voteBtn}
-                            onPress={() => impCastVote(i)}
+                            onPress={() => impCastVote(idx)}
                         />
                     ))}
                 </View>
+            </ScrollView>
+        </Screen>
+    );
+}
+
+// -------------------------- RESULTADO DE LA VOTACIÓN -------------------------
+function VoteResultPhase() {
+    const s = useStore();
+    const e = s.imp.lastElim;
+    const title = e.wasImpostor ? '¡Era un impostor!' : 'No era el impostor…';
+    let msg;
+    if (e.wasImpostor) {
+        msg = e.endReason === 'caught'
+            ? '¡Cayó el último impostor! El grupo ganó. 🎉'
+            : 'Todavía quedan impostores entre ustedes. 😏';
+    } else {
+        msg = e.endReason === 'escaped'
+            ? 'Solo quedan 2 jugadores… ya no se puede descubrir al impostor.'
+            : 'El impostor sigue camuflado. ¡Sigan dando pistas y discutan!';
+    }
+    return (
+        <Screen>
+            <ScrollView contentContainerStyle={styles.center} showsVerticalScrollIndicator={false}>
+                <PopIn><Text style={styles.resultIcon}>{e.wasImpostor ? '🕵️' : '😇'}</Text></PopIn>
+                <Text style={styles.centerSub}>Jugador {e.idx + 1} fue expulsado</Text>
+                <Text style={styles.centerTitle}>{title}</Text>
+                <Text style={styles.centerSub}>{msg}</Text>
+                <Btn
+                    title={e.endReason ? '👀 VER RESULTADO' : '🗣️ SEGUIR JUGANDO'}
+                    style={{ marginTop: 24, alignSelf: 'stretch' }}
+                    onPress={impVoteContinue}
+                />
             </ScrollView>
         </Screen>
     );
@@ -184,16 +216,16 @@ function VotePhase() {
 function ResultPhase() {
     const s = useStore();
     const r = s.imp.result;
-    const title = r.caught ? '¡Atrapaste al impostor!' : (r.tie ? '¡Empate! Nadie fue expulsado' : 'El impostor escapó…');
-    const sub = r.caught
-        ? `La mayoría votó por el Jugador ${r.accused + 1}. ¡Gana el grupo! 🎉`
-        : 'El grupo no dio con el impostor. ¡Victoria del impostor! 😈';
     return (
         <Screen>
             <ScrollView contentContainerStyle={styles.center} showsVerticalScrollIndicator={false}>
                 <PopIn><Text style={styles.resultIcon}>{r.caught ? '🏆' : '🕵️'}</Text></PopIn>
-                <Text style={styles.centerTitle}>{title}</Text>
-                <Text style={styles.centerSub}>{sub}</Text>
+                <Text style={styles.centerTitle}>{r.caught ? '¡Atrapaste al impostor!' : 'El impostor escapó…'}</Text>
+                <Text style={styles.centerSub}>
+                    {r.caught
+                        ? 'El grupo descubrió a todos los impostores. ¡Gana el grupo! 🎉'
+                        : 'Solo quedaron 2 jugadores y el impostor nunca fue descubierto. ¡Victoria del impostor! 😈'}
+                </Text>
                 <View style={styles.resultBox}>
                     <Text style={styles.resultLine}>
                         🕵️ Impostor{r.impostorNames.length > 1 ? 'es' : ''}: {r.impostorNames.join(', ')}

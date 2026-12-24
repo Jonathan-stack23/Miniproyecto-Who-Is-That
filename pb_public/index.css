@@ -2560,6 +2560,10 @@ body {
 
 #imp-result-sub { color: #cbd5e1; line-height: 1.6; }
 
+#imp-vr-title { color: var(--smash-yellow); margin: 12px 0; }
+#imp-vr-msg { color: #cbd5e1; line-height: 1.6; }
+#imp-vr-btn { margin-top: 18px; max-width: 420px; }
+
 #imp-result-impostors {
     margin-top: 18px;
     display: flex;
