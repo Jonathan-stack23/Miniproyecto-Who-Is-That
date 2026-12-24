@@ -639,6 +639,8 @@ const editProfileState = { avatar: null, file: null };
 function openEditProfile() {
     closeProfileMenu();
     const rec = pb.authStore.record || {};
+    const wrap = $("avatar-presets-wrap");
+    if (wrap) wrap.classList.remove("expanded");
     editProfileState.avatar = rec.avatar_url || null;
     editProfileState.file = null;
     $("profile-username").value = rec.username || "";
@@ -688,6 +690,21 @@ async function renderAvatarPresets() {
             <span class="avatar-fallback" style="display:none">🎮</span>
         </button>`;
     }).join('');
+    const wrap = $("avatar-presets-wrap");
+    const btn = $("avatar-presets-toggle");
+    if (btn) {
+        const expanded = wrap && wrap.classList.contains("expanded");
+        btn.textContent = expanded ? "▲ Ver menos" : "▼ Ver todos los personajes (" + AVATAR_PRESETS.length + ")";
+    }
+}
+
+// Muestra u oculta la galería completa de avatares.
+function toggleAvatarPresets() {
+    const wrap = $("avatar-presets-wrap");
+    if (!wrap) return;
+    const expanded = wrap.classList.toggle("expanded");
+    const btn = $("avatar-presets-toggle");
+    if (btn) btn.textContent = expanded ? "▲ Ver menos" : "▼ Ver todos los personajes (" + AVATAR_PRESETS.length + ")";
 }
 
 function updateAvatarPreview() {

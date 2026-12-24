@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smash Bros - ¿Adivina Quién?</title>
-    <link rel="stylesheet" href="index.css?v=20261224c">
+    <link rel="stylesheet" href="index.css?v=20261224d">
 </head>
 <body>
     <div id="app">
@@ -312,7 +312,11 @@
 
                 <div class="config-row">
                     <label>🖼️ Foto de perfil</label>
-                    <div class="avatar-presets" id="avatar-presets"></div>
+                    <div class="avatar-presets-wrap" id="avatar-presets-wrap">
+                        <div class="avatar-presets" id="avatar-presets"></div>
+                        <div class="avatar-presets-fade"></div>
+                    </div>
+                    <button type="button" class="avatar-toggle" id="avatar-presets-toggle" onclick="toggleAvatarPresets()">▼ Ver todos los personajes</button>
                     <button class="btn btn-secondary btn-small btn-full" onclick="uploadAvatar()">📤 Subir desde mi dispositivo</button>
                     <input type="file" id="avatar-file" accept="image/*" class="hidden" onchange="handleAvatarFile(event)">
                 </div>
@@ -832,9 +836,9 @@
     <!-- SDK de Supabase (backend: base de datos + auth + tiempo real) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
     <!-- Adaptador que traduce la antigua API de PocketBase a Supabase -->
-    <script src="lib/supabase-adapter.js?v=20261224c"></script>
+    <script src="lib/supabase-adapter.js?v=20261224d"></script>
     <!-- Categorías de personajes (Anime, Películas, Animales, Comidas, Profesiones, Lugares, Vehículos) -->
-    <script src="categories.js?v=20261224c"></script>
-    <script src="index.js?v=20261224c"></script>
+    <script src="categories.js?v=20261224d"></script>
+    <script src="index.js?v=20261224d"></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 // Modal para modificar el perfil: nombre/usuario, contraseña y foto de perfil.
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, Modal, ScrollView, Image, Pressable } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Btn, Input, Card } from './UI';
 import { colors } from '../theme';
 import { useStore } from '../useStore';
@@ -29,6 +30,7 @@ function ProfileForm() {
     const [passCur, setPassCur] = useState('');
     const [pass1, setPass1] = useState('');
     const [pass2, setPass2] = useState('');
+    const [showAllAvatars, setShowAllAvatars] = useState(false);
 
     const preview = s.profileAvatarUri || avatarUri(s.profileAvatar);
     const pct = (n, total) => (total > 0 ? Math.round((n / total) * 100) + '%' : '0%');
@@ -44,16 +46,26 @@ function ProfileForm() {
             </View>
 
             <Text style={styles.label}>🖼️ Foto de perfil</Text>
-            <View style={styles.presets}>
-                {(s.avatarPresets || []).map((name) => {
-                    const active = s.profileAvatar === name && !s.profileAvatarUri;
-                    return (
-                        <Pressable key={name} style={[styles.preset, active && styles.presetActive]} onPress={() => pickPresetAvatar(name)}>
-                            <AvatarImg key={name} uri={avatarUri(name)} size={34} />
-                        </Pressable>
-                    );
-                })}
+            <View style={[styles.presetsWrap, !showAllAvatars && styles.presetsCollapsed]}>
+                <View style={styles.presets}>
+                    {(s.avatarPresets || []).map((name) => {
+                        const active = s.profileAvatar === name && !s.profileAvatarUri;
+                        return (
+                            <Pressable key={name} style={[styles.preset, active && styles.presetActive]} onPress={() => pickPresetAvatar(name)}>
+                                <AvatarImg key={name} uri={avatarUri(name)} size={34} />
+                            </Pressable>
+                        );
+                    })}
+                </View>
+                {!showAllAvatars ? (
+                    <LinearGradient colors={['transparent', colors.panel]} style={styles.presetsFade} pointerEvents="none" />
+                ) : null}
             </View>
+            <Pressable style={styles.presetsToggle} onPress={() => setShowAllAvatars((v) => !v)} hitSlop={8}>
+                <Text style={styles.presetsToggleText}>
+                    {showAllAvatars ? '▲ Ver menos' : `▼ Ver todos los personajes (${(s.avatarPresets || []).length})`}
+                </Text>
+            </Pressable>
             <Btn title="📤 Subir desde mi dispositivo" variant="secondary" small onPress={pickAvatarFromDevice} />
 
             <View style={{ height: 14 }} />
@@ -153,7 +165,12 @@ const styles = StyleSheet.create({
         backgroundColor: colors.panelLight, borderWidth: 2, borderColor: colors.border, overflow: 'hidden',
     },
     label: { color: colors.textDim, fontSize: 12, fontWeight: '800', marginBottom: 8, letterSpacing: 0.3 },
-    presets: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
+    presetsWrap: { position: 'relative' },
+    presetsCollapsed: { maxHeight: 108, overflow: 'hidden' },
+    presetsFade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 46 },
+    presetsToggle: { alignSelf: 'center', paddingVertical: 8, paddingHorizontal: 12, marginTop: 4, marginBottom: 8 },
+    presetsToggleText: { color: colors.yellow, fontWeight: '800', fontSize: 13 },
+    presets: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
     preset: {
         width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center',
         backgroundColor: colors.panelLight, borderWidth: 1, borderColor: colors.border, overflow: 'hidden',
