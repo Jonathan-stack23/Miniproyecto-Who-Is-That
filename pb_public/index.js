@@ -519,16 +519,29 @@ function closeProfileMenu() {
 
 // ---------------- AVATAR / PERFIL ----------------
 // "avatar_url" en la base de datos puede ser:
-//   - "preset:N"  -> usa assets/avatars/avatarN.png
-//   - una URL     -> foto subida a Supabase Storage
-const AVATAR_PRESETS = [1, 2, 3, 4, 5, 6, 7, 8];
+//   - el nombre de archivo de un avatar predefinido (assets/avatars/xxx.png)
+//   - una URL    -> foto subida a Supabase Storage
+let AVATAR_PRESETS = [];
+let avatarPresetsLoaded = false;
+
+// Carga la lista de avatares disponibles desde assets/avatars/manifest.json.
+async function loadAvatarPresets() {
+    if (avatarPresetsLoaded) return AVATAR_PRESETS;
+    try {
+        const res = await fetch('assets/avatars/manifest.json', { cache: 'no-cache' });
+        if (res.ok) {
+            const list = await res.json();
+            if (Array.isArray(list)) AVATAR_PRESETS = list;
+        }
+    } catch (e) { /* sin manifest: se muestra el respaldo */ }
+    avatarPresetsLoaded = true;
+    return AVATAR_PRESETS;
+}
 
 function avatarSrc(val) {
-    if (!val) return null;
-    if (typeof val === 'string' && val.indexOf('preset:') === 0) {
-        return 'assets/avatars/avatar' + val.split(':')[1] + '.png';
-    }
-    return val;
+    if (!val || typeof val !== 'string') return null;
+    if (/^(https?:|data:|blob:)/.test(val)) return val;
+    return 'assets/avatars/' + val;
 }
 
 // Coloca el avatar (imagen o emoji de respaldo) dentro de un elemento.
@@ -593,14 +606,18 @@ function closeEditProfile() {
     $("edit-profile-modal").classList.add("hidden");
 }
 
-function renderAvatarPresets() {
+async function renderAvatarPresets() {
     const box = $("avatar-presets");
     if (!box) return;
-    box.innerHTML = AVATAR_PRESETS.map(n => {
-        const val = 'preset:' + n;
-        const active = editProfileState.avatar === val ? ' active' : '';
-        return `<button type="button" class="avatar-option${active}" onclick="pickAvatarPreset(${n})">
-            <img src="assets/avatars/avatar${n}.png" alt="Avatar ${n}"
+    await loadAvatarPresets();
+    if (!AVATAR_PRESETS.length) {
+        box.innerHTML = '<p class="avatar-empty">No hay avatares disponibles.</p>';
+        return;
+    }
+    box.innerHTML = AVATAR_PRESETS.map(name => {
+        const active = editProfileState.avatar === name ? ' active' : '';
+        return `<button type="button" class="avatar-option${active}" title="${name}" onclick="pickAvatarPreset('${name}')">
+            <img src="assets/avatars/${name}" alt="${name}" loading="lazy"
                  onerror="this.style.display='none';this.parentNode.querySelector('.avatar-fallback').style.display='flex'">
             <span class="avatar-fallback" style="display:none">🎮</span>
         </button>`;
@@ -615,8 +632,8 @@ function updateAvatarPreview() {
     else el.textContent = '🎮';
 }
 
-function pickAvatarPreset(n) {
-    editProfileState.avatar = 'preset:' + n;
+function pickAvatarPreset(name) {
+    editProfileState.avatar = name;
     editProfileState.file = null;
     renderAvatarPresets();
     updateAvatarPreview();

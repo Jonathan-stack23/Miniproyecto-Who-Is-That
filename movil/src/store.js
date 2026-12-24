@@ -85,8 +85,9 @@ const ui = {
     editProfileOpen: false,
     profileMessage: null,
     profileUsername: '',
-    profileAvatar: null,      // "preset:N" o URL ya guardada
+    profileAvatar: null,      // nombre de archivo de avatar o URL ya guardada
     profileAvatarUri: null,   // vista previa local al elegir una foto del dispositivo
+    avatarPresets: [],        // lista de avatares disponibles (se carga de la web)
 
     // avatar actual del usuario (para el navbar)
     avatar: null,
@@ -358,22 +359,36 @@ export function showLobby() { set({ screen: 'lobby' }); }
 
 // ---------------- AVATAR ----------------
 // "avatar_url" en la base de datos puede ser:
-//   - "preset:N" -> avatar predefinido (servido por la web desplegada)
+//   - el nombre de archivo de un avatar predefinido (servido por la web)
 //   - una URL    -> foto subida a Supabase Storage
 const WEB_ORIGIN = 'https://who-isthat.netlify.app';
-export const AVATAR_PRESETS = [1, 2, 3, 4, 5, 6, 7, 8];
+
+// Carga la lista de avatares disponibles desde la web publicada.
+let avatarPresetsLoaded = false;
+async function loadAvatarPresets() {
+    if (avatarPresetsLoaded) return;
+    try {
+        const res = await fetch(WEB_ORIGIN + '/assets/avatars/manifest.json', { headers: { 'Cache-Control': 'no-cache' } });
+        if (res.ok) {
+            const list = await res.json();
+            if (Array.isArray(list)) set({ avatarPresets: list });
+        }
+    } catch {
+        // sin manifest: se muestra el respaldo
+    }
+    avatarPresetsLoaded = true;
+}
 
 export function avatarUri(val) {
-    if (!val) return null;
-    if (typeof val === 'string' && val.indexOf('preset:') === 0) {
-        return WEB_ORIGIN + '/assets/avatars/avatar' + val.split(':')[1] + '.png';
-    }
-    return val;
+    if (!val || typeof val !== 'string') return null;
+    if (/^(https?:|data:|blob:|file:)/.test(val)) return val;
+    return WEB_ORIGIN + '/assets/avatars/' + val;
 }
 
 // ---------------- EDITAR PERFIL ----------------
 export function openEditProfile() {
     const rec = pb.authStore.record || {};
+    loadAvatarPresets();
     set({
         editProfileOpen: true,
         profileMessage: null,
@@ -392,8 +407,8 @@ export function setProfileUsername(v) {
 }
 
 // Elige uno de los avatares predefinidos.
-export function pickPresetAvatar(n) {
-    set({ profileAvatar: 'preset:' + n, profileAvatarUri: null });
+export function pickPresetAvatar(name) {
+    set({ profileAvatar: name, profileAvatarUri: null });
 }
 
 // Abre la galería del dispositivo para elegir una foto de perfil.

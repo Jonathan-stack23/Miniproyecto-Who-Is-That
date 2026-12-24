@@ -6,7 +6,7 @@ import { colors } from '../theme';
 import { useStore } from '../useStore';
 import {
     closeEditProfile, saveProfile, setProfileUsername, pickPresetAvatar,
-    pickAvatarFromDevice, avatarUri, AVATAR_PRESETS,
+    pickAvatarFromDevice, avatarUri,
 } from '../store';
 
 // Muestra una imagen de avatar con respaldo de emoji si no carga.
@@ -43,12 +43,11 @@ function ProfileForm() {
 
             <Text style={styles.label}>🖼️ Foto de perfil</Text>
             <View style={styles.presets}>
-                {AVATAR_PRESETS.map((n) => {
-                    const val = 'preset:' + n;
-                    const active = s.profileAvatar === val && !s.profileAvatarUri;
+                {(s.avatarPresets || []).map((name) => {
+                    const active = s.profileAvatar === name && !s.profileAvatarUri;
                     return (
-                        <Pressable key={n} style={[styles.preset, active && styles.presetActive]} onPress={() => pickPresetAvatar(n)}>
-                            <AvatarImg key={val} uri={avatarUri(val)} size={34} />
+                        <Pressable key={name} style={[styles.preset, active && styles.presetActive]} onPress={() => pickPresetAvatar(name)}>
+                            <AvatarImg key={name} uri={avatarUri(name)} size={34} />
                         </Pressable>
                     );
                 })}
