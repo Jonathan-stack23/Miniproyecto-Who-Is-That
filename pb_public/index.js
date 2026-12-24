@@ -311,6 +311,9 @@ function hideAllSetups() {
 
 // ---------------- AUTENTICACIÓN ----------------
 function switchAuthTab(tab) {
+    document.querySelector(".auth-tabs").classList.remove("hidden");
+    $("recover-form").classList.add("hidden");
+    $("reset-form").classList.add("hidden");
     $("tab-login").classList.toggle("active", tab === 'login');
     $("tab-register").classList.toggle("active", tab === 'register');
     $("login-form").classList.toggle("hidden", tab !== 'login');
@@ -391,6 +394,79 @@ async function checkExistingSession() {
         } catch (e) {
             pb.authStore.clear();
         }
+    }
+}
+
+// ---------------- RECUPERAR CONTRASEÑA ----------------
+// El enlace del correo vuelve a ESTA página para que el usuario ponga la nueva
+// contraseña. Mandamos la URL actual como destino (funciona en local y en Netlify).
+const RECOVER_REDIRECT = window.location.origin + window.location.pathname;
+
+function openRecover() {
+    $("login-form").classList.add("hidden");
+    $("register-form").classList.add("hidden");
+    $("reset-form").classList.add("hidden");
+    $("recover-form").classList.remove("hidden");
+    document.querySelector(".auth-tabs").classList.add("hidden");
+    $("recover-message").classList.add("hidden");
+}
+
+function closeRecover() {
+    switchAuthTab('login');
+}
+
+async function doRecoverPassword() {
+    const email = $("recover-email").value.trim();
+    const msg = $("recover-message");
+    if (!email || !email.includes('@')) return showAuthMessage(msg, "❌ Email inválido");
+
+    showAuthMessage(msg, "⏳ Enviando enlace…", "success");
+    try {
+        // Llama a la Edge Function, que genera el enlace y lo manda con EmailJS.
+        const { error } = await window.__sb.functions.invoke('password-reset', {
+            body: { email, redirectTo: RECOVER_REDIRECT },
+        });
+        if (error) throw error;
+        showAuthMessage(msg, "✅ Si el correo existe, te enviamos un enlace. Revisa tu bandeja (y spam).", "success");
+    } catch (e) {
+        showAuthMessage(msg, "❌ No se pudo enviar el correo. Inténtalo más tarde.");
+    }
+}
+
+// Muestra el formulario para escribir la nueva contraseña (tras abrir el enlace).
+function showResetForm() {
+    hideAllScreens();
+    $("auth-screen").classList.remove("hidden");
+    $("login-form").classList.add("hidden");
+    $("register-form").classList.add("hidden");
+    $("recover-form").classList.add("hidden");
+    $("reset-form").classList.remove("hidden");
+    document.querySelector(".auth-tabs").classList.add("hidden");
+    $("reset-message").classList.add("hidden");
+    // Limpia los tokens de la URL para que quede limpia la barra de direcciones.
+    try { history.replaceState(null, "", window.location.pathname); } catch (e) { }
+}
+
+async function doUpdatePassword() {
+    const p1 = $("reset-password").value;
+    const p2 = $("reset-password2").value;
+    const msg = $("reset-message");
+    if (!p1 || p1.length < 8) return showAuthMessage(msg, "❌ La contraseña debe tener al menos 8 caracteres");
+    if (p1 !== p2) return showAuthMessage(msg, "❌ Las contraseñas no coinciden");
+
+    showAuthMessage(msg, "⏳ Guardando…", "success");
+    try {
+        const { error } = await window.__sb.auth.updateUser({ password: p1 });
+        if (error) throw error;
+        showAuthMessage(msg, "✅ ¡Contraseña actualizada! Ya puedes iniciar sesión.", "success");
+        setTimeout(() => {
+            window.__sb.auth.signOut().catch(() => { });
+            $("reset-password").value = "";
+            $("reset-password2").value = "";
+            switchAuthTab('login');
+        }, 1600);
+    } catch (e) {
+        showAuthMessage(msg, "❌ No se pudo cambiar la contraseña. El enlace pudo expirar.");
     }
 }
 
@@ -1708,7 +1784,26 @@ function createCardHTML(char, eliminated) {
 // en tiempo real mediante las suscripciones de PocketBase (realtime).
 
 // ---------------- INICIALIZACIÓN ----------------
+// ¿El usuario ha llegado desde el enlace de recuperación del correo?
+let RECOVERY_MODE = /type=recovery/.test(window.location.hash) || /type=recovery/.test(window.location.search);
+
 document.addEventListener('DOMContentLoaded', async () => {
     await pb.ready;          // espera a recuperar la sesión guardada (Supabase)
+
+    // Si venía de un enlace de recuperación, pedimos la nueva contraseña.
+    if (RECOVERY_MODE) {
+        showResetForm();
+        return;
+    }
     checkExistingSession();
 });
+
+// El SDK avisa en cuanto detecta el enlace de recuperación (respaldo del check anterior).
+if (window.__sb && window.__sb.auth) {
+    window.__sb.auth.onAuthStateChange((event) => {
+        if (event === 'PASSWORD_RECOVERY') {
+            RECOVERY_MODE = true;
+            showResetForm();
+        }
+    });
+}

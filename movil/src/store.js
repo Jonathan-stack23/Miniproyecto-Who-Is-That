@@ -7,6 +7,7 @@
 // =============================================================================
 import { Alert } from 'react-native';
 import { pb } from './pb';
+import { supabase } from './supabase';
 import { characters } from './characters';
 import { CATEGORY_META, getCategoryCharacters, allCharacters } from './categories';
 
@@ -63,6 +64,10 @@ const ui = {
     authMessage: null,
     regMessage: null,
     busy: false,
+
+    // recuperar contraseña
+    recoverOpen: false,
+    recoverMessage: null,
 
     // lobby
     rooms: [],
@@ -290,6 +295,33 @@ export async function checkExistingSession() {
     }
 }
 
+// ---------------- RECUPERAR CONTRASEÑA ----------------
+// El correo que envía EmailJS trae un enlace a la PÁGINA WEB, donde el usuario
+// define su nueva contraseña (Supabase exige abrir ese enlace para autorizar el
+// cambio). Desde la app solo pedimos el envío del correo.
+export function openRecover() {
+    set({ recoverOpen: true, recoverMessage: null });
+}
+
+export function closeRecover() {
+    set({ recoverOpen: false, recoverMessage: null });
+}
+
+export async function doRecoverPassword(email) {
+    email = (email || '').trim();
+    if (!email || !email.includes('@')) return set({ recoverMessage: { text: '❌ Email inválido', type: 'error' } });
+
+    set({ busy: true, recoverMessage: null });
+    try {
+        // Llama a la Edge Function, que genera el enlace y lo manda con EmailJS.
+        const { error } = await supabase.functions.invoke('password-reset', { body: { email } });
+        if (error) throw error;
+        set({ busy: false, recoverMessage: { text: '✅ Si el correo existe, te enviamos un enlace. Revisa tu bandeja (y spam).', type: 'success' } });
+    } catch (e) {
+        set({ busy: false, recoverMessage: { text: '❌ No se pudo enviar el correo. Inténtalo más tarde.', type: 'error' } });
+    }
+}
+
 // =============================================================================
 // LOBBY
 // =============================================================================
@@ -322,6 +354,7 @@ export function goToLobby() {
 // Devuelve true si la app manejó el evento (NO debe cerrarse).
 export function handleBack() {
     // 1) Si hay un modal abierto, lo cerramos.
+    if (ui.recoverOpen) { closeRecover(); return true; }
     if (ui.guessOpen) { closeGuessModal(); return true; }
     if (ui.createRoomOpen) { closeCreateRoomModal(); return true; }
     if (ui.joinRoomOpen) { closeJoinRoomModal(); return true; }

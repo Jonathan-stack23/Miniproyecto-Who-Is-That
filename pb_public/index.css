@@ -133,6 +133,33 @@ body {
     color: #34d399;
 }
 
+.auth-hint {
+    margin-bottom: 20px;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.link-btn {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    background: none;
+    border: none;
+    color: var(--smash-blue, #60a5fa);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.link-btn:hover {
+    color: var(--smash-yellow);
+    text-decoration: underline;
+}
+
 /* ===== LOBBY ===== */
 .lobby-container {
     min-height: 90vh;

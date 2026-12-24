@@ -34,6 +34,7 @@
                         <input type="password" id="login-password" placeholder="Tu contraseña" maxlength="20">
                     </div>
                     <button class="btn btn-primary btn-full" onclick="doLogin()">🚀 ENTRAR</button>
+                    <button class="link-btn" onclick="openRecover()">¿Olvidaste tu contraseña?</button>
                     <div id="auth-message" class="auth-message hidden"></div>
                 </div>
 
@@ -57,6 +58,33 @@
                     </div>
                     <button class="btn btn-primary btn-full" onclick="doRegister()">✅ CREAR CUENTA</button>
                     <div id="reg-message" class="auth-message hidden"></div>
+                </div>
+
+                <div id="recover-form" class="auth-card hidden">
+                    <h3>🔑 Recuperar Contraseña</h3>
+                    <p class="auth-hint">Escribe tu correo y te enviaremos un enlace para crear una nueva contraseña.</p>
+                    <div class="config-row">
+                        <label>📧 Email</label>
+                        <input type="email" id="recover-email" placeholder="tu@email.com">
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="doRecoverPassword()">📨 ENVIAR ENLACE</button>
+                    <button class="link-btn" onclick="closeRecover()">← Volver a iniciar sesión</button>
+                    <div id="recover-message" class="auth-message hidden"></div>
+                </div>
+
+                <div id="reset-form" class="auth-card hidden">
+                    <h3>🔒 Nueva Contraseña</h3>
+                    <p class="auth-hint">Elige una nueva contraseña para tu cuenta.</p>
+                    <div class="config-row">
+                        <label>🔒 Nueva Contraseña</label>
+                        <input type="password" id="reset-password" placeholder="Mínimo 8 caracteres" maxlength="20">
+                    </div>
+                    <div class="config-row">
+                        <label>🔒 Confirmar Contraseña</label>
+                        <input type="password" id="reset-password2" placeholder="Repite la contraseña" maxlength="20">
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="doUpdatePassword()">💾 GUARDAR CONTRASEÑA</button>
+                    <div id="reset-message" class="auth-message hidden"></div>
                 </div>
             </div>
         </div>
