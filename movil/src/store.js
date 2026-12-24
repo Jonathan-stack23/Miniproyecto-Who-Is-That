@@ -6,6 +6,7 @@
 // React mediante el patrón useSyncExternalStore (subscribe / getState).
 // =============================================================================
 import { Alert } from 'react-native';
+import * as ImagePicker from 'expo-image-picker';
 import { pb } from './pb';
 import { supabase } from './supabase';
 import { characters } from './characters';
@@ -72,11 +73,23 @@ const ui = {
     // lobby
     rooms: [],
     mode: '1v1',
+    roomSearch: '',
+    roomFilter: 'all',   // 'all' | 'public' | 'private'
     createRoomOpen: false,
     joinRoomOpen: false,
     joinRoomName: '',
     joinRoomCode: null,
     joinRoomMessage: null,
+
+    // editar perfil
+    editProfileOpen: false,
+    profileMessage: null,
+    profileUsername: '',
+    profileAvatar: null,      // "preset:N" o URL ya guardada
+    profileAvatarUri: null,   // vista previa local al elegir una foto del dispositivo
+
+    // avatar actual del usuario (para el navbar)
+    avatar: null,
 
     // categoría (temática del tablero) elegida antes de jugar
     category: 'smash',
@@ -331,6 +344,7 @@ export async function enterLobby(target = 'home') {
     set({
         screen: target === 'play' ? 'lobby' : 'home',
         currentUser: appState.currentUser,
+        avatar: (rec && rec.avatar_url) || null,
         stats: { wins: (rec && rec.wins) || 0, losses: (rec && rec.losses) || 0, games: (rec && rec.games) || 0 },
         waitingRoom: null,
     });
@@ -342,9 +356,116 @@ export async function enterLobby(target = 'home') {
 export function showHome() { set({ screen: 'home' }); }
 export function showLobby() { set({ screen: 'lobby' }); }
 
-// Menú de perfil: "Modificar perfil" es un marcador de posición por ahora.
+// ---------------- AVATAR ----------------
+// "avatar_url" en la base de datos puede ser:
+//   - "preset:N" -> avatar predefinido (servido por la web desplegada)
+//   - una URL    -> foto subida a Supabase Storage
+const WEB_ORIGIN = 'https://who-isthat.netlify.app';
+export const AVATAR_PRESETS = [1, 2, 3, 4, 5, 6, 7, 8];
+
+export function avatarUri(val) {
+    if (!val) return null;
+    if (typeof val === 'string' && val.indexOf('preset:') === 0) {
+        return WEB_ORIGIN + '/assets/avatars/avatar' + val.split(':')[1] + '.png';
+    }
+    return val;
+}
+
+// ---------------- EDITAR PERFIL ----------------
 export function openEditProfile() {
-    alertMsg('✏️ Modificar perfil: próximamente...', 'Perfil');
+    const rec = pb.authStore.record || {};
+    set({
+        editProfileOpen: true,
+        profileMessage: null,
+        profileUsername: rec.username || '',
+        profileAvatar: rec.avatar_url || null,
+        profileAvatarUri: null,
+    });
+}
+
+export function closeEditProfile() {
+    set({ editProfileOpen: false, profileMessage: null });
+}
+
+export function setProfileUsername(v) {
+    set({ profileUsername: v });
+}
+
+// Elige uno de los avatares predefinidos.
+export function pickPresetAvatar(n) {
+    set({ profileAvatar: 'preset:' + n, profileAvatarUri: null });
+}
+
+// Abre la galería del dispositivo para elegir una foto de perfil.
+export async function pickAvatarFromDevice() {
+    try {
+        const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+        if (!perm.granted) return alertMsg('Necesitamos permiso para acceder a tus fotos', 'Permiso');
+        const res = await ImagePicker.launchImageLibraryAsync({
+            mediaTypes: ImagePicker.MediaTypeOptions.Images,
+            allowsEditing: true,
+            aspect: [1, 1],
+            quality: 0.8,
+        });
+        if (res.canceled || !res.assets || !res.assets.length) return;
+        set({ profileAvatarUri: res.assets[0].uri });
+    } catch (e) {
+        alertMsg('No se pudo abrir la galería');
+    }
+}
+
+// Guarda los cambios del perfil: usuario, avatar (opcional) y contraseña (opcional).
+export async function saveProfile(password, password2) {
+    const rec = pb.authStore.record;
+    if (!rec) return;
+    const username = (ui.profileUsername || '').trim();
+    if (!username) return set({ profileMessage: { text: '❌ El usuario no puede estar vacío', type: 'error' } });
+    if (password && password.length < 8) return set({ profileMessage: { text: '❌ La contraseña debe tener al menos 8 caracteres', type: 'error' } });
+    if (password !== password2) return set({ profileMessage: { text: '❌ Las contraseñas no coinciden', type: 'error' } });
+
+    set({ busy: true, profileMessage: { text: '⏳ Guardando…', type: 'success' } });
+    try {
+        let avatarUrl = ui.profileAvatar;
+
+        // Si eligió una foto del dispositivo, la sube al bucket "avatars".
+        if (ui.profileAvatarUri) {
+            const uri = ui.profileAvatarUri;
+            const contentType = uri.endsWith('.png') ? 'image/png' : 'image/jpeg';
+            const ext = contentType === 'image/png' ? 'png' : 'jpg';
+            const arrayBuffer = await (await fetch(uri)).arrayBuffer();
+            const path = rec.id + '/avatar-' + Date.now() + '.' + ext;
+            const up = await supabase.storage.from('avatars').upload(path, arrayBuffer, { contentType, upsert: true });
+            if (up.error) throw up.error;
+            const pub = supabase.storage.from('avatars').getPublicUrl(path);
+            avatarUrl = pub.data.publicUrl;
+        }
+
+        // Actualiza nombre + avatar en la tabla profiles.
+        const upd = await supabase.from('profiles').update({ username, avatar_url: avatarUrl || null }).eq('id', rec.id);
+        if (upd.error) throw upd.error;
+
+        // Cambia la contraseña (solo si escribió una nueva).
+        if (password) {
+            const au = await supabase.auth.updateUser({ password });
+            if (au.error) throw au.error;
+        }
+
+        // Refleja los cambios en el estado local.
+        rec.username = username;
+        rec.avatar_url = avatarUrl;
+        appState.currentUser = username;
+        set({
+            busy: false,
+            currentUser: username,
+            avatar: avatarUrl || null,
+            profileAvatar: avatarUrl,
+            profileAvatarUri: null,
+            profileMessage: { text: '✅ ¡Perfil actualizado!', type: 'success' },
+        });
+        setTimeout(() => { if (ui.editProfileOpen) set({ editProfileOpen: false, profileMessage: null }); }, 900);
+    } catch (e) {
+        set({ busy: false, profileMessage: { text: '❌ No se pudo guardar: ' + ((e && e.message) || 'error'), type: 'error' } });
+    }
 }
 
 export function selectMode(mode) {
@@ -364,6 +485,7 @@ export function goToLobby() {
 export function handleBack() {
     // 1) Si hay un modal abierto, lo cerramos.
     if (ui.recoverOpen) { closeRecover(); return true; }
+    if (ui.editProfileOpen) { closeEditProfile(); return true; }
     if (ui.guessOpen) { closeGuessModal(); return true; }
     if (ui.createRoomOpen) { closeCreateRoomModal(); return true; }
     if (ui.joinRoomOpen) { closeJoinRoomModal(); return true; }

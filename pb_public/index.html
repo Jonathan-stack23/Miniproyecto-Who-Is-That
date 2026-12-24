@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smash Bros - ¿Adivina Quién?</title>
-    <link rel="stylesheet" href="index.css?v=20261224">
+    <link rel="stylesheet" href="index.css?v=20261224b">
 </head>
 <body>
     <div id="app">
@@ -131,12 +131,33 @@
                     <h1 class="game-title">SMASH BROS</h1>
                     <h2 class="game-subtitle">¿ADIVINA QUIÉN?</h2>
                     <p class="home-tagline">El clásico juego de deducción, ahora con tus personajes favoritos y partidas online.</p>
+                    <div class="home-hero-actions">
+                        <button class="btn btn-primary" onclick="showLobby()">🎮 JUGAR AHORA</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('how-to-play').scrollIntoView({behavior:'smooth'})">📖 Cómo se juega</button>
+                    </div>
+                </div>
+
+                <div class="home-welcome">
+                    <div class="home-welcome-text">
+                        <h3>¡Hola, <span id="home-username">Jugador</span>! 👋</h3>
+                        <p>¿Listo para una nueva partida? Reta a tus amigos en línea y demuestra quién deduce más rápido.</p>
+                    </div>
+                    <div class="home-welcome-stats">
+                        <div class="home-mini-stat"><span class="hs-num" id="home-stat-games">0</span><span class="hs-label">Partidas</span></div>
+                        <div class="home-mini-stat"><span class="hs-num" id="home-stat-wins">0</span><span class="hs-label">Victorias</span></div>
+                        <div class="home-mini-stat"><span class="hs-num" id="home-stat-losses">0</span><span class="hs-label">Derrotas</span></div>
+                    </div>
+                </div>
+
+                <div class="home-section">
+                    <h3 class="home-section-title">🎲 8 categorías para jugar</h3>
+                    <div class="home-categories" id="home-categories"></div>
                 </div>
 
                 <div class="home-grid">
                     <div class="home-card">
                         <h3>🎯 ¿De qué trata?</h3>
-                        <p>Cada jugador elige un personaje secreto y, por turnos, hace preguntas para ir descartando candidatos del tablero. El primero en adivinar el personaje del rival, gana.</p>
+                        <p>Cada jugador elige un personaje secreto y, por turnos, hace preguntas para ir descartando candidatos del tablero. El primero en adivinar el personaje del rival, gana la partida.</p>
                     </div>
                     <div class="home-card">
                         <h3>✨ ¿Qué incluye?</h3>
@@ -144,12 +165,58 @@
                             <li>🎮 <strong>Online 1v1 y 2v2</strong>: crea una sala o únete con el código.</li>
                             <li>🎲 <strong>8 categorías</strong>: videojuegos, anime, películas, animales, comidas, profesiones, lugares y vehículos.</li>
                             <li>📊 <strong>Estadísticas</strong>: guarda tus victorias, derrotas y partidas.</li>
-                            <li>🔐 <strong>Cuentas</strong>: registro y recuperación de contraseña.</li>
+                            <li>🖼️ <strong>Perfil personalizable</strong>: cambia tu nombre, contraseña y foto.</li>
                         </ul>
                     </div>
                 </div>
 
-                <button class="btn btn-primary btn-full" onclick="showLobby()">🎮 EMPEZAR A ADIVINAR</button>
+                <div class="home-section" id="how-to-play">
+                    <h3 class="home-section-title">📖 ¿Cómo se juega?</h3>
+                    <div class="home-steps">
+                        <div class="home-step">
+                            <span class="step-num">1</span>
+                            <h4>Crea tu cuenta</h4>
+                            <p>Regístrate gratis y elige tu foto de perfil.</p>
+                        </div>
+                        <div class="home-step">
+                            <span class="step-num">2</span>
+                            <h4>Entra a una sala</h4>
+                            <p>Crea tu propia sala o únete a una con el código.</p>
+                        </div>
+                        <div class="home-step">
+                            <span class="step-num">3</span>
+                            <h4>Haz preguntas</h4>
+                            <p>Por turnos, pregunta para descartar candidatos del tablero.</p>
+                        </div>
+                        <div class="home-step">
+                            <span class="step-num">4</span>
+                            <h4>¡Adivina!</h4>
+                            <p>Descubre el personaje secreto del rival para ganar.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-full home-cta" onclick="showLobby()">🎮 EMPEZAR A ADIVINAR</button>
+
+                <footer class="app-footer">
+                    <div class="footer-cols">
+                        <div class="footer-col">
+                            <div class="footer-brand">⚡ SMASH BROS</div>
+                            <p>¿Adivina Quién? con tus personajes favoritos. Juega online con amigos desde cualquier dispositivo.</p>
+                        </div>
+                        <div class="footer-col">
+                            <h4>Juego</h4>
+                            <button class="footer-link" onclick="showHome()">🏠 Inicio</button>
+                            <button class="footer-link" onclick="showLobby()">🎮 Adivinar</button>
+                        </div>
+                        <div class="footer-col">
+                            <h4>Cuenta</h4>
+                            <button class="footer-link" onclick="openEditProfile()">✏️ Editar perfil</button>
+                            <button class="footer-link" onclick="doLogout()">🚪 Cerrar sesión</button>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">© 2026 Smash Bros · ¿Adivina Quién? — Hecho con ❤️ para jugar con amigos.</div>
+                </footer>
             </div>
         </div>
 
@@ -163,6 +230,17 @@
                         <div class="lobby-section-header">
                             <h3>🏰 Salas Disponibles</h3>
                             <button class="btn btn-primary btn-small" onclick="openCreateRoomModal()">➕ CREAR SALA</button>
+                        </div>
+                        <div class="rooms-toolbar">
+                            <div class="rooms-search">
+                                <span class="search-icon">🔍</span>
+                                <input type="text" id="room-search" placeholder="Buscar por nombre de sala..." oninput="renderRoomsList()">
+                            </div>
+                            <div class="rooms-filters">
+                                <button class="filter-chip active" data-filter="all" onclick="setRoomFilter('all')">Todas</button>
+                                <button class="filter-chip" data-filter="public" onclick="setRoomFilter('public')">🔓 Públicas</button>
+                                <button class="filter-chip" data-filter="private" onclick="setRoomFilter('private')">🔒 Privadas</button>
+                            </div>
                         </div>
                         <div id="rooms-list" class="rooms-list">
                             <div class="rooms-empty">No hay salas disponibles. ¡Crea una!</div>
@@ -229,6 +307,51 @@
                 <div class="modal-buttons">
                     <button class="btn btn-secondary" onclick="closeJoinRoomModal()">Cancelar</button>
                     <button class="btn btn-primary" onclick="confirmJoinRoom()">✅ UNIRSE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: MODIFICAR PERFIL -->
+        <div id="edit-profile-modal" class="modal hidden">
+            <div class="modal-content profile-modal">
+                <h3>✏️ Modificar Perfil</h3>
+
+                <div class="avatar-preview-wrap">
+                    <div class="avatar-circle" id="avatar-preview">🎮</div>
+                </div>
+
+                <div class="config-row">
+                    <label>🖼️ Foto de perfil</label>
+                    <div class="avatar-presets" id="avatar-presets"></div>
+                    <button class="btn btn-secondary btn-small btn-full" onclick="uploadAvatar()">📤 Subir desde mi dispositivo</button>
+                    <input type="file" id="avatar-file" accept="image/*" class="hidden" onchange="handleAvatarFile(event)">
+                </div>
+
+                <div class="config-row">
+                    <label>👤 Usuario</label>
+                    <input type="text" id="profile-username" placeholder="Tu usuario" maxlength="20">
+                </div>
+
+                <div class="config-row">
+                    <label>🔒 Nueva Contraseña (opcional)</label>
+                    <div class="pass-field">
+                        <input type="password" id="profile-password" placeholder="Déjalo vacío para no cambiarla" maxlength="20">
+                        <button type="button" class="toggle-pass" onclick="togglePass('profile-password', this)" aria-label="Mostrar contraseña">👁️</button>
+                    </div>
+                </div>
+                <div class="config-row">
+                    <label>🔒 Confirmar Contraseña</label>
+                    <div class="pass-field">
+                        <input type="password" id="profile-password2" placeholder="Repite la nueva contraseña" maxlength="20">
+                        <button type="button" class="toggle-pass" onclick="togglePass('profile-password2', this)" aria-label="Mostrar contraseña">👁️</button>
+                    </div>
+                </div>
+
+                <div id="profile-message" class="auth-message hidden"></div>
+
+                <div class="modal-buttons">
+                    <button class="btn btn-secondary" onclick="closeEditProfile()">Cancelar</button>
+                    <button class="btn btn-primary" onclick="saveProfile()">💾 GUARDAR</button>
                 </div>
             </div>
         </div>
@@ -558,9 +681,9 @@
     <!-- SDK de Supabase (backend: base de datos + auth + tiempo real) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
     <!-- Adaptador que traduce la antigua API de PocketBase a Supabase -->
-    <script src="lib/supabase-adapter.js?v=20261224"></script>
+    <script src="lib/supabase-adapter.js?v=20261224b"></script>
     <!-- Categorías de personajes (Anime, Películas, Animales, Comidas, Profesiones, Lugares, Vehículos) -->
-    <script src="categories.js?v=20261224"></script>
-    <script src="index.js?v=20261224"></script>
+    <script src="categories.js?v=20261224b"></script>
+    <script src="index.js?v=20261224b"></script>
 </body>
 </html>

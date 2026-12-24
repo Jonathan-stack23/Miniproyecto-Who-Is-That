@@ -1,6 +1,6 @@
 // Pantalla Lobby: salas disponibles y estadísticas.
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Modal } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Modal, TextInput, Pressable } from 'react-native';
 import { Screen, Btn, Input, Card, SectionTitle, FadeSlideIn } from '../components/UI';
 import Navbar from '../components/Navbar';
 import { colors } from '../theme';
@@ -16,6 +16,17 @@ export default function LobbyScreen() {
     const [roomMode, setRoomMode] = useState('1v1');
     const [roomPass, setRoomPass] = useState('');
     const [joinPass, setJoinPass] = useState('');
+    const [search, setSearch] = useState('');
+    const [filter, setFilter] = useState('all');
+
+    // Buscador por nombre + filtro públicas/privadas.
+    const q = search.trim().toLowerCase();
+    const filteredRooms = s.rooms.filter((r) => {
+        if (filter === 'public' && r.password) return false;
+        if (filter === 'private' && !r.password) return false;
+        if (q && String(r.name || '').toLowerCase().indexOf(q) === -1) return false;
+        return true;
+    });
 
     const openCreate = () => {
         setRoomName(s.currentUser ? `Sala de ${s.currentUser}` : '');
@@ -36,11 +47,31 @@ export default function LobbyScreen() {
                         <Btn title="➕ CREAR SALA" small onPress={openCreate} />
                     </View>
 
+                    <View style={styles.toolbar}>
+                        <View style={styles.search}>
+                            <Text style={styles.searchIcon}>🔍</Text>
+                            <TextInput
+                                style={styles.searchInput}
+                                value={search}
+                                onChangeText={setSearch}
+                                placeholder="Buscar por nombre de sala..."
+                                placeholderTextColor={colors.textDim}
+                            />
+                        </View>
+                        <View style={styles.filters}>
+                            <FilterChip label="Todas" value="all" active={filter === 'all'} onPress={setFilter} />
+                            <FilterChip label="🔓 Públicas" value="public" active={filter === 'public'} onPress={setFilter} />
+                            <FilterChip label="🔒 Privadas" value="private" active={filter === 'private'} onPress={setFilter} />
+                        </View>
+                    </View>
+
                     <View style={styles.roomsBox}>
                         {s.rooms.length === 0 ? (
                             <View style={styles.emptyBox}><Text style={styles.emptyText}>No hay salas disponibles. ¡Crea una!</Text></View>
+                        ) : filteredRooms.length === 0 ? (
+                            <View style={styles.emptyBox}><Text style={styles.emptyText}>No hay salas que coincidan con tu búsqueda.</Text></View>
                         ) : (
-                            s.rooms.map((r) => (
+                            filteredRooms.map((r) => (
                                 <Card key={r.id} style={styles.roomItem}>
                                     <View style={{ flex: 1 }}>
                                         <Text style={styles.roomName}>{r.password ? '🔒 ' : '🔓 '}{r.name}</Text>
@@ -111,10 +142,27 @@ function Stat({ num, label }) {
     );
 }
 
+function FilterChip({ label, value, active, onPress }) {
+    return (
+        <Pressable style={[styles.chip, active && styles.chipActive]} onPress={() => onPress(value)}>
+            <Text style={[styles.chipText, active && styles.chipTextActive]}>{label}</Text>
+        </Pressable>
+    );
+}
+
 const styles = StyleSheet.create({
     wrap: { padding: 16, paddingBottom: 40 },
     hint: { color: colors.textDim, fontSize: 13, lineHeight: 19, marginTop: 10, marginBottom: 4 },
     sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 12, marginBottom: 10 },
+    toolbar: { marginBottom: 10, gap: 8 },
+    search: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.bg, borderWidth: 1.5, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 12 },
+    searchIcon: { fontSize: 14, marginRight: 8 },
+    searchInput: { flex: 1, color: colors.text, fontSize: 14, paddingVertical: 10 },
+    filters: { flexDirection: 'row', gap: 8 },
+    chip: { paddingVertical: 7, paddingHorizontal: 12, borderRadius: 999, borderWidth: 1, borderColor: colors.border, backgroundColor: 'rgba(255,255,255,0.03)' },
+    chipActive: { backgroundColor: 'rgba(230,57,70,0.16)', borderColor: colors.primary },
+    chipText: { color: colors.textDim, fontSize: 12, fontWeight: '800' },
+    chipTextActive: { color: colors.primaryLight },
     roomsBox: {
         minHeight: 260,
         padding: 14,

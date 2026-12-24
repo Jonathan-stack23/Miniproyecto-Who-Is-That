@@ -15,6 +15,7 @@
 create table if not exists public.profiles (
     id         uuid primary key references auth.users(id) on delete cascade,
     username   text unique not null check (char_length(username) between 3 and 20),
+    avatar_url text,
     wins       integer not null default 0,
     losses     integer not null default 0,
     games      integer not null default 0,

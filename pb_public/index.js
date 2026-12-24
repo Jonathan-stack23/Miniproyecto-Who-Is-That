@@ -495,6 +495,8 @@ function showHome() {
     hideAllScreens();
     closeProfileMenu();
     showNav("home");
+    refreshUserUI();
+    renderHomeCategories();
     $("home-screen").classList.remove("hidden");
     window.scrollTo(0, 0);
 }
@@ -514,9 +516,173 @@ function closeProfileMenu() {
     const m = $("profile-menu");
     if (m) m.classList.add("hidden");
 }
+
+// ---------------- AVATAR / PERFIL ----------------
+// "avatar_url" en la base de datos puede ser:
+//   - "preset:N"  -> usa assets/avatars/avatarN.png
+//   - una URL     -> foto subida a Supabase Storage
+const AVATAR_PRESETS = [1, 2, 3, 4, 5, 6, 7, 8];
+
+function avatarSrc(val) {
+    if (!val) return null;
+    if (typeof val === 'string' && val.indexOf('preset:') === 0) {
+        return 'assets/avatars/avatar' + val.split(':')[1] + '.png';
+    }
+    return val;
+}
+
+// Coloca el avatar (imagen o emoji de respaldo) dentro de un elemento.
+function paintAvatar(el, val) {
+    if (!el) return;
+    const src = avatarSrc(val);
+    if (src) {
+        el.innerHTML = '<img src="' + src + '" alt="avatar" onerror="this.parentNode.textContent=\'🎮\'">';
+    } else {
+        el.textContent = '🎮';
+    }
+}
+
+// Refresca navbar (avatar + nombre) y la pantalla de Inicio.
+function refreshUserUI() {
+    const rec = pb.authStore.record || {};
+    const name = appState.currentUser || 'Usuario';
+    const disp = $("current-user-display");
+    if (disp) disp.textContent = name;
+    const navAvatar = document.querySelector('.profile-btn .user-avatar');
+    if (navAvatar) paintAvatar(navAvatar, rec.avatar_url);
+
+    const hName = $("home-username");
+    if (hName) hName.textContent = name;
+    const set = (id, v) => { const el = $(id); if (el) el.textContent = v || 0; };
+    set("home-stat-wins", rec.wins);
+    set("home-stat-losses", rec.losses);
+    set("home-stat-games", rec.games);
+}
+
+// Pinta las 8 categorías en la pantalla de Inicio.
+function renderHomeCategories() {
+    const box = $("home-categories");
+    if (!box) return;
+    box.innerHTML = CATEGORIES.map(cat => `
+        <div class="home-cat">
+            <span class="hc-emoji">${cat.emoji}</span>
+            <span class="hc-name">${cat.name}</span>
+            <span class="hc-desc">${cat.desc || ''}</span>
+        </div>`).join('');
+}
+
+// ---- Editar perfil ----
+const editProfileState = { avatar: null, file: null };
+
 function openEditProfile() {
     closeProfileMenu();
-    alert("✏️ Modificar perfil: próximamente.\n\nDime cómo quieres que funcione y lo diseño.");
+    const rec = pb.authStore.record || {};
+    editProfileState.avatar = rec.avatar_url || null;
+    editProfileState.file = null;
+    $("profile-username").value = rec.username || "";
+    $("profile-password").value = "";
+    $("profile-password2").value = "";
+    $("avatar-file").value = "";
+    $("profile-message").classList.add("hidden");
+    renderAvatarPresets();
+    updateAvatarPreview();
+    $("edit-profile-modal").classList.remove("hidden");
+}
+
+function closeEditProfile() {
+    $("edit-profile-modal").classList.add("hidden");
+}
+
+function renderAvatarPresets() {
+    const box = $("avatar-presets");
+    if (!box) return;
+    box.innerHTML = AVATAR_PRESETS.map(n => {
+        const val = 'preset:' + n;
+        const active = editProfileState.avatar === val ? ' active' : '';
+        return `<button type="button" class="avatar-option${active}" onclick="pickAvatarPreset(${n})">
+            <img src="assets/avatars/avatar${n}.png" alt="Avatar ${n}"
+                 onerror="this.style.display='none';this.parentNode.querySelector('.avatar-fallback').style.display='flex'">
+            <span class="avatar-fallback" style="display:none">🎮</span>
+        </button>`;
+    }).join('');
+}
+
+function updateAvatarPreview() {
+    const el = $("avatar-preview");
+    if (!el) return;
+    const src = avatarSrc(editProfileState.avatar);
+    if (src) el.innerHTML = '<img src="' + src + '" alt="avatar">';
+    else el.textContent = '🎮';
+}
+
+function pickAvatarPreset(n) {
+    editProfileState.avatar = 'preset:' + n;
+    editProfileState.file = null;
+    renderAvatarPresets();
+    updateAvatarPreview();
+}
+
+function uploadAvatar() {
+    const input = $("avatar-file");
+    if (input) input.click();
+}
+
+function handleAvatarFile(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    editProfileState.file = file;
+    // Vista previa local mientras se guarda.
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+        const el = $("avatar-preview");
+        if (el) el.innerHTML = '<img src="' + ev.target.result + '" alt="avatar">';
+    };
+    reader.readAsDataURL(file);
+}
+
+async function saveProfile() {
+    const msg = $("profile-message");
+    const username = $("profile-username").value.trim();
+    const p1 = $("profile-password").value;
+    const p2 = $("profile-password2").value;
+    const rec = pb.authStore.record;
+    if (!rec) return;
+    if (!username) return showAuthMessage(msg, "❌ El usuario no puede estar vacío");
+    if (p1 && p1.length < 8) return showAuthMessage(msg, "❌ La contraseña debe tener al menos 8 caracteres");
+    if (p1 !== p2) return showAuthMessage(msg, "❌ Las contraseñas no coinciden");
+
+    showAuthMessage(msg, "⏳ Guardando…", "success");
+    try {
+        let avatarUrl = editProfileState.avatar;
+        // Si eligió un archivo, lo sube a Supabase Storage (bucket "avatars").
+        if (editProfileState.file) {
+            const file = editProfileState.file;
+            const ext = (file.name.split('.').pop() || 'png').toLowerCase();
+            const path = rec.id + '/avatar-' + Date.now() + '.' + ext;
+            const up = await window.__sb.storage.from('avatars').upload(path, file, { upsert: true });
+            if (up.error) throw up.error;
+            const pub = window.__sb.storage.from('avatars').getPublicUrl(path);
+            avatarUrl = pub.data.publicUrl;
+            editProfileState.file = null;
+        }
+        // Actualiza nombre + avatar en la tabla profiles.
+        const upd = await window.__sb.from('profiles').update({ username, avatar_url: avatarUrl || null }).eq('id', rec.id);
+        if (upd.error) throw upd.error;
+        // Cambia la contraseña (solo si escribió una nueva).
+        if (p1) {
+            const au = await window.__sb.auth.updateUser({ password: p1 });
+            if (au.error) throw au.error;
+        }
+        // Refleja los cambios en el estado local y la interfaz.
+        rec.username = username;
+        rec.avatar_url = avatarUrl;
+        appState.currentUser = username;
+        refreshUserUI();
+        showAuthMessage(msg, "✅ ¡Perfil actualizado!", "success");
+        setTimeout(closeEditProfile, 900);
+    } catch (e) {
+        showAuthMessage(msg, "❌ No se pudo guardar: " + (e.message || 'error'));
+    }
 }
 // Cierra el menú de perfil al hacer clic fuera de él.
 document.addEventListener("click", (e) => {
@@ -526,7 +692,8 @@ document.addEventListener("click", (e) => {
 // ---------------- LOBBY ----------------
 // target: "home" (por defecto tras iniciar sesión) o "play" (salas).
 async function enterLobby(target = "home") {
-    $("current-user-display").textContent = appState.currentUser;
+    refreshUserUI();
+    renderHomeCategories();
     const rec = pb.authStore.record;
     $("stat-wins").textContent = rec?.wins || 0;
     $("stat-losses").textContent = rec?.losses || 0;
@@ -573,6 +740,17 @@ async function subscribeLobby() {
     } catch (e) { /* sin conexión realtime */ }
 }
 
+// Filtro activo en la lista de salas: 'all' | 'public' | 'private'.
+let roomFilter = 'all';
+
+function setRoomFilter(f) {
+    roomFilter = f;
+    document.querySelectorAll('.filter-chip').forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === f);
+    });
+    renderRoomsList();
+}
+
 async function renderRoomsList() {
     const list = $("rooms-list");
     if (!list) return;
@@ -580,12 +758,27 @@ async function renderRoomsList() {
         // requestKey: null desactiva la auto-cancelación del SDK (varias recargas
         // por realtime no deben abortarse entre sí). @rowid = orden de creación.
         const rooms = await pb.collection('rooms').getFullList({ filter: 'status="waiting"', sort: '-@rowid' }, { requestKey: null });
-        if (rooms.length === 0) {
-            list.innerHTML = '<div class="rooms-empty">No hay salas disponibles. ¡Crea una!</div>';
+
+        // El buscador por nombre y el filtro públicas/privadas se aplican aquí.
+        const q = (($("room-search") && $("room-search").value) || '').trim().toLowerCase();
+        const filtered = rooms.filter(r => {
+            if (roomFilter === 'public' && r.password) return false;
+            if (roomFilter === 'private' && !r.password) return false;
+            if (q && String(r.name || '').toLowerCase().indexOf(q) === -1) return false;
+            return true;
+        });
+
+        if (filtered.length === 0) {
+            list.innerHTML = '<div class="rooms-empty">'
+                + ((q || roomFilter !== 'all')
+                    ? 'No hay salas que coincidan con tu búsqueda.'
+                    : 'No hay salas disponibles. ¡Crea una!')
+                + '</div>';
             return;
         }
+
         const players = await pb.collection('room_players').getFullList(undefined, { requestKey: null });
-        list.innerHTML = rooms.map(r => {
+        list.innerHTML = filtered.map(r => {
             const maxPlayers = r.mode === '1v1' ? 2 : 4;
             const count = players.filter(p => p.room === r.id).length;
             return `

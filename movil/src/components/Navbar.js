@@ -1,10 +1,17 @@
 // Barra de navegación superior (Inicio / Adivinar) + menú desplegable de perfil.
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, Pressable, Modal, StatusBar } from 'react-native';
+import { View, Text, StyleSheet, Pressable, Modal, StatusBar, Image } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { colors, gradients, shadow } from '../theme';
 import { useStore } from '../useStore';
-import { showHome, showLobby, openEditProfile, doLogout } from '../store';
+import { showHome, showLobby, openEditProfile, doLogout, avatarUri } from '../store';
+
+// Avatar del navbar: muestra la foto si existe o un emoji de respaldo.
+function NavAvatar({ uri }) {
+    const [err, setErr] = useState(false);
+    if (!uri || err) return <Text style={styles.avatar}>🎮</Text>;
+    return <Image source={{ uri }} style={styles.avatarImg} onError={() => setErr(true)} />;
+}
 
 export default function Navbar() {
     const s = useStore();
@@ -23,7 +30,7 @@ export default function Navbar() {
                     </Pressable>
 
                     <Pressable style={styles.profileBtn} onPress={() => setMenuOpen((v) => !v)} hitSlop={6}>
-                        <Text style={styles.avatar}>🎮</Text>
+                        <NavAvatar key={s.avatar || 'emoji'} uri={avatarUri(s.avatar)} />
                         <Text style={styles.profileName} numberOfLines={1}>{s.currentUser || 'Usuario'}</Text>
                         <Text style={styles.caret}>{menuOpen ? '▴' : '▾'}</Text>
                     </Pressable>
@@ -66,6 +73,7 @@ const styles = StyleSheet.create({
     title: { color: colors.primary, fontSize: 15, fontWeight: '900', letterSpacing: 1.5 },
     profileBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.panelLight, borderRadius: 20, paddingVertical: 5, paddingHorizontal: 10, maxWidth: 170 },
     avatar: { fontSize: 15 },
+    avatarImg: { width: 22, height: 22, borderRadius: 11 },
     profileName: { color: colors.text, fontSize: 13, fontWeight: '800', flexShrink: 1 },
     caret: { color: colors.textDim, fontSize: 12, fontWeight: '900' },
     rowLinks: { flexDirection: 'row', gap: 8, marginTop: 8 },

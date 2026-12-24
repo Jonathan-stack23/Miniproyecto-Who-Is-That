@@ -16,6 +16,7 @@ import WelcomeScreen from './src/screens/WelcomeScreen';
 import PassScreen from './src/screens/PassScreen';
 import SelectionScreen from './src/screens/SelectionScreen';
 import GameScreen from './src/screens/GameScreen';
+import EditProfileModal from './src/components/EditProfileModal';
 
 function CurrentScreen({ screen }) {
     switch (screen) {
@@ -115,6 +116,7 @@ export default function App() {
             <StatusBar style="light" />
             <CurrentScreen screen={s.screen} />
             <EndModal />
+            <EditProfileModal />
         </View>
     );
 }
