@@ -1706,7 +1706,7 @@ function impChangeImpostors(delta) {
 function openImpostor() {
     hideAllScreens();
     closeProfileMenu();
-    hideNav();
+    showNav("impostor");
     impState.players = 4;
     impState.impostors = 1;
     updateImpSetupHint();
@@ -1720,6 +1720,9 @@ function impStart() {
     const cat = categoryById(impCategoryId);
     const pool = cat.characters || [];
     if (!pool.length) { alert("Esa categoría no tiene palabras disponibles."); return; }
+
+    // A partir de aquí empieza el juego: ocultamos la barra superior.
+    hideNav();
 
     impState.word = pool[Math.floor(Math.random() * pool.length)].name;
 

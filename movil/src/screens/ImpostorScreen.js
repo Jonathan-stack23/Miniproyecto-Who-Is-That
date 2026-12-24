@@ -3,6 +3,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { Screen, Btn, Card, FadeSlideIn, PopIn, Pulse } from '../components/UI';
+import Navbar from '../components/Navbar';
 import { CategoryPicker } from '../components/CategoryPicker';
 import { colors } from '../theme';
 import { useStore } from '../useStore';
@@ -49,6 +50,7 @@ function SetupPhase() {
     const max = Math.max(1, imp.players - 1);
     return (
         <Screen>
+            <Navbar />
             <ScrollView contentContainerStyle={styles.wrap} showsVerticalScrollIndicator={false}>
                 <PopIn style={styles.hero}>
                     <Text style={styles.bigTitle}>EL IMPOSTOR</Text>
