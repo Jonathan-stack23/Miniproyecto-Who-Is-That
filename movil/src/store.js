@@ -10,6 +10,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { pb } from './pb';
 import { supabase } from './supabase';
 import { characters } from './characters';
+import AVATARS from './avatars';
 import { CATEGORY_META, getCategoryCharacters, allCharacters } from './categories';
 
 // ---------------- HELPERS DE PERSONAJES ----------------
@@ -87,7 +88,7 @@ const ui = {
     profileUsername: '',
     profileAvatar: null,      // nombre de archivo de avatar o URL ya guardada
     profileAvatarUri: null,   // vista previa local al elegir una foto del dispositivo
-    avatarPresets: [],        // lista de avatares disponibles (se carga de la web)
+    avatarPresets: AVATARS,   // lista de avatares disponibles (empaquetada + refresco desde la web)
 
     // avatar actual del usuario (para el navbar)
     avatar: null,
@@ -469,7 +470,8 @@ export function impVoteContinue() {
 //   - una URL    -> foto subida a Supabase Storage
 const WEB_ORIGIN = 'https://who-isthat.netlify.app';
 
-// Carga la lista de avatares disponibles desde la web publicada.
+// Refresca desde la web la lista de avatares. Si falla (sin red), se conserva
+// la lista empaquetada (AVATARS) y se reintenta en la próxima apertura.
 let avatarPresetsLoaded = false;
 async function loadAvatarPresets() {
     if (avatarPresetsLoaded) return;
@@ -477,12 +479,12 @@ async function loadAvatarPresets() {
         const res = await fetch(WEB_ORIGIN + '/assets/avatars/manifest.json', { headers: { 'Cache-Control': 'no-cache' } });
         if (res.ok) {
             const list = await res.json();
-            if (Array.isArray(list)) set({ avatarPresets: list });
+            if (Array.isArray(list) && list.length) set({ avatarPresets: list });
         }
+        avatarPresetsLoaded = true;
     } catch {
-        // sin manifest: se muestra el respaldo
+        // sin red: se mantiene la lista empaquetada
     }
-    avatarPresetsLoaded = true;
 }
 
 export function avatarUri(val) {
