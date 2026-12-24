@@ -492,6 +492,11 @@ function showNav(active) {
     if (play) play.classList.toggle("active", active === "play");
     if (imp) imp.classList.toggle("active", active === "impostor");
 }
+// Oculta la barra superior (se usa durante el juego local del Impostor).
+function hideNav() {
+    const nav = $("app-nav");
+    if (nav) nav.classList.add("hidden");
+}
 function showHome() {
     hideAllScreens();
     closeProfileMenu();
@@ -1701,7 +1706,7 @@ function impChangeImpostors(delta) {
 function openImpostor() {
     hideAllScreens();
     closeProfileMenu();
-    showNav("impostor");
+    hideNav();
     impState.players = 4;
     impState.impostors = 1;
     updateImpSetupHint();

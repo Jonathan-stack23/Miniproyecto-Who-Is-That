@@ -2423,6 +2423,13 @@ body {
     width: 100%;
 }
 
+/* En el setup, los dos recuadros (categoría y números) ocupan el mismo ancho. */
+.imp-panel .category-section,
+.imp-panel .setup-card {
+    width: 100%;
+    box-sizing: border-box;
+}
+
 .imp-panel {
     display: flex;
     flex-direction: column;
