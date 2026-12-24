@@ -763,6 +763,44 @@ body {
     max-width: 460px;
 }
 
+/* Estadísticas del perfil: recuadros compactos con porcentaje debajo. */
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.pstat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 7px 4px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.pstat-num {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: var(--smash-light);
+    line-height: 1.1;
+}
+
+.pstat-label {
+    font-size: 0.66rem;
+    color: #94a3b8;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.pstat-pct {
+    font-size: 0.66rem;
+    font-weight: 800;
+    color: var(--smash-yellow);
+}
+
 .avatar-preview-wrap {
     display: flex;
     justify-content: center;

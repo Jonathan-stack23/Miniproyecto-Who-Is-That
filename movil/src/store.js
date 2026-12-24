@@ -551,11 +551,13 @@ export async function pickAvatarFromDevice() {
 }
 
 // Guarda los cambios del perfil: usuario, avatar (opcional) y contraseña (opcional).
-export async function saveProfile(password, password2) {
+// Para cambiar la contraseña hay que escribir la contraseña actual (se verifica).
+export async function saveProfile(password, password2, currentPassword) {
     const rec = pb.authStore.record;
     if (!rec) return;
     const username = (ui.profileUsername || '').trim();
     if (!username) return set({ profileMessage: { text: '❌ El usuario no puede estar vacío', type: 'error' } });
+    if (password && !currentPassword) return set({ profileMessage: { text: '❌ Escribe tu contraseña actual para cambiarla', type: 'error' } });
     if (password && password.length < 8) return set({ profileMessage: { text: '❌ La contraseña debe tener al menos 8 caracteres', type: 'error' } });
     if (password !== password2) return set({ profileMessage: { text: '❌ Las contraseñas no coinciden', type: 'error' } });
 
@@ -582,6 +584,9 @@ export async function saveProfile(password, password2) {
 
         // Cambia la contraseña (solo si escribió una nueva).
         if (password) {
+            // Verifica la contraseña actual antes de permitir el cambio.
+            const { error: checkErr } = await supabase.auth.signInWithPassword({ email: rec.email, password: currentPassword });
+            if (checkErr) { set({ busy: false, profileMessage: { text: '❌ Tu contraseña actual no es correcta', type: 'error' } }); return; }
             const au = await supabase.auth.updateUser({ password });
             if (au.error) throw au.error;
         }

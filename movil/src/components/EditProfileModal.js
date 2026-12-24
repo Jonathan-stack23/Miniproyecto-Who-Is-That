@@ -26,10 +26,12 @@ function AvatarImg({ uri, size }) {
 // los campos de contraseña se reinician en cada apertura.
 function ProfileForm() {
     const s = useStore();
+    const [passCur, setPassCur] = useState('');
     const [pass1, setPass1] = useState('');
     const [pass2, setPass2] = useState('');
 
     const preview = s.profileAvatarUri || avatarUri(s.profileAvatar);
+    const pct = (n, total) => (total > 0 ? Math.round((n / total) * 100) + '%' : '0%');
 
     return (
         <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
@@ -62,6 +64,23 @@ function ProfileForm() {
                 placeholder="Tu usuario"
                 maxLength={20}
             />
+
+            <Text style={styles.label}>📊 Estadísticas</Text>
+            <View style={styles.stats}>
+                <PStat num={s.stats.wins} label="🏆 Victorias" pct={pct(s.stats.wins, s.stats.games)} />
+                <PStat num={s.stats.losses} label="💀 Derrotas" pct={pct(s.stats.losses, s.stats.games)} />
+                <PStat num={s.stats.games} label="🎮 Partidas" />
+            </View>
+
+            <Input
+                label="🔑 Contraseña actual"
+                value={passCur}
+                onChangeText={setPassCur}
+                placeholder="Necesaria para cambiar la contraseña"
+                secureTextEntry
+                toggle
+                maxLength={20}
+            />
             <Input
                 label="🔒 Nueva Contraseña (opcional)"
                 value={pass1}
@@ -92,10 +111,21 @@ function ProfileForm() {
                     title={s.busy ? '...' : '💾 GUARDAR'}
                     disabled={s.busy}
                     style={{ flex: 1 }}
-                    onPress={() => saveProfile(pass1, pass2)}
+                    onPress={() => saveProfile(pass1, pass2, passCur)}
                 />
             </View>
         </ScrollView>
+    );
+}
+
+// Recuadro compacto de estadística (número + etiqueta + porcentaje opcional).
+function PStat({ num, label, pct }) {
+    return (
+        <View style={styles.pstat}>
+            <Text style={styles.pstatNum}>{num}</Text>
+            <Text style={styles.pstatLabel}>{label}</Text>
+            {pct ? <Text style={styles.pstatPct}>{pct}</Text> : null}
+        </View>
     );
 }
 
@@ -129,6 +159,14 @@ const styles = StyleSheet.create({
         backgroundColor: colors.panelLight, borderWidth: 1, borderColor: colors.border, overflow: 'hidden',
     },
     presetActive: { borderColor: colors.primary, borderWidth: 2 },
+    stats: { flexDirection: 'row', gap: 8, marginBottom: 14 },
+    pstat: {
+        flex: 1, alignItems: 'center', gap: 2, paddingVertical: 7, paddingHorizontal: 4,
+        borderRadius: 10, backgroundColor: colors.panelLight, borderWidth: 1, borderColor: colors.border,
+    },
+    pstatNum: { color: colors.text, fontSize: 16, fontWeight: '900' },
+    pstatLabel: { color: colors.textDim, fontSize: 10, textAlign: 'center' },
+    pstatPct: { color: colors.yellow, fontSize: 10, fontWeight: '800' },
     msg: { marginTop: 4, marginBottom: 6, fontSize: 13, fontWeight: '700' },
     err: { color: colors.primary },
     ok: { color: colors.success },

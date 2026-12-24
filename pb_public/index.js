@@ -642,13 +642,30 @@ function openEditProfile() {
     editProfileState.avatar = rec.avatar_url || null;
     editProfileState.file = null;
     $("profile-username").value = rec.username || "";
+    $("profile-password-current").value = "";
     $("profile-password").value = "";
     $("profile-password2").value = "";
     $("avatar-file").value = "";
     $("profile-message").classList.add("hidden");
     renderAvatarPresets();
     updateAvatarPreview();
+    renderProfileStats();
     $("edit-profile-modal").classList.remove("hidden");
+}
+
+// Muestra victorias, derrotas y partidas del usuario, con sus porcentajes.
+function renderProfileStats() {
+    const rec = pb.authStore.record || {};
+    const wins = rec.wins || 0;
+    const losses = rec.losses || 0;
+    const games = rec.games || 0;
+    const pct = (n) => (games > 0 ? Math.round((n / games) * 100) + "%" : "0%");
+    const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+    set("ps-wins", wins);
+    set("ps-losses", losses);
+    set("ps-games", games);
+    set("ps-wins-pct", pct(wins));
+    set("ps-losses-pct", pct(losses));
 }
 
 function closeEditProfile() {
@@ -711,9 +728,11 @@ async function saveProfile() {
     const username = $("profile-username").value.trim();
     const p1 = $("profile-password").value;
     const p2 = $("profile-password2").value;
+    const pCur = $("profile-password-current").value;
     const rec = pb.authStore.record;
     if (!rec) return;
     if (!username) return showAuthMessage(msg, "❌ El usuario no puede estar vacío");
+    if (p1 && !pCur) return showAuthMessage(msg, "❌ Escribe tu contraseña actual para cambiarla");
     if (p1 && p1.length < 8) return showAuthMessage(msg, "❌ La contraseña debe tener al menos 8 caracteres");
     if (p1 !== p2) return showAuthMessage(msg, "❌ Las contraseñas no coinciden");
 
@@ -736,6 +755,9 @@ async function saveProfile() {
         if (upd.error) throw upd.error;
         // Cambia la contraseña (solo si escribió una nueva).
         if (p1) {
+            // Verifica la contraseña actual antes de permitir el cambio.
+            const check = await window.__sb.auth.signInWithPassword({ email: rec.email, password: pCur });
+            if (check.error) return showAuthMessage(msg, "❌ Tu contraseña actual no es correcta");
             const au = await window.__sb.auth.updateUser({ password: p1 });
             if (au.error) throw au.error;
         }

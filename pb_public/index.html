@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smash Bros - ¿Adivina Quién?</title>
-    <link rel="stylesheet" href="index.css?v=20261224b">
+    <link rel="stylesheet" href="index.css?v=20261224c">
 </head>
 <body>
     <div id="app">
@@ -320,6 +320,34 @@
                 <div class="config-row">
                     <label>👤 Usuario</label>
                     <input type="text" id="profile-username" placeholder="Tu usuario" maxlength="20">
+                </div>
+
+                <div class="config-row">
+                    <label>📊 Estadísticas</label>
+                    <div class="profile-stats">
+                        <div class="pstat">
+                            <span class="pstat-num" id="ps-wins">0</span>
+                            <span class="pstat-label">🏆 Victorias</span>
+                            <span class="pstat-pct" id="ps-wins-pct">0%</span>
+                        </div>
+                        <div class="pstat">
+                            <span class="pstat-num" id="ps-losses">0</span>
+                            <span class="pstat-label">💀 Derrotas</span>
+                            <span class="pstat-pct" id="ps-losses-pct">0%</span>
+                        </div>
+                        <div class="pstat">
+                            <span class="pstat-num" id="ps-games">0</span>
+                            <span class="pstat-label">🎮 Partidas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="config-row">
+                    <label>🔑 Contraseña actual</label>
+                    <div class="pass-field">
+                        <input type="password" id="profile-password-current" placeholder="Necesaria para cambiar la contraseña" maxlength="20">
+                        <button type="button" class="toggle-pass" onclick="togglePass('profile-password-current', this)" aria-label="Mostrar contraseña">👁️</button>
+                    </div>
                 </div>
 
                 <div class="config-row">
@@ -804,9 +832,9 @@
     <!-- SDK de Supabase (backend: base de datos + auth + tiempo real) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
     <!-- Adaptador que traduce la antigua API de PocketBase a Supabase -->
-    <script src="lib/supabase-adapter.js?v=20261224b"></script>
+    <script src="lib/supabase-adapter.js?v=20261224c"></script>
     <!-- Categorías de personajes (Anime, Películas, Animales, Comidas, Profesiones, Lugares, Vehículos) -->
-    <script src="categories.js?v=20261224b"></script>
-    <script src="index.js?v=20261224b"></script>
+    <script src="categories.js?v=20261224c"></script>
+    <script src="index.js?v=20261224c"></script>
 </body>
 </html>
