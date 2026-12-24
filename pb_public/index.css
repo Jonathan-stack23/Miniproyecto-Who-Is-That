@@ -602,7 +602,7 @@ body {
 
 /* ===== FOOTER ===== */
 .app-footer {
-    margin-top: 10px;
+    margin-top: 28px;
     padding: 26px 24px 18px;
     background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
     border: 2px solid rgba(255,255,255,0.08);

@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Modal, TextInput, Pressable } from 'react-native';
 import { Screen, Btn, Input, Card, SectionTitle, FadeSlideIn } from '../components/UI';
 import Navbar from '../components/Navbar';
+import AppFooter from '../components/AppFooter';
 import { colors } from '../theme';
 import { useStore } from '../useStore';
 import {
@@ -92,6 +93,8 @@ export default function LobbyScreen() {
                         <Stat num={s.stats.games} label="🎮 Partidas" />
                     </View>
                 </FadeSlideIn>
+
+                <AppFooter />
             </ScrollView>
 
             {/* Modal: crear sala */}

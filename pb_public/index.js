@@ -288,6 +288,16 @@ function hideAllScreens() {
     });
     const nav = $("app-nav");
     if (nav) nav.classList.add("hidden");
+    hideFooter();
+}
+// Footer global: visible en Inicio, Adivinar y el setup del Impostor.
+function showFooter() {
+    const f = $("app-footer");
+    if (f) f.classList.remove("hidden");
+}
+function hideFooter() {
+    const f = $("app-footer");
+    if (f) f.classList.add("hidden");
 }
 function hideAllPhases() {
     ["eliminate-phase", "guess-phase-entry"].forEach(id => {
@@ -501,6 +511,7 @@ function showHome() {
     hideAllScreens();
     closeProfileMenu();
     showNav("home");
+    showFooter();
     refreshUserUI();
     renderHomeCategories();
     $("home-screen").classList.remove("hidden");
@@ -510,6 +521,7 @@ function showLobby() {
     hideAllScreens();
     closeProfileMenu();
     showNav("play");
+    showFooter();
     $("lobby-screen").classList.remove("hidden");
     window.scrollTo(0, 0);
 }
@@ -1707,6 +1719,7 @@ function openImpostor() {
     hideAllScreens();
     closeProfileMenu();
     showNav("impostor");
+    showFooter();
     impState.players = 4;
     impState.impostors = 1;
     updateImpSetupHint();
@@ -1721,8 +1734,9 @@ function impStart() {
     const pool = cat.characters || [];
     if (!pool.length) { alert("Esa categoría no tiene palabras disponibles."); return; }
 
-    // A partir de aquí empieza el juego: ocultamos la barra superior.
+    // A partir de aquí empieza el juego: ocultamos la barra superior y el footer.
     hideNav();
+    hideFooter();
 
     impState.word = pool[Math.floor(Math.random() * pool.length)].name;
 

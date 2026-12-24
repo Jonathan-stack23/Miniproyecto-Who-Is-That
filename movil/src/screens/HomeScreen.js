@@ -1,11 +1,12 @@
 // Pantalla Inicio: explica de qué trata el juego y da acceso a jugar.
 import React, { useRef } from 'react';
-import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { Screen, Logo, Btn, Card, FadeSlideIn, PopIn } from '../components/UI';
 import Navbar from '../components/Navbar';
+import AppFooter from '../components/AppFooter';
 import { colors } from '../theme';
 import { useStore } from '../useStore';
-import { showHome, showLobby, openImpostor, openEditProfile, doLogout } from '../store';
+import { showLobby, openImpostor } from '../store';
 import { CATEGORY_META } from '../categories';
 
 const STEPS = [
@@ -115,18 +116,8 @@ export default function HomeScreen() {
                     <Btn title="🎮 EMPEZAR A ADIVINAR" style={styles.cta} onPress={showLobby} />
                 </FadeSlideIn>
 
-                {/* Footer */}
-                <View style={styles.footer}>
-                    <Text style={styles.footerBrand}>⚡ SMASH BROS</Text>
-                    <Text style={styles.footerText}>¿Adivina Quién? con tus personajes favoritos. Juega online con amigos desde cualquier dispositivo.</Text>
-                    <View style={styles.footerLinks}>
-                        <FooterLink label="🏠 Inicio" onPress={showHome} />
-                        <FooterLink label="🎮 Adivinar" onPress={showLobby} />
-                        <FooterLink label="✏️ Editar perfil" onPress={openEditProfile} />
-                        <FooterLink label="🚪 Cerrar sesión" onPress={doLogout} />
-                    </View>
-                    <Text style={styles.footerBottom}>© 2026 Smash Bros · ¿Adivina Quién? — Hecho con ❤️ para jugar con amigos.</Text>
-                </View>
+                {/* Footer global reutilizable */}
+                <AppFooter />
             </ScrollView>
         </Screen>
     );
@@ -138,14 +129,6 @@ function MiniStat({ num, label }) {
             <Text style={styles.miniNum}>{num}</Text>
             <Text style={styles.miniLabel}>{label}</Text>
         </View>
-    );
-}
-
-function FooterLink({ label, onPress }) {
-    return (
-        <Pressable style={styles.footerLink} onPress={onPress}>
-            <Text style={styles.footerLinkText}>{label}</Text>
-        </Pressable>
     );
 }
 
@@ -184,12 +167,4 @@ const styles = StyleSheet.create({
     stepTitle: { color: colors.text, fontSize: 14, fontWeight: '800', marginBottom: 2 },
 
     cta: { marginTop: 20 },
-
-    footer: { marginTop: 26, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 18 },
-    footerBrand: { color: colors.primary, fontSize: 16, fontWeight: '900', letterSpacing: 1 },
-    footerText: { color: colors.textDim, fontSize: 12, lineHeight: 18, marginTop: 8 },
-    footerLinks: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 },
-    footerLink: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 10, backgroundColor: 'rgba(255,255,255,0.04)', borderWidth: 1, borderColor: colors.border },
-    footerLinkText: { color: colors.textDim, fontSize: 12, fontWeight: '700' },
-    footerBottom: { color: colors.textDim, fontSize: 11, marginTop: 16, textAlign: 'center' },
 });

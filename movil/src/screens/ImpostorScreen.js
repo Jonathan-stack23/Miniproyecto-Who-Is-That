@@ -4,6 +4,7 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { Screen, Btn, Card, FadeSlideIn, PopIn, Pulse } from '../components/UI';
 import Navbar from '../components/Navbar';
+import AppFooter from '../components/AppFooter';
 import { CategoryPicker } from '../components/CategoryPicker';
 import { colors } from '../theme';
 import { useStore } from '../useStore';
@@ -76,6 +77,9 @@ function SetupPhase() {
                 </FadeSlideIn>
 
                 <Btn title="← Volver al inicio" variant="secondary" style={{ marginTop: 16 }} onPress={showHome} />
+
+                {/* Footer global: se oculta al repartir la palabra (SetupPhase) */}
+                <AppFooter />
             </ScrollView>
         </Screen>
     );

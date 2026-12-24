@@ -207,26 +207,6 @@
                 </div>
 
                 <button class="btn btn-primary btn-full home-cta" onclick="showLobby()">🎮 EMPEZAR A ADIVINAR</button>
-
-                <footer class="app-footer">
-                    <div class="footer-cols">
-                        <div class="footer-col">
-                            <div class="footer-brand">⚡ SMASH BROS</div>
-                            <p>¿Adivina Quién? con tus personajes favoritos. Juega online con amigos desde cualquier dispositivo.</p>
-                        </div>
-                        <div class="footer-col">
-                            <h4>Juego</h4>
-                            <button class="footer-link" onclick="showHome()">🏠 Inicio</button>
-                            <button class="footer-link" onclick="showLobby()">🎮 Adivinar</button>
-                        </div>
-                        <div class="footer-col">
-                            <h4>Cuenta</h4>
-                            <button class="footer-link" onclick="openEditProfile()">✏️ Editar perfil</button>
-                            <button class="footer-link" onclick="doLogout()">🚪 Cerrar sesión</button>
-                        </div>
-                    </div>
-                    <div class="footer-bottom">© 2026 Smash Bros · ¿Adivina Quién? — Hecho con ❤️ para jugar con amigos.</div>
-                </footer>
             </div>
         </div>
 
@@ -796,6 +776,28 @@
                 </div>
             </div>
         </div>
+
+        <!-- FOOTER GLOBAL (visible en Inicio, Adivinar y setup del Impostor) -->
+        <footer id="app-footer" class="app-footer hidden">
+            <div class="footer-cols">
+                <div class="footer-col">
+                    <div class="footer-brand">⚡ SMASH BROS</div>
+                    <p>¿Adivina Quién? y El Impostor con tus personajes favoritos. Juega online con amigos o en un mismo dispositivo.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Juego</h4>
+                    <button class="footer-link" onclick="showHome()">🏠 Inicio</button>
+                    <button class="footer-link" onclick="showLobby()">🎮 Adivinar</button>
+                    <button class="footer-link" onclick="openImpostor()">🕵️ Impostor</button>
+                </div>
+                <div class="footer-col">
+                    <h4>Cuenta</h4>
+                    <button class="footer-link" onclick="openEditProfile()">✏️ Editar perfil</button>
+                    <button class="footer-link" onclick="doLogout()">🚪 Cerrar sesión</button>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 Smash Bros · ¿Adivina Quién? &amp; El Impostor — Hecho con ❤️ para jugar con amigos.</div>
+        </footer>
 
     </div>
 
