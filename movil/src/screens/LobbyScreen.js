@@ -1,32 +1,13 @@
-// Pantalla Lobby: modos de juego, salas disponibles y estadísticas.
+// Pantalla Lobby: guía de la sala, salas disponibles y estadísticas.
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Pressable, Modal, TextInput } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { View, Text, StyleSheet, ScrollView, Modal } from 'react-native';
 import { Screen, Logo, Btn, Input, Card, SectionTitle, FadeSlideIn, PopIn } from '../components/UI';
-import { colors, gradients } from '../theme';
+import { colors } from '../theme';
 import { useStore } from '../useStore';
 import {
-    doLogout, selectMode, openCreateRoomModal, closeCreateRoomModal,
+    doLogout, openCreateRoomModal, closeCreateRoomModal,
     createRoom, tryJoinRoom, closeJoinRoomModal, confirmJoinRoom,
 } from '../store';
-
-function ModeCard({ icon, title, desc, tag, color, onPress }) {
-    return (
-        <Pressable style={({ pressed }) => [{ flex: 1, opacity: pressed ? 0.85 : 1 }]} onPress={onPress}>
-            <LinearGradient
-                colors={gradients.panel}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-                style={[styles.modeCard, { borderColor: color }]}
-            >
-                <Text style={styles.modeIcon}>{icon}</Text>
-                <Text style={styles.modeTitle}>{title}</Text>
-                <Text style={styles.modeDesc}>{desc}</Text>
-                <Text style={[styles.modeTag, { color }]}>{tag}</Text>
-            </LinearGradient>
-        </Pressable>
-    );
-}
 
 export default function LobbyScreen() {
     const s = useStore();
@@ -61,11 +42,14 @@ export default function LobbyScreen() {
                 </PopIn>
 
                 <FadeSlideIn delay={40}>
-                    <SectionTitle color={colors.accent}>🎮 Modos de Juego</SectionTitle>
-                    <View style={styles.modeRow}>
-                        <ModeCard icon="⚔️" title="MODO 1v1" desc="2 jugadores cara a cara" tag="2 JUGADORES" color={colors.accent} onPress={() => selectMode('1v1')} />
-                        <ModeCard icon="🛡️⚔️🛡️" title="MODO 2v2" desc="2 parejas compitiendo" tag="4 JUGADORES" color={colors.primary} onPress={() => selectMode('2v2')} />
-                    </View>
+                    <SectionTitle color={colors.primary}>📖 ¿Cómo funciona una sala?</SectionTitle>
+                    <Card>
+                        <Text style={styles.step}><Text style={styles.stepB}>1. Crea o únete a una sala.</Text> Pulsa "CREAR SALA" o entra a una existente. Quien la crea es el anfitrión.</Text>
+                        <Text style={styles.step}><Text style={styles.stepB}>2. Elige el modo.</Text> ⚔️ 1v1 (2 jugadores) o 🛡️ 2v2 (4 jugadores por parejas).</Text>
+                        <Text style={styles.step}><Text style={styles.stepB}>3. Comparte el código 📋</Text> con tus amigos para que se unan desde su dispositivo.</Text>
+                        <Text style={styles.step}><Text style={styles.stepB}>4. Elige la categoría 🎲.</Text> El anfitrión escoge la temática del tablero para todos.</Text>
+                        <Text style={styles.step}><Text style={styles.stepB}>5. ¡A jugar! ✅</Text> Cuando estén todos, el anfitrión pulsa "EMPEZAR PARTIDA".</Text>
+                    </Card>
                 </FadeSlideIn>
 
                 <FadeSlideIn delay={90}>
@@ -74,19 +58,21 @@ export default function LobbyScreen() {
                         <Btn title="➕ CREAR SALA" small onPress={openCreate} />
                     </View>
 
-                    {s.rooms.length === 0 ? (
-                        <Card style={styles.emptyCard}><Text style={styles.emptyText}>No hay salas disponibles. ¡Crea una!</Text></Card>
-                    ) : (
-                        s.rooms.map((r) => (
-                            <Card key={r.id} style={styles.roomItem}>
-                                <View style={{ flex: 1 }}>
-                                    <Text style={styles.roomName}>{r.password ? '🔒 ' : '🔓 '}{r.name}</Text>
-                                    <Text style={styles.roomMeta}>{r.mode.toUpperCase()} · Creador: {r.hostName} · 👥 {r.count}/{r.maxPlayers}</Text>
-                                </View>
-                                <Btn title="UNIRSE" small onPress={() => tryJoinRoom(r.code)} />
-                            </Card>
-                        ))
-                    )}
+                    <View style={styles.roomsBox}>
+                        {s.rooms.length === 0 ? (
+                            <View style={styles.emptyBox}><Text style={styles.emptyText}>No hay salas disponibles. ¡Crea una!</Text></View>
+                        ) : (
+                            s.rooms.map((r) => (
+                                <Card key={r.id} style={styles.roomItem}>
+                                    <View style={{ flex: 1 }}>
+                                        <Text style={styles.roomName}>{r.password ? '🔒 ' : '🔓 '}{r.name}</Text>
+                                        <Text style={styles.roomMeta}>{r.mode.toUpperCase()} · Creador: {r.hostName} · 👥 {r.count}/{r.maxPlayers}</Text>
+                                    </View>
+                                    <Btn title="UNIRSE" small onPress={() => tryJoinRoom(r.code)} />
+                                </Card>
+                            ))
+                        )}
+                    </View>
                 </FadeSlideIn>
 
                 <FadeSlideIn delay={140}>
@@ -155,15 +141,20 @@ const styles = StyleSheet.create({
     brandTitle: { color: colors.primary, fontSize: 22, fontWeight: '900', letterSpacing: 2 },
     brandSub: { color: colors.textDim, fontSize: 11, fontWeight: '700', marginTop: 2, letterSpacing: 0.5 },
     sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 16, marginBottom: 10 },
-    modeRow: { flexDirection: 'row', gap: 10 },
-    modeCard: { borderRadius: 14, padding: 12, borderWidth: 1.5, alignItems: 'center' },
-    modeIcon: { fontSize: 26 },
-    modeTitle: { color: colors.text, fontWeight: '800', marginTop: 4, fontSize: 13 },
-    modeDesc: { color: colors.textDim, fontSize: 11, textAlign: 'center', marginTop: 2 },
-    modeTag: { fontSize: 10, fontWeight: '800', marginTop: 6 },
-    emptyCard: { alignItems: 'center' },
+    step: { color: colors.textDim, fontSize: 13, lineHeight: 20, marginBottom: 8 },
+    stepB: { color: colors.text, fontWeight: '800' },
+    roomsBox: {
+        minHeight: 260,
+        padding: 14,
+        borderRadius: 18,
+        borderWidth: 1,
+        borderColor: colors.border,
+        backgroundColor: 'rgba(15,23,42,0.35)',
+        gap: 8,
+    },
+    emptyBox: { flex: 1, minHeight: 230, alignItems: 'center', justifyContent: 'center' },
     emptyText: { color: colors.textDim },
-    roomItem: { flexDirection: 'row', alignItems: 'center', marginBottom: 8, paddingVertical: 12 },
+    roomItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12 },
     roomName: { color: colors.text, fontWeight: '800', fontSize: 14 },
     roomMeta: { color: colors.textDim, fontSize: 11, marginTop: 3 },
     statsRow: { flexDirection: 'row', gap: 10 },

@@ -235,67 +235,48 @@ body {
     margin-bottom: 0;
 }
 
-.mode-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 20px;
+/* ===== CÓMO FUNCIONA LA SALA ===== */
+.lobby-info .info-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
-.mode-card {
-    background: linear-gradient(145deg, rgba(51, 65, 85, 0.8), rgba(30, 41, 59, 0.8));
-    border: 3px solid transparent;
-    border-radius: 18px;
-    padding: 25px;
-    cursor: pointer;
-    transition: all 0.3s;
-    text-align: center;
+.info-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
 }
 
-.mode-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--smash-yellow);
-    box-shadow: 0 10px 30px rgba(251, 191, 36, 0.2);
-}
-
-.mode-icon {
-    font-size: 3rem;
-    margin-bottom: 15px;
-}
-
-.mode-card h4 {
-    font-size: 1.4rem;
-    margin-bottom: 8px;
-    color: var(--smash-light);
-}
-
-.mode-card p {
-    color: #94a3b8;
-    margin-bottom: 15px;
-    font-size: 0.9rem;
-}
-
-.mode-tag-blue, .mode-tag-red {
-    display: inline-block;
-    padding: 6px 16px;
-    border-radius: 20px;
-    font-size: 0.75rem;
+.info-step-num {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--smash-blue), var(--smash-red));
+    color: #fff;
     font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.mode-tag-blue {
-    background: linear-gradient(135deg, var(--smash-blue), #1d4ed8);
+.info-step-text {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    line-height: 1.5;
 }
 
-.mode-tag-red {
-    background: linear-gradient(135deg, var(--smash-red), #c92a36);
+.info-step-text strong {
+    color: var(--smash-light);
 }
 
 .rooms-list {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    min-height: 340px;
 }
 
 .rooms-empty {
@@ -303,6 +284,11 @@ body {
     padding: 40px;
     color: #64748b;
     font-style: italic;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-height: 300px;
 }
 
 .room-item {
