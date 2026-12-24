@@ -555,6 +555,37 @@ function paintAvatar(el, val) {
     }
 }
 
+// Fotos de perfil de los jugadores (username -> avatar_url) para mostrarlas
+// en las salas online. Se cargan de la tabla "profiles" de Supabase.
+let profileAvatars = {};
+
+async function loadProfileAvatars() {
+    if (!window.__sb) return profileAvatars;
+    try {
+        const { data, error } = await window.__sb.from('profiles').select('username,avatar_url');
+        if (error) throw error;
+        (data || []).forEach(p => {
+            if (p.username) profileAvatars[p.username] = p.avatar_url || null;
+        });
+    } catch (e) { /* sin perfiles: se usa el respaldo 🔵/🔴 */ }
+    return profileAvatars;
+}
+
+// Pinta en la pantalla de espera la foto de perfil del jugador que está
+// eligiendo su personaje secreto (mantiene la animación del contenedor).
+function paintPassAvatar(slot) {
+    const box = $("pass-avatar");
+    if (!box) return;
+    const av = profileAvatars[getPlayerName(slot)];
+    if (av) {
+        box.innerHTML = '<img src="' + avatarSrc(av) + '" alt="avatar" onerror="this.parentNode.textContent=\'🎮\'">';
+    } else {
+        box.textContent = gameState.mode === '2v2'
+            ? (slot <= 2 ? '🔵' : '🔴')
+            : (slot === 1 ? '🔵' : '🔴');
+    }
+}
+
 // Refresca navbar (avatar + nombre) y la pantalla de Inicio.
 function refreshUserUI() {
     const rec = pb.authStore.record || {};
@@ -693,6 +724,7 @@ async function saveProfile() {
         // Refleja los cambios en el estado local y la interfaz.
         rec.username = username;
         rec.avatar_url = avatarUrl;
+        profileAvatars[username] = avatarUrl || null;
         appState.currentUser = username;
         refreshUserUI();
         showAuthMessage(msg, "✅ ¡Perfil actualizado!", "success");
@@ -1128,6 +1160,9 @@ async function onRoomStarted(room) {
         }
     }
 
+    // Fotos de perfil de los jugadores (para la pantalla de espera).
+    await loadProfileAvatars();
+
     // Espera/recupera el estado y dibuja la pantalla que corresponda.
     refreshGameState(15);
 }
@@ -1272,9 +1307,7 @@ function showOnlineWaiting(slot) {
 
 // Pantalla de espera durante la elección de personajes secretos (sin tablero).
 function showOnlineSecretWaiting(slot) {
-    $("pass-avatar").textContent = gameState.mode === '2v2'
-        ? (slot <= 2 ? '🔵' : '🔴')
-        : (slot === 1 ? '🔵' : '🔴');
+    paintPassAvatar(slot);
     $("pass-title").textContent = `⏳ ${getPlayerName(slot)} elige su personaje secreto`;
     $("pass-subtitle").textContent = "Espera tu turno…";
 

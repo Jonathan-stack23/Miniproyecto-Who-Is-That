@@ -385,6 +385,21 @@ export function avatarUri(val) {
     return WEB_ORIGIN + '/assets/avatars/' + val;
 }
 
+// Fotos de perfil de los jugadores (username -> avatar_url) para las salas
+// online. Se cargan de la tabla "profiles" de Supabase.
+let playerAvatars = {};
+async function loadPlayerAvatars() {
+    try {
+        const { data } = await supabase.from('profiles').select('username,avatar_url');
+        (data || []).forEach((p) => {
+            if (p.username) playerAvatars[p.username] = p.avatar_url || null;
+        });
+    } catch {
+        // sin perfiles: se usa el respaldo 🔵/🔴
+    }
+    return playerAvatars;
+}
+
 // ---------------- EDITAR PERFIL ----------------
 export function openEditProfile() {
     const rec = pb.authStore.record || {};
@@ -468,6 +483,7 @@ export async function saveProfile(password, password2) {
         // Refleja los cambios en el estado local.
         rec.username = username;
         rec.avatar_url = avatarUrl;
+        playerAvatars[username] = avatarUrl || null;
         appState.currentUser = username;
         set({
             busy: false,
@@ -828,6 +844,7 @@ async function onRoomStarted(room) {
             } catch (e) { }
         }
     }
+    await loadPlayerAvatars();
     refreshGameState(15);
 }
 
@@ -959,6 +976,7 @@ function showOnlineSecretWaiting(slot) {
         screen: 'pass',
         passInfo: {
             avatar: gameState.mode === '2v2' ? (slot <= 2 ? '🔵' : '🔴') : (slot === 1 ? '🔵' : '🔴'),
+            avatarUri: avatarUri(playerAvatars[getPlayerName(slot)]),
             title: `⏳ ${getPlayerName(slot)} elige su personaje secreto`,
             subtitle: 'Espera tu turno…',
             hint: '🎮 Cada jugador juega desde su propio dispositivo',

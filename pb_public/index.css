@@ -1452,6 +1452,16 @@ body {
     animation: bounce 1.5s ease-in-out infinite;
 }
 
+.pass-avatar img {
+    display: block;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--smash-yellow);
+    box-shadow: 0 0 26px rgba(251, 191, 36, 0.4);
+}
+
 .pass-container h2 {
     font-size: 1.8rem;
     margin-bottom: 12px;
