@@ -325,17 +325,26 @@ export async function doRecoverPassword(email) {
 // =============================================================================
 // LOBBY
 // =============================================================================
-export async function enterLobby() {
+export async function enterLobby(target = 'home') {
     const rec = pb.authStore.record;
     appState.slotAssignment = 1;
     set({
-        screen: 'lobby',
+        screen: target === 'play' ? 'lobby' : 'home',
         currentUser: appState.currentUser,
         stats: { wins: (rec && rec.wins) || 0, losses: (rec && rec.losses) || 0, games: (rec && rec.games) || 0 },
         waitingRoom: null,
     });
     await subscribeLobby();
     await loadRooms();
+}
+
+// ---------------- NAVBAR (Inicio / Adivinar) ----------------
+export function showHome() { set({ screen: 'home' }); }
+export function showLobby() { set({ screen: 'lobby' }); }
+
+// Menú de perfil: "Modificar perfil" es un marcador de posición por ahora.
+export function openEditProfile() {
+    alertMsg('✏️ Modificar perfil: próximamente...', 'Perfil');
 }
 
 export function selectMode(mode) {
@@ -347,7 +356,7 @@ export function selectMode(mode) {
 export function goToLobby() {
     set({ endOpen: false });
     if (appState.online) { onlineGoToLobby(); return; }
-    enterLobby();
+    enterLobby('play');
 }
 
 // ---------------- NAVEGACIÓN CON EL BOTÓN "ATRÁS" (Android) ----------------
@@ -361,6 +370,9 @@ export function handleBack() {
 
     // 2) Según la pantalla actual, volvemos a la anterior.
     switch (ui.screen) {
+        case 'lobby':
+            showHome();
+            return true;
         case 'waiting':
             leaveWaitingRoom();
             return true;
@@ -1004,7 +1016,7 @@ export async function onlineGoToLobby() {
     gameData = null;
     clearSubscriptions();
     if (roomId) { try { await pb.collection('rooms').delete(roomId); } catch (e) { } }
-    await enterLobby();
+    await enterLobby('play');
 }
 
 // =============================================================================

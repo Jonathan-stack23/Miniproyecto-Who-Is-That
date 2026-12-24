@@ -4,10 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smash Bros - ¿Adivina Quién?</title>
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="index.css?v=20261224">
 </head>
 <body>
     <div id="app">
+
+        <!-- NAVBAR (visible tras iniciar sesión) -->
+        <nav id="app-nav" class="app-nav hidden">
+            <div class="nav-brand" onclick="showHome()">
+                <span class="nav-logo">⚡</span>
+                <span class="nav-title">SMASH BROS</span>
+            </div>
+            <div class="nav-links">
+                <button class="nav-link" id="nav-home" onclick="showHome()">🏠 Inicio</button>
+                <button class="nav-link" id="nav-play" onclick="showLobby()">🎮 Adivinar</button>
+            </div>
+            <div class="nav-profile">
+                <button class="profile-btn" onclick="toggleProfileMenu(event)">
+                    <span class="user-avatar">🎮</span>
+                    <span class="profile-name" id="current-user-display">Usuario</span>
+                    <span class="profile-caret">▾</span>
+                </button>
+                <div class="profile-menu hidden" id="profile-menu">
+                    <button class="profile-item" onclick="openEditProfile()">✏️ Modificar perfil</button>
+                    <button class="profile-item danger" onclick="doLogout()">🚪 Cerrar sesión</button>
+                </div>
+            </div>
+        </nav>
 
         <!-- PANTALLA 0: LOGIN / REGISTRO -->
         <div id="auth-screen" class="screen">
@@ -101,44 +124,40 @@
             </div>
         </div>
 
-        <!-- PANTALLA 0.5: LOBBY / SALAS -->
-        <div id="lobby-screen" class="screen hidden">
-            <div class="lobby-container">
-                <div class="lobby-header">
-                    <div class="user-info">
-                        <span class="user-avatar">🎮</span>
-                        <span class="user-name" id="current-user-display">Usuario</span>
-                        <button class="btn btn-secondary btn-small" onclick="doLogout()">🚪 Salir</button>
-                    </div>
-                    <h1 class="game-title lobby-title">SMASH LOBBY</h1>
+        <!-- PANTALLA 0.4: INICIO -->
+        <div id="home-screen" class="screen hidden">
+            <div class="home-container">
+                <div class="home-hero">
+                    <h1 class="game-title">SMASH BROS</h1>
+                    <h2 class="game-subtitle">¿ADIVINA QUIÉN?</h2>
+                    <p class="home-tagline">El clásico juego de deducción, ahora con tus personajes favoritos y partidas online.</p>
                 </div>
 
-                <div class="lobby-content">
-                    <div class="lobby-section lobby-info">
-                        <h3>📖 ¿Cómo funciona una sala?</h3>
-                        <div class="info-steps">
-                            <div class="info-step">
-                                <span class="info-step-num">1</span>
-                                <div class="info-step-text"><strong>Crea o únete a una sala.</strong> Pulsa "➕ CREAR SALA" o entra a una existente. Quien la crea es el anfitrión.</div>
-                            </div>
-                            <div class="info-step">
-                                <span class="info-step-num">2</span>
-                                <div class="info-step-text"><strong>Elige el modo.</strong> ⚔️ 1v1 (2 jugadores) o 🛡️ 2v2 (4 jugadores por parejas).</div>
-                            </div>
-                            <div class="info-step">
-                                <span class="info-step-num">3</span>
-                                <div class="info-step-text"><strong>Comparte el código 📋</strong> con tus amigos para que se unan desde su dispositivo.</div>
-                            </div>
-                            <div class="info-step">
-                                <span class="info-step-num">4</span>
-                                <div class="info-step-text"><strong>Elige la categoría 🎲.</strong> El anfitrión escoge la temática del tablero para todos.</div>
-                            </div>
-                            <div class="info-step">
-                                <span class="info-step-num">5</span>
-                                <div class="info-step-text"><strong>¡A jugar! ✅</strong> Cuando estén todos, el anfitrión pulsa "🚀 EMPEZAR PARTIDA".</div>
-                            </div>
-                        </div>
+                <div class="home-grid">
+                    <div class="home-card">
+                        <h3>🎯 ¿De qué trata?</h3>
+                        <p>Cada jugador elige un personaje secreto y, por turnos, hace preguntas para ir descartando candidatos del tablero. El primero en adivinar el personaje del rival, gana.</p>
                     </div>
+                    <div class="home-card">
+                        <h3>✨ ¿Qué incluye?</h3>
+                        <ul class="home-list">
+                            <li>🎮 <strong>Online 1v1 y 2v2</strong>: crea una sala o únete con el código.</li>
+                            <li>🎲 <strong>8 categorías</strong>: videojuegos, anime, películas, animales, comidas, profesiones, lugares y vehículos.</li>
+                            <li>📊 <strong>Estadísticas</strong>: guarda tus victorias, derrotas y partidas.</li>
+                            <li>🔐 <strong>Cuentas</strong>: registro y recuperación de contraseña.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-full" onclick="showLobby()">🎮 EMPEZAR A ADIVINAR</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 0.5: LOBBY / SALAS (Adivinar) -->
+        <div id="lobby-screen" class="screen hidden">
+            <div class="lobby-container">
+                <div class="lobby-content">
+                    <p class="lobby-hint">💡 Crea una sala o únete con el código · el anfitrión elige el modo y la categoría · ¡a jugar!</p>
 
                     <div class="lobby-section">
                         <div class="lobby-section-header">
@@ -539,9 +558,9 @@
     <!-- SDK de Supabase (backend: base de datos + auth + tiempo real) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
     <!-- Adaptador que traduce la antigua API de PocketBase a Supabase -->
-    <script src="lib/supabase-adapter.js?v=20261223"></script>
+    <script src="lib/supabase-adapter.js?v=20261224"></script>
     <!-- Categorías de personajes (Anime, Películas, Animales, Comidas, Profesiones, Lugares, Vehículos) -->
-    <script src="categories.js?v=20261223"></script>
-    <script src="index.js?v=20261223"></script>
+    <script src="categories.js?v=20261224"></script>
+    <script src="index.js?v=20261224"></script>
 </body>
 </html>

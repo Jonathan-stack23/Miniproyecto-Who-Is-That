@@ -9,6 +9,7 @@ import { colors } from './src/theme';
 import { Btn, Card, PopIn } from './src/components/UI';
 
 import AuthScreen from './src/screens/AuthScreen';
+import HomeScreen from './src/screens/HomeScreen';
 import LobbyScreen from './src/screens/LobbyScreen';
 import WaitingRoomScreen from './src/screens/WaitingRoomScreen';
 import WelcomeScreen from './src/screens/WelcomeScreen';
@@ -19,6 +20,7 @@ import GameScreen from './src/screens/GameScreen';
 function CurrentScreen({ screen }) {
     switch (screen) {
         case 'auth': return <AuthScreen />;
+        case 'home': return <HomeScreen />;
         case 'lobby': return <LobbyScreen />;
         case 'waiting': return <WaitingRoomScreen />;
         case 'welcome': return <WelcomeScreen />;

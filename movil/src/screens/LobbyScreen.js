@@ -1,11 +1,12 @@
-// Pantalla Lobby: guía de la sala, salas disponibles y estadísticas.
+// Pantalla Lobby: salas disponibles y estadísticas.
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Modal } from 'react-native';
-import { Screen, Logo, Btn, Input, Card, SectionTitle, FadeSlideIn, PopIn } from '../components/UI';
+import { Screen, Btn, Input, Card, SectionTitle, FadeSlideIn } from '../components/UI';
+import Navbar from '../components/Navbar';
 import { colors } from '../theme';
 import { useStore } from '../useStore';
 import {
-    doLogout, openCreateRoomModal, closeCreateRoomModal,
+    openCreateRoomModal, closeCreateRoomModal,
     createRoom, tryJoinRoom, closeJoinRoomModal, confirmJoinRoom,
 } from '../store';
 
@@ -25,32 +26,9 @@ export default function LobbyScreen() {
 
     return (
         <Screen>
+            <Navbar />
             <ScrollView contentContainerStyle={styles.wrap}>
-                <View style={styles.header}>
-                    <View style={{ flex: 1 }}>
-                        <Text style={styles.hello}>🎮 {s.currentUser}</Text>
-                    </View>
-                    <Btn title="🚪 Salir" variant="secondary" small onPress={doLogout} />
-                </View>
-
-                <PopIn style={styles.brandRow}>
-                    <Logo size={46} />
-                    <View style={{ marginLeft: 12 }}>
-                        <Text style={styles.brandTitle}>SMASH LOBBY</Text>
-                        <Text style={styles.brandSub}>Adivina Quién · Edición Torneo</Text>
-                    </View>
-                </PopIn>
-
-                <FadeSlideIn delay={40}>
-                    <SectionTitle color={colors.primary}>📖 ¿Cómo funciona una sala?</SectionTitle>
-                    <Card>
-                        <Text style={styles.step}><Text style={styles.stepB}>1. Crea o únete a una sala.</Text> Pulsa "CREAR SALA" o entra a una existente. Quien la crea es el anfitrión.</Text>
-                        <Text style={styles.step}><Text style={styles.stepB}>2. Elige el modo.</Text> ⚔️ 1v1 (2 jugadores) o 🛡️ 2v2 (4 jugadores por parejas).</Text>
-                        <Text style={styles.step}><Text style={styles.stepB}>3. Comparte el código 📋</Text> con tus amigos para que se unan desde su dispositivo.</Text>
-                        <Text style={styles.step}><Text style={styles.stepB}>4. Elige la categoría 🎲.</Text> El anfitrión escoge la temática del tablero para todos.</Text>
-                        <Text style={styles.step}><Text style={styles.stepB}>5. ¡A jugar! ✅</Text> Cuando estén todos, el anfitrión pulsa "EMPEZAR PARTIDA".</Text>
-                    </Card>
-                </FadeSlideIn>
+                <Text style={styles.hint}>💡 Crea una sala o únete con el código · el anfitrión elige el modo y la categoría · ¡a jugar!</Text>
 
                 <FadeSlideIn delay={90}>
                     <View style={styles.sectionHead}>
@@ -135,14 +113,8 @@ function Stat({ num, label }) {
 
 const styles = StyleSheet.create({
     wrap: { padding: 16, paddingBottom: 40 },
-    header: { flexDirection: 'row', alignItems: 'center', marginBottom: 4 },
-    hello: { color: colors.text, fontSize: 15, fontWeight: '700' },
-    brandRow: { flexDirection: 'row', alignItems: 'center', marginTop: 10, marginBottom: 4 },
-    brandTitle: { color: colors.primary, fontSize: 22, fontWeight: '900', letterSpacing: 2 },
-    brandSub: { color: colors.textDim, fontSize: 11, fontWeight: '700', marginTop: 2, letterSpacing: 0.5 },
-    sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 16, marginBottom: 10 },
-    step: { color: colors.textDim, fontSize: 13, lineHeight: 20, marginBottom: 8 },
-    stepB: { color: colors.text, fontWeight: '800' },
+    hint: { color: colors.textDim, fontSize: 13, lineHeight: 19, marginTop: 10, marginBottom: 4 },
+    sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 12, marginBottom: 10 },
     roomsBox: {
         minHeight: 260,
         padding: 14,

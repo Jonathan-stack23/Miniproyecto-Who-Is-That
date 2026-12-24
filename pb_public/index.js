@@ -282,10 +282,12 @@ function generateRoomCode() {
     return code;
 }
 function hideAllScreens() {
-    ["auth-screen", "lobby-screen", "waiting-room-screen", "welcome-screen", "pass-screen", "selection-screen", "game-screen"].forEach(id => {
+    ["auth-screen", "home-screen", "lobby-screen", "waiting-room-screen", "welcome-screen", "pass-screen", "selection-screen", "game-screen"].forEach(id => {
         const el = $(id);
         if (el) el.classList.add("hidden");
     });
+    const nav = $("app-nav");
+    if (nav) nav.classList.add("hidden");
 }
 function hideAllPhases() {
     ["eliminate-phase", "guess-phase-entry"].forEach(id => {
@@ -480,10 +482,50 @@ async function doUpdatePassword() {
     }
 }
 
-// ---------------- LOBBY ----------------
-async function enterLobby() {
+// ---------------- NAVBAR ----------------
+// Muestra la barra superior y marca la pestaña activa ("home" o "play").
+function showNav(active) {
+    const nav = $("app-nav");
+    if (nav) nav.classList.remove("hidden");
+    const home = $("nav-home"), play = $("nav-play");
+    if (home) home.classList.toggle("active", active === "home");
+    if (play) play.classList.toggle("active", active === "play");
+}
+function showHome() {
     hideAllScreens();
+    closeProfileMenu();
+    showNav("home");
+    $("home-screen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+}
+function showLobby() {
+    hideAllScreens();
+    closeProfileMenu();
+    showNav("play");
     $("lobby-screen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+}
+function toggleProfileMenu(e) {
+    if (e) e.stopPropagation();
+    const m = $("profile-menu");
+    if (m) m.classList.toggle("hidden");
+}
+function closeProfileMenu() {
+    const m = $("profile-menu");
+    if (m) m.classList.add("hidden");
+}
+function openEditProfile() {
+    closeProfileMenu();
+    alert("✏️ Modificar perfil: próximamente.\n\nDime cómo quieres que funcione y lo diseño.");
+}
+// Cierra el menú de perfil al hacer clic fuera de él.
+document.addEventListener("click", (e) => {
+    if (!e.target.closest || !e.target.closest(".nav-profile")) closeProfileMenu();
+});
+
+// ---------------- LOBBY ----------------
+// target: "home" (por defecto tras iniciar sesión) o "play" (salas).
+async function enterLobby(target = "home") {
     $("current-user-display").textContent = appState.currentUser;
     const rec = pb.authStore.record;
     $("stat-wins").textContent = rec?.wins || 0;
@@ -491,6 +533,7 @@ async function enterLobby() {
     $("stat-games").textContent = rec?.games || 0;
     await subscribeLobby();
     await renderRoomsList();
+    if (target === "play") showLobby(); else showHome();
 }
 
 function selectMode(mode) {
@@ -516,7 +559,7 @@ function goToLobby() {
     $("end-modal").classList.add("hidden");
     // Modo online: cierra la sala en la base de datos antes de volver al lobby.
     if (appState.online) { onlineGoToLobby(); return; }
-    enterLobby();
+    enterLobby("play");
 }
 
 // ---------------- SALAS ----------------
@@ -1239,7 +1282,7 @@ async function onlineGoToLobby() {
     gameData = null;
     clearSubscriptions();
     if (roomId) { try { await pb.collection('rooms').delete(roomId); } catch (e) { } }
-    await enterLobby();
+    await enterLobby("play");
 }
 
 // ---------------- INICIO CONFIGURACIÓN ----------------
