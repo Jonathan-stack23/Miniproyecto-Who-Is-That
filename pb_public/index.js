@@ -508,6 +508,8 @@ function hideNav() {
     if (nav) nav.classList.add("hidden");
 }
 function showHome() {
+    releaseBackGuard();
+    closeExitConfirm();
     hideAllScreens();
     closeProfileMenu();
     showNav("home");
@@ -518,6 +520,8 @@ function showHome() {
     window.scrollTo(0, 0);
 }
 function showLobby() {
+    releaseBackGuard();
+    closeExitConfirm();
     hideAllScreens();
     closeProfileMenu();
     showNav("play");
@@ -1016,6 +1020,7 @@ async function joinRoom(code) {
 async function enterWaitingRoom(room) {
     hideAllScreens();
     $("waiting-room-screen").classList.remove("hidden");
+    armBackGuard();   // intercepta el botón "atrás" del teléfono mientras estás en la sala
     hideAllTeamSections();
     appState.gameMode = room.mode;
     gameState.mode = room.mode;
@@ -1138,8 +1143,79 @@ async function swapTeam() {
     }
 }
 
+// ---------------- CONFIRMAR SALIDA (botón atrás del teléfono) ----------------
+// Acción que se ejecuta si el usuario confirma "Salir" en el modal.
+let exitConfirmAction = null;
+// Evita empujar varias veces el estado "guardián" en el historial.
+let backGuardArmed = false;
+
+// Guarda un estado extra en el historial para poder interceptar el botón "atrás".
+function armBackGuard() {
+    if (backGuardArmed) return;
+    backGuardArmed = true;
+    try { history.pushState({ backGuard: true }, ""); } catch (e) { }
+}
+function releaseBackGuard() {
+    backGuardArmed = false;
+}
+
+// ¿Estamos en una pantalla donde salir debe pedir confirmación?
+function backGuardAction() {
+    const wr = $("waiting-room-screen");
+    if (wr && !wr.classList.contains("hidden")) return doLeaveWaitingRoom;
+
+    const imp = $("impostor-screen");
+    if (imp && !imp.classList.contains("hidden")) return exitImpostorGame;
+
+    return null;
+}
+
+function openExitConfirm(action) {
+    exitConfirmAction = action || null;
+    const m = $("exit-confirm-modal");
+    if (m) m.classList.remove("hidden");
+}
+
+function closeExitConfirm() {
+    const m = $("exit-confirm-modal");
+    if (m) m.classList.add("hidden");
+    exitConfirmAction = null;
+}
+
+// Botón "Salir": ejecuta la acción guardada.
+function exitConfirmLeave() {
+    const action = exitConfirmAction;
+    closeExitConfirm();
+    if (typeof action === "function") action();
+}
+
+// Botón "Cancelar": cierra el modal sin salir.
+function exitConfirmCancel() {
+    closeExitConfirm();
+}
+
+// Salir del juego del Impostor (vuelve al inicio, igual que su botón "Salir").
+function exitImpostorGame() {
+    releaseBackGuard();
+    showHome();
+}
+
+// Botón "atrás" del teléfono/navegador: si estamos en una sala o en el juego
+// del Impostor, NO salimos; mostramos la confirmación.
+window.addEventListener("popstate", function () {
+    const action = backGuardAction();
+    if (!action) return;
+    backGuardArmed = false;   // vuelve a armar el guardián para la próxima pulsación
+    armBackGuard();
+    openExitConfirm(action);
+});
+
 async function leaveWaitingRoom() {
-    if (!confirm("¿Seguro que quieres salir de la sala?")) return;
+    openExitConfirm(doLeaveWaitingRoom);
+}
+
+async function doLeaveWaitingRoom() {
+    releaseBackGuard();
     const roomId = appState.currentRoom;
     clearSubscriptions();  // deja de escuchar la sala antes de modificarla
     try {
@@ -1776,6 +1852,7 @@ function impStart() {
     // A partir de aquí empieza el juego: ocultamos la barra superior y el footer.
     hideNav();
     hideFooter();
+    armBackGuard();   // el botón "atrás" del teléfono pedirá confirmación durante la partida
 
     impState.word = pool[Math.floor(Math.random() * pool.length)].name;
 

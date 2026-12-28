@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smash Bros - ¿Adivina Quién?</title>
-    <link rel="stylesheet" href="index.css?v=20261224d">
+    <link rel="stylesheet" href="index.css?v=20261228a">
 </head>
 <body>
     <div id="app">
@@ -831,14 +831,25 @@
             <div class="footer-bottom">© 2026 Smash Bros · ¿Adivina Quién? &amp; El Impostor — Hecho con ❤️ para jugar con amigos.</div>
         </footer>
 
+        <!-- MODAL: CONFIRMAR SALIDA (botón atrás del teléfono/navegador) -->
+        <div id="exit-confirm-modal" class="modal hidden">
+            <div class="modal-content modal-confirm">
+                <h3>🚪 ¿Estás seguro que quieres salir?</h3>
+                <div class="modal-buttons">
+                    <button class="btn btn-secondary" onclick="exitConfirmCancel()">Cancelar</button>
+                    <button class="btn btn-primary" onclick="exitConfirmLeave()">Salir</button>
+                </div>
+            </div>
+        </div>
+
     </div>
 
     <!-- SDK de Supabase (backend: base de datos + auth + tiempo real) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
     <!-- Adaptador que traduce la antigua API de PocketBase a Supabase -->
-    <script src="lib/supabase-adapter.js?v=20261224d"></script>
-    <!-- Categorías de personajes (Anime, Películas, Animales, Comidas, Profesiones, Lugares, Vehículos) -->
-    <script src="categories.js?v=20261224d"></script>
-    <script src="index.js?v=20261224d"></script>
+    <script src="lib/supabase-adapter.js?v=20261228a"></script>
+    <!-- Categorías de personajes (Anime, Películas, Animales, Comidas, Profesiones, Lugares, Vehículos, Bíblicos) -->
+    <script src="categories.js?v=20261228a"></script>
+    <script src="index.js?v=20261228a"></script>
 </body>
 </html>

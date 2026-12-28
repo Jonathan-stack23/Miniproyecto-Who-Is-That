@@ -2064,6 +2064,11 @@ body {
     margin-bottom: 20px;
 }
 
+/* Modal compacto para confirmar la salida (botón atrás del teléfono). */
+.modal-confirm {
+    max-width: 360px;
+}
+
 .modal-buttons {
     display: flex;
     gap: 12px;
@@ -2468,6 +2473,7 @@ body {
 .category-chip.cat-profesiones { border-color: rgba(155, 93, 229, 0.5); }
 .category-chip.cat-lugares     { border-color: rgba(0, 180, 216, 0.5); }
 .category-chip.cat-vehiculos   { border-color: rgba(255, 112, 166, 0.5); }
+.category-chip.cat-biblicos    { border-color: rgba(241, 196, 15, 0.5); }
 
 /* Aparición escalonada de los chips (animación sutil). */
 .category-picker .category-chip:nth-child(1) { animation-delay: 0.00s; }

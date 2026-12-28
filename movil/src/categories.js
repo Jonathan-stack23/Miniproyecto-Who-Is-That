@@ -406,6 +406,45 @@ export const vehiculosCharacters = [
 ];
 
 // ---------------------------------------------------------------------------
+// BÍBLICOS (personajes de la Biblia, los más reconocibles)
+// ---------------------------------------------------------------------------
+export const biblicosCharacters = [
+    { name: 'Jesús', franchise: 'Nuevo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Blanco', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '✝️' },
+    { name: 'Moisés', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Azul', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '📜' },
+    { name: 'María', franchise: 'Nuevo Testamento', genre: 'Mujer', humano: true, espada: false, vuela: false, armas: false, color: 'Azul', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '🌸' },
+    { name: 'José', franchise: 'Nuevo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Marrón', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '🪚' },
+    { name: 'Adán', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Marrón', size: 'Mediano', hero: 'Neutral', gorra: false, decade: 0, emoji: '🍃' },
+    { name: 'Eva', franchise: 'Antiguo Testamento', genre: 'Mujer', humano: true, espada: false, vuela: false, armas: false, color: 'Verde', size: 'Mediano', hero: 'Neutral', gorra: false, decade: 0, emoji: '🍎' },
+    { name: 'Noé', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Marrón', size: 'Grande', hero: 'Héroe', gorra: false, decade: 0, emoji: '⛵' },
+    { name: 'Abraham', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Amarillo', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '⭐' },
+    { name: 'Sara', franchise: 'Antiguo Testamento', genre: 'Mujer', humano: true, espada: false, vuela: false, armas: false, color: 'Rosa', size: 'Mediano', hero: 'Neutral', gorra: false, decade: 0, emoji: '👵' },
+    { name: 'David', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: true, color: 'Rojo', size: 'Pequeño', hero: 'Héroe', gorra: false, decade: 0, emoji: '🎯' },
+    { name: 'Goliat', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: true, vuela: false, armas: true, color: 'Gris', size: 'Gigante', hero: 'Villano', gorra: false, decade: 0, emoji: '🗡️' },
+    { name: 'Sansón', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: true, color: 'Marrón', size: 'Grande', hero: 'Héroe', gorra: false, decade: 0, emoji: '💪' },
+    { name: 'Dalila', franchise: 'Antiguo Testamento', genre: 'Mujer', humano: true, espada: false, vuela: false, armas: false, color: 'Morado', size: 'Mediano', hero: 'Villano', gorra: false, decade: 0, emoji: '✂️' },
+    { name: 'Salomón', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: true, vuela: false, armas: false, color: 'Amarillo', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '👑' },
+    { name: 'Saúl', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: true, vuela: false, armas: true, color: 'Rojo', size: 'Grande', hero: 'Neutral', gorra: false, decade: 0, emoji: '🛡️' },
+    { name: 'Daniel', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Azul', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '🦁' },
+    { name: 'Jonás', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Azul', size: 'Mediano', hero: 'Neutral', gorra: false, decade: 0, emoji: '🐋' },
+    { name: 'Ester', franchise: 'Antiguo Testamento', genre: 'Mujer', humano: true, espada: false, vuela: false, armas: false, color: 'Morado', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '👑' },
+    { name: 'Rut', franchise: 'Antiguo Testamento', genre: 'Mujer', humano: true, espada: false, vuela: false, armas: false, color: 'Verde', size: 'Mediano', hero: 'Neutral', gorra: false, decade: 0, emoji: '🌾' },
+    { name: 'José de Egipto', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Naranja', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '🧥' },
+    { name: 'Judas', franchise: 'Nuevo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Negro', size: 'Mediano', hero: 'Villano', gorra: false, decade: 0, emoji: '💰' },
+    { name: 'Pedro', franchise: 'Nuevo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Azul', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '🐟' },
+    { name: 'Pablo', franchise: 'Nuevo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Amarillo', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '✉️' },
+    { name: 'Juan el Bautista', franchise: 'Nuevo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Marrón', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '💧' },
+    { name: 'María Magdalena', franchise: 'Nuevo Testamento', genre: 'Mujer', humano: true, espada: false, vuela: false, armas: false, color: 'Rosa', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '🕊️' },
+    { name: 'Lázaro', franchise: 'Nuevo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Gris', size: 'Mediano', hero: 'Neutral', gorra: false, decade: 0, emoji: '🧟' },
+    { name: 'Zaqueo', franchise: 'Nuevo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Naranja', size: 'Pequeño', hero: 'Neutral', gorra: false, decade: 0, emoji: '🌳' },
+    { name: 'Herodes', franchise: 'Nuevo Testamento', genre: 'Hombre', humano: true, espada: true, vuela: false, armas: true, color: 'Rojo', size: 'Mediano', hero: 'Villano', gorra: false, decade: 0, emoji: '👑' },
+    { name: 'Caín', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Verde', size: 'Mediano', hero: 'Villano', gorra: false, decade: 0, emoji: '🌿' },
+    { name: 'Elías', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Naranja', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '🔥' },
+    { name: 'Faraón', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Amarillo', size: 'Grande', hero: 'Villano', gorra: false, decade: 0, emoji: '🐍' },
+    { name: 'Ángel Gabriel', franchise: 'Nuevo Testamento', genre: 'Ambos', humano: false, espada: false, vuela: true, armas: false, color: 'Blanco', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '👼' },
+    { name: 'Ángel Miguel', franchise: 'Antiguo Testamento', genre: 'Ambos', humano: false, espada: true, vuela: true, armas: true, color: 'Azul', size: 'Grande', hero: 'Héroe', gorra: false, decade: 0, emoji: '⚔️' },
+];
+
+// ---------------------------------------------------------------------------
 // REGISTRO DE CATEGORÍAS
 // ---------------------------------------------------------------------------
 export const CATEGORIES = [
@@ -417,6 +456,7 @@ export const CATEGORIES = [
     { id: 'profesiones', name: 'Profesiones', emoji: '👷', desc: 'Oficios y trabajos', characters: profesionesCharacters },
     { id: 'lugares', name: 'Lugares Turísticos', emoji: '🗺️', desc: 'Sitios emblemáticos', characters: lugaresCharacters },
     { id: 'vehiculos', name: 'Vehículos', emoji: '🚗', desc: 'Carros y camionetas', characters: vehiculosCharacters },
+    { id: 'biblicos', name: 'Bíblicos', emoji: '✝️', desc: 'Personajes de la Biblia', characters: biblicosCharacters },
 ];
 
 // Lista TODOS los personajes de TODAS las categorías (para buscar por nombre).
