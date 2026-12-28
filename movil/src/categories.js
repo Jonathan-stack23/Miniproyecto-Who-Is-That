@@ -442,6 +442,19 @@ export const biblicosCharacters = [
     { name: 'Faraón', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Amarillo', size: 'Grande', hero: 'Villano', gorra: false, decade: 0, emoji: '🐍' },
     { name: 'Ángel Gabriel', franchise: 'Nuevo Testamento', genre: 'Ambos', humano: false, espada: false, vuela: true, armas: false, color: 'Blanco', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '👼' },
     { name: 'Ángel Miguel', franchise: 'Antiguo Testamento', genre: 'Ambos', humano: false, espada: true, vuela: true, armas: true, color: 'Azul', size: 'Grande', hero: 'Héroe', gorra: false, decade: 0, emoji: '⚔️' },
+    { name: 'Josué', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: true, color: 'Naranja', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '🎺' },
+    { name: 'Débora', franchise: 'Antiguo Testamento', genre: 'Mujer', humano: true, espada: false, vuela: false, armas: false, color: 'Morado', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '⚖️' },
+    { name: 'Samuel', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Blanco', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '🕯️' },
+    { name: 'Isaías', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Azul', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '📜' },
+    { name: 'Jeremías', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Marrón', size: 'Mediano', hero: 'Neutral', gorra: false, decade: 0, emoji: '😢' },
+    { name: 'Job', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Gris', size: 'Mediano', hero: 'Neutral', gorra: false, decade: 0, emoji: '🩹' },
+    { name: 'Aarón', franchise: 'Antiguo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Amarillo', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '🕎' },
+    { name: 'Tomás', franchise: 'Nuevo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Verde', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '👀' },
+    { name: 'Mateo', franchise: 'Nuevo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Naranja', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '🪙' },
+    { name: 'Marta', franchise: 'Nuevo Testamento', genre: 'Mujer', humano: true, espada: false, vuela: false, armas: false, color: 'Rosa', size: 'Mediano', hero: 'Héroe', gorra: false, decade: 0, emoji: '🍲' },
+    { name: 'Barrabás', franchise: 'Nuevo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: true, color: 'Negro', size: 'Mediano', hero: 'Villano', gorra: false, decade: 0, emoji: '⛓️' },
+    { name: 'Poncio Pilato', franchise: 'Nuevo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Rojo', size: 'Mediano', hero: 'Neutral', gorra: false, decade: 0, emoji: '🏛️' },
+    { name: 'Nicodemo', franchise: 'Nuevo Testamento', genre: 'Hombre', humano: true, espada: false, vuela: false, armas: false, color: 'Morado', size: 'Mediano', hero: 'Neutral', gorra: false, decade: 0, emoji: '🌙' },
 ];
 
 // ---------------------------------------------------------------------------

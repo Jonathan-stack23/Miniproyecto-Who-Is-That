@@ -653,7 +653,7 @@ export function handleBack() {
             confirmExitGame();
             return true;
         case 'impostor':
-            showHome();
+            confirmExitImpostor();
             return true;
         default:
             return false; // auth / lobby: se permite el comportamiento por defecto
@@ -664,6 +664,13 @@ async function confirmExitGame() {
     const ok = await ask('Salir de la partida', '¿Seguro que quieres volver al lobby?', 'Salir');
     if (!ok) return;
     goToLobby();
+}
+
+// Botón "atrás" durante una partida del Impostor: pide confirmación antes de salir.
+async function confirmExitImpostor() {
+    const ok = await ask('Salir de la partida', '¿Seguro que quieres salir?', 'Salir');
+    if (!ok) return;
+    showHome();
 }
 
 // ---------------- SALAS ----------------

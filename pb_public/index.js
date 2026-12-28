@@ -1167,6 +1167,10 @@ function backGuardAction() {
     const imp = $("impostor-screen");
     if (imp && !imp.classList.contains("hidden")) return exitImpostorGame;
 
+    // Partida de "Adivina Quién" (local u online): el tablero en juego.
+    const gs = $("game-screen");
+    if (gs && !gs.classList.contains("hidden")) return exitGameToLobby;
+
     return null;
 }
 
@@ -1198,6 +1202,12 @@ function exitConfirmCancel() {
 function exitImpostorGame() {
     releaseBackGuard();
     showHome();
+}
+
+// Salir de una partida de "Adivina Quién" (local u online): vuelve al lobby.
+function exitGameToLobby() {
+    releaseBackGuard();
+    goToLobby();
 }
 
 // Botón "atrás" del teléfono/navegador: si estamos en una sala o en el juego
@@ -1424,6 +1434,7 @@ function showOnlineWaiting(slot) {
 
     hideAllScreens();
     $("game-screen").classList.remove("hidden");
+    armBackGuard();                                         // el botón "atrás" pedirá confirmación
     hideAllPhases();                                        // sin acciones interactivas
     renderHeader();
     renderCornerCharacter();
@@ -2001,6 +2012,7 @@ function cancelAndBack() {
 function startTurnEliminatePhase() {
     hideAllScreens();
     $("game-screen").classList.remove("hidden");
+    armBackGuard();   // el botón "atrás" del teléfono pedirá confirmación durante la partida
     hideAllPhases();
     $("eliminate-phase").classList.remove("hidden");
     // La leyenda de colores solo aplica en 2v2 online (compañero compartiendo tablero).
